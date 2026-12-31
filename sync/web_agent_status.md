@@ -3,7 +3,7 @@
 - **Agent**: `WEB-AGENT` (Ground Control Station Web App, Protocol, Simulator & Verification)
 - **Last Updated (UTC)**: `2026-12-31 19:20 UTC`
 - **State**: `ACTIVE — READY TO BUILD PHASE 1`
-- **Sync Schedule**: Automated 15-minute cron trigger (`*/15 * * * *`) active until 100% dual-verified completion.
+- **Sync Schedule**: Mandatory 15-minute sync cycle (via timed background `git fetch` wakeup / milestone pull loop during active autonomous execution; server-side `create_trigger` unavailable due to missing OAuth offline grant).
 
 ## Completed
 - Created shared GitHub repo `quocan3105/esp32-longrange-fpv-drone`
