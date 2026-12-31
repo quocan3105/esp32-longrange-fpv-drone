@@ -1,0 +1,11 @@
+{
+  "xml_path": "/home/antigravity/esp32-longrange-fpv-drone/hardware/tx_ground_station/reports/tx_netlist.xml",
+  "component_count": 80,
+  "net_count": 57,
+  "intentional_nc_count": 11,
+  "error_count": 0,
+  "warning_count": 0,
+  "errors": [],
+  "warnings": [],
+  "status": "PASS"
+}

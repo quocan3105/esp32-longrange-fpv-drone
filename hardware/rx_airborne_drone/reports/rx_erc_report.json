@@ -1,0 +1,11 @@
+{
+  "xml_path": "/home/antigravity/esp32-longrange-fpv-drone/hardware/rx_airborne_drone/reports/rx_netlist.xml",
+  "component_count": 86,
+  "net_count": 70,
+  "intentional_nc_count": 13,
+  "error_count": 0,
+  "warning_count": 0,
+  "errors": [],
+  "warnings": [],
+  "status": "PASS"
+}

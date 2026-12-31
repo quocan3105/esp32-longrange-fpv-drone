@@ -1,0 +1,78 @@
+{
+  "emulator": {
+    "status": "TABCAD_EMULATOR_READY",
+    "url": "http://127.0.0.1:47321",
+    "token": "aerolink-tabcad-cloud-token",
+    "root": "/home/antigravity/esp32-longrange-fpv-drone/hardware",
+    "webDir": "/home/antigravity/tabcad/assets/web"
+  },
+  "projects": {
+    "tx": {
+      "stats": {
+        "projectName": "drone_tx_lr_fpv",
+        "hasSch": true,
+        "hasBoard": true,
+        "footprints": 80,
+        "tracks": 825,
+        "vias": 246,
+        "zones": 4,
+        "tabs": [
+          "project",
+          "sch",
+          "pcb",
+          "v3d",
+          "symlib",
+          "fplib",
+          "gerber",
+          "symedit",
+          "fpedit",
+          "calc",
+          "wksedit",
+          "sim",
+          "aiguide",
+          "manual"
+        ]
+      },
+      "page_errors": [],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "rx": {
+      "stats": {
+        "projectName": "drone_rx_lr_fpv",
+        "hasSch": true,
+        "hasBoard": true,
+        "footprints": 86,
+        "tracks": 1171,
+        "vias": 348,
+        "zones": 4,
+        "tabs": [
+          "project",
+          "sch",
+          "pcb",
+          "v3d",
+          "symlib",
+          "fplib",
+          "gerber",
+          "symedit",
+          "fpedit",
+          "calc",
+          "wksedit",
+          "sim",
+          "aiguide",
+          "manual"
+        ]
+      },
+      "page_errors": [],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  }
+}

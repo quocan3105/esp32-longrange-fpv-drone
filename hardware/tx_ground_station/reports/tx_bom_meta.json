@@ -1,0 +1,642 @@
+[
+  {
+    "ref": "J1",
+    "value": "XT30_2S_3S",
+    "footprint": "Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal",
+    "mpn": "AMASS XT30PW-M",
+    "lcsc": "C2913283",
+    "desc": "2S-3S LiPo Battery Input (6.5V-15V)"
+  },
+  {
+    "ref": "F1",
+    "value": "3A_PTC",
+    "footprint": "Fuse:Fuse_1812_4532Metric",
+    "mpn": "SMD1812P300TF/16",
+    "lcsc": "C70091",
+    "desc": "3A 16V Resettable PTC Fuse"
+  },
+  {
+    "ref": "Q1",
+    "value": "AO4407A",
+    "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    "mpn": "AO4407A",
+    "lcsc": "C11270",
+    "desc": "30V 12A P-MOSFET Reverse Polarity Protection"
+  },
+  {
+    "ref": "DZ1",
+    "value": "BZT52C12",
+    "footprint": "Diode_SMD:D_SOD-123",
+    "mpn": "BZT52C12",
+    "lcsc": "C8063",
+    "desc": "12V Zener Vgs Clamp"
+  },
+  {
+    "ref": "R1",
+    "value": "100k",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "mpn": "RC0805FR-07100KL",
+    "lcsc": "C17407",
+    "desc": "P-MOSFET Gate Pull-Down"
+  },
+  {
+    "ref": "D1",
+    "value": "SMBJ15A",
+    "footprint": "Diode_SMD:D_SMC",
+    "mpn": "SMBJ15A",
+    "lcsc": "C84692",
+    "desc": "15V 600W TVS Surge Diode"
+  },
+  {
+    "ref": "C1",
+    "value": "470uF/25V",
+    "footprint": "Capacitor_SMD:CP_Elec_8x10.5",
+    "mpn": "EEE-FK1E471P",
+    "lcsc": "C127319",
+    "desc": "470uF 25V Low-ESR Bulk Input Cap"
+  },
+  {
+    "ref": "C2",
+    "value": "10uF/25V",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "mpn": "CL31B106KAHNNNE",
+    "lcsc": "C13585",
+    "desc": "10uF 25V X7R HF Input Cap"
+  },
+  {
+    "ref": "C3",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "mpn": "CL21B104KBCNNNC",
+    "lcsc": "C49678",
+    "desc": "100nF 25V Bypass Cap"
+  },
+  {
+    "ref": "U1",
+    "value": "LM2596S-5.0",
+    "footprint": "Package_TO_SOT_SMD:TO-263-5_TabPin3",
+    "mpn": "LM2596S-5.0/NOPB",
+    "lcsc": "C29781",
+    "desc": "5.0V 3A Buck Regulator D2PAK-5"
+  },
+  {
+    "ref": "L1",
+    "value": "33uH/5A",
+    "footprint": "Inductor_SMD:L_12x12mm_H6mm",
+    "mpn": "CDRH127-330MC",
+    "lcsc": "C167220",
+    "desc": "33uH 5A Shielded Power Inductor 12x12mm"
+  },
+  {
+    "ref": "D2",
+    "value": "SS54",
+    "footprint": "Diode_SMD:D_SMC",
+    "mpn": "SS54",
+    "lcsc": "C22452",
+    "desc": "5A 40V Schottky Catch Diode SMC"
+  },
+  {
+    "ref": "C4",
+    "value": "220uF/16V",
+    "footprint": "Capacitor_SMD:CP_Elec_8x10.5",
+    "mpn": "EEE-FK1C221P",
+    "lcsc": "C127311",
+    "desc": "220uF 16V Low-ESR Buck Output Cap"
+  },
+  {
+    "ref": "C5",
+    "value": "22uF/16V",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "mpn": "CL31A226KPHNNNE",
+    "lcsc": "C12891",
+    "desc": "22uF 16V X7R Output Cap"
+  },
+  {
+    "ref": "C6",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "mpn": "CL21B104KBCNNNC",
+    "lcsc": "C49678",
+    "desc": "100nF HF Output Bypass"
+  },
+  {
+    "ref": "R2",
+    "value": "1k",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "mpn": "RC0805FR-071KL",
+    "lcsc": "C17513",
+    "desc": "5V LED Current Limit"
+  },
+  {
+    "ref": "LED1",
+    "value": "RED_5V",
+    "footprint": "LED_SMD:LED_0805_2012Metric",
+    "mpn": "KT-0805R",
+    "lcsc": "C84256",
+    "desc": "5V Main Power LED"
+  },
+  {
+    "ref": "R3",
+    "value": "100k_1%",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "mpn": "RC0805FR-07100KL",
+    "lcsc": "C17407",
+    "desc": "VBAT Sense Divider High"
+  },
+  {
+    "ref": "R4",
+    "value": "33k_1%",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "mpn": "RC0805FR-0733KL",
+    "lcsc": "C17654",
+    "desc": "VBAT Sense Divider Low"
+  },
+  {
+    "ref": "C7",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "mpn": "CL21B104KBCNNNC",
+    "lcsc": "C49678",
+    "desc": "ADC Anti-Alias Filter Cap"
+  },
+  {
+    "ref": "D3",
+    "value": "SS34",
+    "footprint": "Diode_SMD:D_SMA",
+    "mpn": "SS34",
+    "lcsc": "C8678",
+    "desc": "5V Battery OR-ing Diode"
+  },
+  {
+    "ref": "D4",
+    "value": "SS34",
+    "footprint": "Diode_SMD:D_SMA",
+    "mpn": "SS34",
+    "lcsc": "C8678",
+    "desc": "USB VBUS OR-ing Diode (No Backfeed)"
+  },
+  {
+    "ref": "U2",
+    "value": "AMS1117-3.3",
+    "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+    "mpn": "AMS1117-3.3",
+    "lcsc": "C6186",
+    "desc": "1A 3.3V LDO Dedicated for ESP32-S3"
+  },
+  {
+    "ref": "C8",
+    "value": "10uF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "mpn": "CL21A106KAYNNNE",
+    "lcsc": "C15850",
+    "desc": "LDO1 Input Cap"
+  },
+  {
+    "ref": "C9",
+    "value": "22uF",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "mpn": "CL31A226KPHNNNE",
+    "lcsc": "C12891",
+    "desc": "LDO1 Output Bulk Cap"
+  },
+  {
+    "ref": "C10",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "mpn": "CL21B104KBCNNNC",
+    "lcsc": "C49678",
+    "desc": "LDO1 Output HF Bypass"
+  },
+  {
+    "ref": "R5",
+    "value": "470R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "mpn": "RC0805FR-07470RL",
+    "lcsc": "C17710",
+    "desc": "3.3V LED Resistor"
+  },
+  {
+    "ref": "LED2",
+    "value": "GRN_3V3",
+    "footprint": "LED_SMD:LED_0805_2012Metric",
+    "mpn": "KT-0805G",
+    "lcsc": "C2297",
+    "desc": "3.3V Rail OK LED"
+  },
+  {
+    "ref": "U3",
+    "value": "AMS1117-3.3",
+    "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+    "mpn": "AMS1117-3.3",
+    "lcsc": "C6186",
+    "desc": "1A 3.3V LDO Dedicated Low-Noise for 2.4GHz RF2"
+  },
+  {
+    "ref": "C11",
+    "value": "10uF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "mpn": "CL21A106KAYNNNE",
+    "lcsc": "C15850",
+    "desc": "LDO2 Input Cap"
+  },
+  {
+    "ref": "C12",
+    "value": "22uF",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "mpn": "CL31A226KPHNNNE",
+    "lcsc": "C12891",
+    "desc": "LDO2 RF Output Cap"
+  },
+  {
+    "ref": "C13",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "mpn": "CL21B104KBCNNNC",
+    "lcsc": "C49678",
+    "desc": "LDO2 HF Bypass"
+  },
+  {
+    "ref": "C14",
+    "value": "10nF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "mpn": "CL10B103KB8NNNC",
+    "lcsc": "C57112",
+    "desc": "LDO2 2.4GHz Bypass"
+  },
+  {
+    "ref": "FB1",
+    "value": "120R_3A",
+    "footprint": "Inductor_SMD:L_0805_2012Metric",
+    "mpn": "BLM21PG121SN1D",
+    "lcsc": "C1017",
+    "desc": "3A RF Power Ferrite Bead"
+  },
+  {
+    "ref": "C15",
+    "value": "100uF/16V",
+    "footprint": "Capacitor_SMD:CP_Elec_6.3x7.7",
+    "mpn": "EEE-FK1C101P",
+    "lcsc": "C127307",
+    "desc": "100uF Low-ESR 1W PA Burst Tank Cap"
+  },
+  {
+    "ref": "C16",
+    "value": "10uF",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "mpn": "CL31B106KAHNNNE",
+    "lcsc": "C13585",
+    "desc": "10uF RF1 Filter Cap"
+  },
+  {
+    "ref": "C17",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "mpn": "CL21B104KBCNNNC",
+    "lcsc": "C49678",
+    "desc": "100nF RF1 Bypass"
+  },
+  {
+    "ref": "C18",
+    "value": "33pF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "mpn": "CL10C330JB8NNNC",
+    "lcsc": "C1663",
+    "desc": "33pF 433MHz RF Decoupling"
+  },
+  {
+    "ref": "H1",
+    "value": "M3_GND",
+    "footprint": "MountingHole:MountingHole_3.2mm_M3_DIN965_Pad",
+    "mpn": "M3_STANDOFF",
+    "lcsc": "",
+    "desc": "M3 Grounded Mounting Hole"
+  },
+  {
+    "ref": "H2",
+    "value": "M3_GND",
+    "footprint": "MountingHole:MountingHole_3.2mm_M3_DIN965_Pad",
+    "mpn": "M3_STANDOFF",
+    "lcsc": "",
+    "desc": "M3 Grounded Mounting Hole"
+  },
+  {
+    "ref": "H3",
+    "value": "M3_GND",
+    "footprint": "MountingHole:MountingHole_3.2mm_M3_DIN965_Pad",
+    "mpn": "M3_STANDOFF",
+    "lcsc": "",
+    "desc": "M3 Grounded Mounting Hole"
+  },
+  {
+    "ref": "H4",
+    "value": "M3_GND",
+    "footprint": "MountingHole:MountingHole_3.2mm_M3_DIN965_Pad",
+    "mpn": "M3_STANDOFF",
+    "lcsc": "",
+    "desc": "M3 Grounded Mounting Hole"
+  },
+  {
+    "ref": "U4",
+    "value": "ESP32-S3-WROOM-1-N16R8",
+    "footprint": "RF_Module:ESP32-S3-WROOM-1",
+    "mpn": "ESP32-S3-WROOM-1-N16R8",
+    "lcsc": "C2913202",
+    "desc": "Dual-Core 240MHz MCU 16MB Flash 8MB PSRAM BLE5 USB"
+  },
+  {
+    "ref": "C19",
+    "value": "22uF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "mpn": "CL21A226MAQNNNE",
+    "lcsc": "C45783",
+    "desc": "ESP32-S3 Local Bulk Cap"
+  },
+  {
+    "ref": "C20",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "mpn": "CL10B104KB8NNNC",
+    "lcsc": "C14663",
+    "desc": "ESP32-S3 Local HF Bypass"
+  },
+  {
+    "ref": "R6",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-0710KL",
+    "lcsc": "C25804",
+    "desc": "EN Pull-Up"
+  },
+  {
+    "ref": "C21",
+    "value": "1uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "mpn": "CL10A105KB8NNNC",
+    "lcsc": "C15849",
+    "desc": "EN Power-On Reset RC Delay"
+  },
+  {
+    "ref": "SW1",
+    "value": "RESET",
+    "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+    "mpn": "TS-1187A-B-A-B",
+    "lcsc": "C318884",
+    "desc": "Reset Tactile Button"
+  },
+  {
+    "ref": "R7",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-0710KL",
+    "lcsc": "C25804",
+    "desc": "BOOT Pull-Up"
+  },
+  {
+    "ref": "SW2",
+    "value": "BOOT",
+    "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+    "mpn": "TS-1187A-B-A-B",
+    "lcsc": "C318884",
+    "desc": "BOOT Download Mode Button"
+  },
+  {
+    "ref": "R8",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-0710KL",
+    "lcsc": "C25804",
+    "desc": "BIND Button Pull-Up"
+  },
+  {
+    "ref": "SW3",
+    "value": "BIND",
+    "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+    "mpn": "TS-1187A-B-A-B",
+    "lcsc": "C318884",
+    "desc": "RF Bind / Mode Button"
+  },
+  {
+    "ref": "R11",
+    "value": "330R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-07330RL",
+    "lcsc": "C23138",
+    "desc": "Status LED Resistor"
+  },
+  {
+    "ref": "LED3",
+    "value": "BLU_433",
+    "footprint": "LED_SMD:LED_0805_2012Metric",
+    "mpn": "LED_BLU_433",
+    "lcsc": "C2293",
+    "desc": "Status LED BLU_433"
+  },
+  {
+    "ref": "R12",
+    "value": "330R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-07330RL",
+    "lcsc": "C23138",
+    "desc": "Status LED Resistor"
+  },
+  {
+    "ref": "LED4",
+    "value": "GRN_FPV",
+    "footprint": "LED_SMD:LED_0805_2012Metric",
+    "mpn": "LED_GRN_FPV",
+    "lcsc": "C2297",
+    "desc": "Status LED GRN_FPV"
+  },
+  {
+    "ref": "R13",
+    "value": "330R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-07330RL",
+    "lcsc": "C23138",
+    "desc": "Status LED Resistor"
+  },
+  {
+    "ref": "LED5",
+    "value": "AMB_BLE",
+    "footprint": "LED_SMD:LED_0805_2012Metric",
+    "mpn": "LED_AMB_BLE",
+    "lcsc": "C2296",
+    "desc": "Status LED AMB_BLE"
+  },
+  {
+    "ref": "R14",
+    "value": "1k",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-071KL",
+    "lcsc": "C21190",
+    "desc": "Buzzer Base Resistor"
+  },
+  {
+    "ref": "Q2",
+    "value": "S8050",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "mpn": "S8050-J3Y",
+    "lcsc": "C2146",
+    "desc": "NPN Buzzer Driver Transistor"
+  },
+  {
+    "ref": "BZ1",
+    "value": "BUZZER_5V",
+    "footprint": "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
+    "mpn": "TMB12A05",
+    "lcsc": "C96094",
+    "desc": "5V Active Telemetry Alarm Buzzer"
+  },
+  {
+    "ref": "D5",
+    "value": "1N4148W",
+    "footprint": "Diode_SMD:D_SOD-123",
+    "mpn": "1N4148W",
+    "lcsc": "C2099",
+    "desc": "Buzzer Flyback Diode"
+  },
+  {
+    "ref": "J2",
+    "value": "TYPE-C-31-M-12",
+    "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+    "mpn": "HRO TYPE-C-31-M-12",
+    "lcsc": "C165948",
+    "desc": "16-Pin USB Type-C Receptacle (Phone OTG)"
+  },
+  {
+    "ref": "R15",
+    "value": "5.1k",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-075K1L",
+    "lcsc": "C23186",
+    "desc": "USB-C CC1 5.1k Device Rd"
+  },
+  {
+    "ref": "R16",
+    "value": "5.1k",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-075K1L",
+    "lcsc": "C23186",
+    "desc": "USB-C CC2 5.1k Device Rd"
+  },
+  {
+    "ref": "C22",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "mpn": "CL10B104KB8NNNC",
+    "lcsc": "C14663",
+    "desc": "USB VBUS Bypass Cap"
+  },
+  {
+    "ref": "U5",
+    "value": "USBLC6-2SC6",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+    "mpn": "USBLC6-2SC6",
+    "lcsc": "C7519",
+    "desc": "USB 2.0 15kV ESD Protection Array"
+  },
+  {
+    "ref": "R17",
+    "value": "22R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-0722RL",
+    "lcsc": "C23345",
+    "desc": "USB D- Series Termination"
+  },
+  {
+    "ref": "R18",
+    "value": "22R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-0722RL",
+    "lcsc": "C23345",
+    "desc": "USB D+ Series Termination"
+  },
+  {
+    "ref": "J3",
+    "value": "UART0_DBG",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+    "mpn": "HDR-1X4-2.54",
+    "lcsc": "C2897425",
+    "desc": "UART0 Programming / Debug Header"
+  },
+  {
+    "ref": "J4",
+    "value": "OLED_I2C",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+    "mpn": "HDR-1X4-2.54",
+    "lcsc": "C2897425",
+    "desc": "0.96in OLED Telemetry I2C Display Header"
+  },
+  {
+    "ref": "R9",
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-074K7L",
+    "lcsc": "C23162",
+    "desc": "I2C SDA Pull-Up"
+  },
+  {
+    "ref": "R10",
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603FR-074K7L",
+    "lcsc": "C23162",
+    "desc": "I2C SCL Pull-Up"
+  },
+  {
+    "ref": "U6",
+    "value": "E22-400M30S",
+    "footprint": "drone_rf:E22-400M30S",
+    "mpn": "EBYTE E22-400M30S",
+    "lcsc": "C492440",
+    "desc": "SX1268 433MHz 1W (30dBm) Long-Range SPI LoRa Module"
+  },
+  {
+    "ref": "R19",
+    "value": "0R_50R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "mpn": "RC0603JR-070RL",
+    "lcsc": "C21189",
+    "desc": "50-ohm RF Feed Coupling Jumper"
+  },
+  {
+    "ref": "J5",
+    "value": "SMA_433M",
+    "footprint": "Connector_Coaxial:SMA_Molex_73251-1153_EdgeMount_Horizontal",
+    "mpn": "SMA-KE-1.6MM",
+    "lcsc": "C496550",
+    "desc": "50-Ohm Edge-Mount SMA Female (433MHz Antenna)"
+  },
+  {
+    "ref": "JP1",
+    "value": "PWR_SEL_3V3",
+    "footprint": "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm",
+    "mpn": "SJ3_DEFAULT_3V3",
+    "lcsc": "",
+    "desc": "RF2 Power Select (Default 1-2 = 3.3V; Optional 2-3 = 5V for E01-2G4M27D ONLY)"
+  },
+  {
+    "ref": "C23",
+    "value": "100uF/16V",
+    "footprint": "Capacitor_SMD:CP_Elec_6.3x7.7",
+    "mpn": "EEE-FK1C101P",
+    "lcsc": "C127307",
+    "desc": "RF2 Local Bulk Tank Cap"
+  },
+  {
+    "ref": "C24",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "mpn": "CL10B104KB8NNNC",
+    "lcsc": "C14663",
+    "desc": "RF2 Local HF Decoupling"
+  },
+  {
+    "ref": "J6",
+    "value": "nRF24_PA_LNA / E01-2G4M27D",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical",
+    "mpn": "EBYTE E01-2G4M27D / nRF24L01+PA+LNA",
+    "lcsc": "C5122575",
+    "desc": "2.4GHz PA+LNA 2Mbps Digital FPV Video Module Socket (2x4 2.54mm)"
+  }
+]

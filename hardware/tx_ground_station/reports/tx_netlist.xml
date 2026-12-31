@@ -1,0 +1,2197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/antigravity/esp32-longrange-fpv-drone/hardware/tx_ground_station/drone_tx_lr_fpv.kicad_sch</source>
+    <date>Thu 31 Dec 2026 07:39:24 PM UTC</date>
+    <tool>Eeschema 7.0.11+dfsg-1build4</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>DRONE LR-FPV TX CONTROLLER (433MHz 1W + 2.4GHz FPV)</title>
+        <company>Drone LR-FPV Hardware Engineering</company>
+        <rev>1.0</rev>
+        <date>2026-12-31</date>
+        <source>drone_tx_lr_fpv.kicad_sch</source>
+        <comment number="1" value="2S-3S LiPo -&gt; LM2596S-5.0 (D2PAK-5) -&gt; Dual AMS1117-3.3 | 94x76mm 4L"/>
+        <comment number="2" value="ESP32-S3-N16R8 + E22-400M30S (1W) + nRF24L01+ PA+LNA / E01-2G4M27D"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="BZ1">
+      <value>BUZZER_5V</value>
+      <footprint>Buzzer_Beeper:Buzzer_12x9.5RM7.6</footprint>
+      <fields>
+        <field name="Description">5V Active Telemetry Alarm Buzzer</field>
+        <field name="LCSC">C96094</field>
+        <field name="MPN">TMB12A05</field>
+      </fields>
+      <libsource lib="drone_rf" part="BUZZER_2P" description=""/>
+      <property name="MPN" value="TMB12A05"/>
+      <property name="LCSC" value="C96094"/>
+      <property name="Description" value="5V Active Telemetry Alarm Buzzer"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e120d6fc-e05e-448b-9f00-0d09d8fdb23f</tstamps>
+    </comp>
+    <comp ref="C1">
+      <value>470uF/25V</value>
+      <footprint>Capacitor_SMD:CP_Elec_8x10.5</footprint>
+      <fields>
+        <field name="Description">470uF 25V Low-ESR Bulk Input Cap</field>
+        <field name="LCSC">C127319</field>
+        <field name="MPN">EEE-FK1E471P</field>
+      </fields>
+      <libsource lib="drone_rf" part="CP_V" description=""/>
+      <property name="MPN" value="EEE-FK1E471P"/>
+      <property name="LCSC" value="C127319"/>
+      <property name="Description" value="470uF 25V Low-ESR Bulk Input Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a5f722a-6901-472f-975a-05092264050f</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>10uF/25V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Description">10uF 25V X7R HF Input Cap</field>
+        <field name="LCSC">C13585</field>
+        <field name="MPN">CL31B106KAHNNNE</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL31B106KAHNNNE"/>
+      <property name="LCSC" value="C13585"/>
+      <property name="Description" value="10uF 25V X7R HF Input Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b627d258-27dd-4496-956c-77236f58bdb3</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">100nF 25V Bypass Cap</field>
+        <field name="LCSC">C49678</field>
+        <field name="MPN">CL21B104KBCNNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="Description" value="100nF 25V Bypass Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>efc4a80c-5328-4be5-92f3-1b1b715391a2</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>220uF/16V</value>
+      <footprint>Capacitor_SMD:CP_Elec_8x10.5</footprint>
+      <fields>
+        <field name="Description">220uF 16V Low-ESR Buck Output Cap</field>
+        <field name="LCSC">C127311</field>
+        <field name="MPN">EEE-FK1C221P</field>
+      </fields>
+      <libsource lib="drone_rf" part="CP_V" description=""/>
+      <property name="MPN" value="EEE-FK1C221P"/>
+      <property name="LCSC" value="C127311"/>
+      <property name="Description" value="220uF 16V Low-ESR Buck Output Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>85396ecd-694a-4d11-be85-defcd6870831</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>22uF/16V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Description">22uF 16V X7R Output Cap</field>
+        <field name="LCSC">C12891</field>
+        <field name="MPN">CL31A226KPHNNNE</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL31A226KPHNNNE"/>
+      <property name="LCSC" value="C12891"/>
+      <property name="Description" value="22uF 16V X7R Output Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12ad9319-4625-44c1-aacc-6d319b9b01b2</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">100nF HF Output Bypass</field>
+        <field name="LCSC">C49678</field>
+        <field name="MPN">CL21B104KBCNNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="Description" value="100nF HF Output Bypass"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fc880cc5-2444-4357-9602-06503d22b88e</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">ADC Anti-Alias Filter Cap</field>
+        <field name="LCSC">C49678</field>
+        <field name="MPN">CL21B104KBCNNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="Description" value="ADC Anti-Alias Filter Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7d31535c-90db-4b24-9573-88780a8ef935</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">LDO1 Input Cap</field>
+        <field name="LCSC">C15850</field>
+        <field name="MPN">CL21A106KAYNNNE</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL21A106KAYNNNE"/>
+      <property name="LCSC" value="C15850"/>
+      <property name="Description" value="LDO1 Input Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ef66a0b-da0d-4fe6-8cf1-a3e1c9ebb7ff</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>22uF</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Description">LDO1 Output Bulk Cap</field>
+        <field name="LCSC">C12891</field>
+        <field name="MPN">CL31A226KPHNNNE</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL31A226KPHNNNE"/>
+      <property name="LCSC" value="C12891"/>
+      <property name="Description" value="LDO1 Output Bulk Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>588a26ef-e61b-4a54-b58f-aa65e4dedeaa</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">LDO1 Output HF Bypass</field>
+        <field name="LCSC">C49678</field>
+        <field name="MPN">CL21B104KBCNNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="Description" value="LDO1 Output HF Bypass"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>203ed81b-a780-4b81-a68f-2522b12d5a71</tstamps>
+    </comp>
+    <comp ref="C11">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">LDO2 Input Cap</field>
+        <field name="LCSC">C15850</field>
+        <field name="MPN">CL21A106KAYNNNE</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL21A106KAYNNNE"/>
+      <property name="LCSC" value="C15850"/>
+      <property name="Description" value="LDO2 Input Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d2957cf3-69bc-421b-8481-1da8d042d0ed</tstamps>
+    </comp>
+    <comp ref="C12">
+      <value>22uF</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Description">LDO2 RF Output Cap</field>
+        <field name="LCSC">C12891</field>
+        <field name="MPN">CL31A226KPHNNNE</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL31A226KPHNNNE"/>
+      <property name="LCSC" value="C12891"/>
+      <property name="Description" value="LDO2 RF Output Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>59c548bc-62c9-4e8a-a54f-d54d2a12bb12</tstamps>
+    </comp>
+    <comp ref="C13">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">LDO2 HF Bypass</field>
+        <field name="LCSC">C49678</field>
+        <field name="MPN">CL21B104KBCNNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="Description" value="LDO2 HF Bypass"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8ce73869-4d6a-43ea-963f-414dafe5b375</tstamps>
+    </comp>
+    <comp ref="C14">
+      <value>10nF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">LDO2 2.4GHz Bypass</field>
+        <field name="LCSC">C57112</field>
+        <field name="MPN">CL10B103KB8NNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL10B103KB8NNNC"/>
+      <property name="LCSC" value="C57112"/>
+      <property name="Description" value="LDO2 2.4GHz Bypass"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7cb6f9e3-d9dd-4cdf-bd69-ece9653e6311</tstamps>
+    </comp>
+    <comp ref="C15">
+      <value>100uF/16V</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x7.7</footprint>
+      <fields>
+        <field name="Description">100uF Low-ESR 1W PA Burst Tank Cap</field>
+        <field name="LCSC">C127307</field>
+        <field name="MPN">EEE-FK1C101P</field>
+      </fields>
+      <libsource lib="drone_rf" part="CP_V" description=""/>
+      <property name="MPN" value="EEE-FK1C101P"/>
+      <property name="LCSC" value="C127307"/>
+      <property name="Description" value="100uF Low-ESR 1W PA Burst Tank Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3192ee98-abf6-4df4-9791-cd2979b4c40f</tstamps>
+    </comp>
+    <comp ref="C16">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Description">10uF RF1 Filter Cap</field>
+        <field name="LCSC">C13585</field>
+        <field name="MPN">CL31B106KAHNNNE</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL31B106KAHNNNE"/>
+      <property name="LCSC" value="C13585"/>
+      <property name="Description" value="10uF RF1 Filter Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f3be81ac-efbf-45d5-aa04-da2c219cf822</tstamps>
+    </comp>
+    <comp ref="C17">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">100nF RF1 Bypass</field>
+        <field name="LCSC">C49678</field>
+        <field name="MPN">CL21B104KBCNNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="LCSC" value="C49678"/>
+      <property name="Description" value="100nF RF1 Bypass"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db09ab7c-a459-452b-bd16-5ba2e5a035c0</tstamps>
+    </comp>
+    <comp ref="C18">
+      <value>33pF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">33pF 433MHz RF Decoupling</field>
+        <field name="LCSC">C1663</field>
+        <field name="MPN">CL10C330JB8NNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL10C330JB8NNNC"/>
+      <property name="LCSC" value="C1663"/>
+      <property name="Description" value="33pF 433MHz RF Decoupling"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5756255b-7191-48e4-a64b-c90e89ab106b</tstamps>
+    </comp>
+    <comp ref="C19">
+      <value>22uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">ESP32-S3 Local Bulk Cap</field>
+        <field name="LCSC">C45783</field>
+        <field name="MPN">CL21A226MAQNNNE</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL21A226MAQNNNE"/>
+      <property name="LCSC" value="C45783"/>
+      <property name="Description" value="ESP32-S3 Local Bulk Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>92d7b77e-d073-4319-9a5d-c4910f1fb2b0</tstamps>
+    </comp>
+    <comp ref="C20">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">ESP32-S3 Local HF Bypass</field>
+        <field name="LCSC">C14663</field>
+        <field name="MPN">CL10B104KB8NNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL10B104KB8NNNC"/>
+      <property name="LCSC" value="C14663"/>
+      <property name="Description" value="ESP32-S3 Local HF Bypass"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>84b236b2-67e7-4023-a3ea-35c5fb6cbd03</tstamps>
+    </comp>
+    <comp ref="C21">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">EN Power-On Reset RC Delay</field>
+        <field name="LCSC">C15849</field>
+        <field name="MPN">CL10A105KB8NNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL10A105KB8NNNC"/>
+      <property name="LCSC" value="C15849"/>
+      <property name="Description" value="EN Power-On Reset RC Delay"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a3b7d7a7-e76f-4629-bd72-4bdc1ea885eb</tstamps>
+    </comp>
+    <comp ref="C22">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">USB VBUS Bypass Cap</field>
+        <field name="LCSC">C14663</field>
+        <field name="MPN">CL10B104KB8NNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL10B104KB8NNNC"/>
+      <property name="LCSC" value="C14663"/>
+      <property name="Description" value="USB VBUS Bypass Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ea70586-913c-4b37-81b2-b34b0b9733e7</tstamps>
+    </comp>
+    <comp ref="C23">
+      <value>100uF/16V</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x7.7</footprint>
+      <fields>
+        <field name="Description">RF2 Local Bulk Tank Cap</field>
+        <field name="LCSC">C127307</field>
+        <field name="MPN">EEE-FK1C101P</field>
+      </fields>
+      <libsource lib="drone_rf" part="CP_V" description=""/>
+      <property name="MPN" value="EEE-FK1C101P"/>
+      <property name="LCSC" value="C127307"/>
+      <property name="Description" value="RF2 Local Bulk Tank Cap"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>11e30d71-ca48-46b4-9a27-3989e9e191e3</tstamps>
+    </comp>
+    <comp ref="C24">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">RF2 Local HF Decoupling</field>
+        <field name="LCSC">C14663</field>
+        <field name="MPN">CL10B104KB8NNNC</field>
+      </fields>
+      <libsource lib="drone_rf" part="C_V" description=""/>
+      <property name="MPN" value="CL10B104KB8NNNC"/>
+      <property name="LCSC" value="C14663"/>
+      <property name="Description" value="RF2 Local HF Decoupling"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12b450ef-09d3-45c6-bf26-866b0d8aa2cc</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>SMBJ15A</value>
+      <footprint>Diode_SMD:D_SMC</footprint>
+      <fields>
+        <field name="Description">15V 600W TVS Surge Diode</field>
+        <field name="LCSC">C84692</field>
+        <field name="MPN">SMBJ15A</field>
+      </fields>
+      <libsource lib="drone_rf" part="DZ_V" description=""/>
+      <property name="MPN" value="SMBJ15A"/>
+      <property name="LCSC" value="C84692"/>
+      <property name="Description" value="15V 600W TVS Surge Diode"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3f935ff1-5c85-4177-84ca-786fd7d56ae9</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>SS54</value>
+      <footprint>Diode_SMD:D_SMC</footprint>
+      <fields>
+        <field name="Description">5A 40V Schottky Catch Diode SMC</field>
+        <field name="LCSC">C22452</field>
+        <field name="MPN">SS54</field>
+      </fields>
+      <libsource lib="drone_rf" part="D_V" description=""/>
+      <property name="MPN" value="SS54"/>
+      <property name="LCSC" value="C22452"/>
+      <property name="Description" value="5A 40V Schottky Catch Diode SMC"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a80fbfb5-224c-43e9-8007-cdfdeff7c799</tstamps>
+    </comp>
+    <comp ref="D3">
+      <value>SS34</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <fields>
+        <field name="Description">5V Battery OR-ing Diode</field>
+        <field name="LCSC">C8678</field>
+        <field name="MPN">SS34</field>
+      </fields>
+      <libsource lib="drone_rf" part="D_H" description=""/>
+      <property name="MPN" value="SS34"/>
+      <property name="LCSC" value="C8678"/>
+      <property name="Description" value="5V Battery OR-ing Diode"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>73a8e053-f020-4ad8-8a5d-a3fc8c66cabf</tstamps>
+    </comp>
+    <comp ref="D4">
+      <value>SS34</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <fields>
+        <field name="Description">USB VBUS OR-ing Diode (No Backfeed)</field>
+        <field name="LCSC">C8678</field>
+        <field name="MPN">SS34</field>
+      </fields>
+      <libsource lib="drone_rf" part="D_H" description=""/>
+      <property name="MPN" value="SS34"/>
+      <property name="LCSC" value="C8678"/>
+      <property name="Description" value="USB VBUS OR-ing Diode (No Backfeed)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1bd63c8b-ca68-4325-ad41-f423dc2f97ee</tstamps>
+    </comp>
+    <comp ref="D5">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Description">Buzzer Flyback Diode</field>
+        <field name="LCSC">C2099</field>
+        <field name="MPN">1N4148W</field>
+      </fields>
+      <libsource lib="drone_rf" part="D_V" description=""/>
+      <property name="MPN" value="1N4148W"/>
+      <property name="LCSC" value="C2099"/>
+      <property name="Description" value="Buzzer Flyback Diode"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>351318a9-cd20-4b9a-b938-ccd3264c3ea9</tstamps>
+    </comp>
+    <comp ref="DZ1">
+      <value>BZT52C12</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Description">12V Zener Vgs Clamp</field>
+        <field name="LCSC">C8063</field>
+        <field name="MPN">BZT52C12</field>
+      </fields>
+      <libsource lib="drone_rf" part="DZ_V" description=""/>
+      <property name="MPN" value="BZT52C12"/>
+      <property name="LCSC" value="C8063"/>
+      <property name="Description" value="12V Zener Vgs Clamp"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8bfb6e43-41d3-44ea-ab5a-23542202a04e</tstamps>
+    </comp>
+    <comp ref="F1">
+      <value>3A_PTC</value>
+      <footprint>Fuse:Fuse_1812_4532Metric</footprint>
+      <fields>
+        <field name="Description">3A 16V Resettable PTC Fuse</field>
+        <field name="LCSC">C70091</field>
+        <field name="MPN">SMD1812P300TF/16</field>
+      </fields>
+      <libsource lib="drone_rf" part="FUSE_H" description=""/>
+      <property name="MPN" value="SMD1812P300TF/16"/>
+      <property name="LCSC" value="C70091"/>
+      <property name="Description" value="3A 16V Resettable PTC Fuse"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3c8ec882-dc5b-4da1-91fa-53d857558170</tstamps>
+    </comp>
+    <comp ref="FB1">
+      <value>120R_3A</value>
+      <footprint>Inductor_SMD:L_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">3A RF Power Ferrite Bead</field>
+        <field name="LCSC">C1017</field>
+        <field name="MPN">BLM21PG121SN1D</field>
+      </fields>
+      <libsource lib="drone_rf" part="FB_H" description=""/>
+      <property name="MPN" value="BLM21PG121SN1D"/>
+      <property name="LCSC" value="C1017"/>
+      <property name="Description" value="3A RF Power Ferrite Bead"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bea0b365-9cf2-4fd1-a224-3a71cd51921e</tstamps>
+    </comp>
+    <comp ref="H1">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_DIN965_Pad</footprint>
+      <fields>
+        <field name="Description">M3 Grounded Mounting Hole</field>
+        <field name="MPN">M3_STANDOFF</field>
+      </fields>
+      <libsource lib="drone_rf" part="MH_M3" description=""/>
+      <property name="MPN" value="M3_STANDOFF"/>
+      <property name="Description" value="M3 Grounded Mounting Hole"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8e0ac0bb-f7fb-44a9-8492-1c550c7d88de</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_DIN965_Pad</footprint>
+      <fields>
+        <field name="Description">M3 Grounded Mounting Hole</field>
+        <field name="MPN">M3_STANDOFF</field>
+      </fields>
+      <libsource lib="drone_rf" part="MH_M3" description=""/>
+      <property name="MPN" value="M3_STANDOFF"/>
+      <property name="Description" value="M3 Grounded Mounting Hole"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4f307437-d4bc-42f5-adb1-c88359ced998</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_DIN965_Pad</footprint>
+      <fields>
+        <field name="Description">M3 Grounded Mounting Hole</field>
+        <field name="MPN">M3_STANDOFF</field>
+      </fields>
+      <libsource lib="drone_rf" part="MH_M3" description=""/>
+      <property name="MPN" value="M3_STANDOFF"/>
+      <property name="Description" value="M3 Grounded Mounting Hole"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c2be3d00-e7cd-48d7-86d4-a2f62bc8487c</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_DIN965_Pad</footprint>
+      <fields>
+        <field name="Description">M3 Grounded Mounting Hole</field>
+        <field name="MPN">M3_STANDOFF</field>
+      </fields>
+      <libsource lib="drone_rf" part="MH_M3" description=""/>
+      <property name="MPN" value="M3_STANDOFF"/>
+      <property name="Description" value="M3 Grounded Mounting Hole"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>29e9a35d-872c-4134-97e6-7c5676599651</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>XT30_2S_3S</value>
+      <footprint>Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">2S-3S LiPo Battery Input (6.5V-15V)</field>
+        <field name="LCSC">C2913283</field>
+        <field name="MPN">AMASS XT30PW-M</field>
+      </fields>
+      <libsource lib="drone_rf" part="XT30_2P" description=""/>
+      <property name="MPN" value="AMASS XT30PW-M"/>
+      <property name="LCSC" value="C2913283"/>
+      <property name="Description" value="2S-3S LiPo Battery Input (6.5V-15V)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76329a0e-b300-4cef-b1ed-e4e015dd9c4c</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>TYPE-C-31-M-12</value>
+      <footprint>Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12</footprint>
+      <fields>
+        <field name="Description">16-Pin USB Type-C Receptacle (Phone OTG)</field>
+        <field name="LCSC">C165948</field>
+        <field name="MPN">HRO TYPE-C-31-M-12</field>
+      </fields>
+      <libsource lib="drone_rf" part="USB_C_16P" description=""/>
+      <property name="MPN" value="HRO TYPE-C-31-M-12"/>
+      <property name="LCSC" value="C165948"/>
+      <property name="Description" value="16-Pin USB Type-C Receptacle (Phone OTG)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed8f5be7-9ece-4c31-a38a-388aac022085</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>UART0_DBG</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">UART0 Programming / Debug Header</field>
+        <field name="LCSC">C2897425</field>
+        <field name="MPN">HDR-1X4-2.54</field>
+      </fields>
+      <libsource lib="drone_rf" part="HDR_1X4" description=""/>
+      <property name="MPN" value="HDR-1X4-2.54"/>
+      <property name="LCSC" value="C2897425"/>
+      <property name="Description" value="UART0 Programming / Debug Header"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aa3af93b-da85-45b8-84a0-b33e72861ff8</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>OLED_I2C</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">0.96in OLED Telemetry I2C Display Header</field>
+        <field name="LCSC">C2897425</field>
+        <field name="MPN">HDR-1X4-2.54</field>
+      </fields>
+      <libsource lib="drone_rf" part="HDR_1X4" description=""/>
+      <property name="MPN" value="HDR-1X4-2.54"/>
+      <property name="LCSC" value="C2897425"/>
+      <property name="Description" value="0.96in OLED Telemetry I2C Display Header"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eec17b06-2581-498e-87c4-83e8833b4d7f</tstamps>
+    </comp>
+    <comp ref="J5">
+      <value>SMA_433M</value>
+      <footprint>Connector_Coaxial:SMA_Molex_73251-1153_EdgeMount_Horizontal</footprint>
+      <fields>
+        <field name="Description">50-Ohm Edge-Mount SMA Female (433MHz Antenna)</field>
+        <field name="LCSC">C496550</field>
+        <field name="MPN">SMA-KE-1.6MM</field>
+      </fields>
+      <libsource lib="drone_rf" part="SMA_EDGE" description=""/>
+      <property name="MPN" value="SMA-KE-1.6MM"/>
+      <property name="LCSC" value="C496550"/>
+      <property name="Description" value="50-Ohm Edge-Mount SMA Female (433MHz Antenna)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe509870-8858-4149-a75d-91003cadc023</tstamps>
+    </comp>
+    <comp ref="J6">
+      <value>nRF24_PA_LNA / E01-2G4M27D</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">2.4GHz PA+LNA 2Mbps Digital FPV Video Module Socket (2x4 2.54mm)</field>
+        <field name="LCSC">C5122575</field>
+        <field name="MPN">EBYTE E01-2G4M27D / nRF24L01+PA+LNA</field>
+      </fields>
+      <libsource lib="drone_rf" part="NRF24_2X4" description=""/>
+      <property name="MPN" value="EBYTE E01-2G4M27D / nRF24L01+PA+LNA"/>
+      <property name="LCSC" value="C5122575"/>
+      <property name="Description" value="2.4GHz PA+LNA 2Mbps Digital FPV Video Module Socket (2x4 2.54mm)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a5d40054-a551-4f85-8a02-25e2e4d33c09</tstamps>
+    </comp>
+    <comp ref="JP1">
+      <value>PWR_SEL_3V3</value>
+      <footprint>Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm</footprint>
+      <fields>
+        <field name="Description">RF2 Power Select (Default 1-2 = 3.3V; Optional 2-3 = 5V for E01-2G4M27D ONLY)</field>
+        <field name="MPN">SJ3_DEFAULT_3V3</field>
+      </fields>
+      <libsource lib="drone_rf" part="SJ_3P" description=""/>
+      <property name="MPN" value="SJ3_DEFAULT_3V3"/>
+      <property name="Description" value="RF2 Power Select (Default 1-2 = 3.3V; Optional 2-3 = 5V for E01-2G4M27D ONLY)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6316f3d5-fb6f-4c74-835b-ea9e2818f097</tstamps>
+    </comp>
+    <comp ref="L1">
+      <value>33uH/5A</value>
+      <footprint>Inductor_SMD:L_12x12mm_H6mm</footprint>
+      <fields>
+        <field name="Description">33uH 5A Shielded Power Inductor 12x12mm</field>
+        <field name="LCSC">C167220</field>
+        <field name="MPN">CDRH127-330MC</field>
+      </fields>
+      <libsource lib="drone_rf" part="L_H" description=""/>
+      <property name="MPN" value="CDRH127-330MC"/>
+      <property name="LCSC" value="C167220"/>
+      <property name="Description" value="33uH 5A Shielded Power Inductor 12x12mm"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9cd568bc-d2dd-45b3-9b07-bbe8cdbb0f72</tstamps>
+    </comp>
+    <comp ref="LED1">
+      <value>RED_5V</value>
+      <footprint>LED_SMD:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">5V Main Power LED</field>
+        <field name="LCSC">C84256</field>
+        <field name="MPN">KT-0805R</field>
+      </fields>
+      <libsource lib="drone_rf" part="LED_V" description=""/>
+      <property name="MPN" value="KT-0805R"/>
+      <property name="LCSC" value="C84256"/>
+      <property name="Description" value="5V Main Power LED"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8793297f-b082-422e-9625-d7033f6e6d85</tstamps>
+    </comp>
+    <comp ref="LED2">
+      <value>GRN_3V3</value>
+      <footprint>LED_SMD:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">3.3V Rail OK LED</field>
+        <field name="LCSC">C2297</field>
+        <field name="MPN">KT-0805G</field>
+      </fields>
+      <libsource lib="drone_rf" part="LED_V" description=""/>
+      <property name="MPN" value="KT-0805G"/>
+      <property name="LCSC" value="C2297"/>
+      <property name="Description" value="3.3V Rail OK LED"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2fca743d-35c7-4c67-bd66-482743f49f73</tstamps>
+    </comp>
+    <comp ref="LED3">
+      <value>BLU_433</value>
+      <footprint>LED_SMD:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">Status LED BLU_433</field>
+        <field name="LCSC">C2293</field>
+        <field name="MPN">LED_BLU_433</field>
+      </fields>
+      <libsource lib="drone_rf" part="LED_V" description=""/>
+      <property name="MPN" value="LED_BLU_433"/>
+      <property name="LCSC" value="C2293"/>
+      <property name="Description" value="Status LED BLU_433"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>82b5c4c9-b5a6-46be-bad4-ee3d02dd22a9</tstamps>
+    </comp>
+    <comp ref="LED4">
+      <value>GRN_FPV</value>
+      <footprint>LED_SMD:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">Status LED GRN_FPV</field>
+        <field name="LCSC">C2297</field>
+        <field name="MPN">LED_GRN_FPV</field>
+      </fields>
+      <libsource lib="drone_rf" part="LED_V" description=""/>
+      <property name="MPN" value="LED_GRN_FPV"/>
+      <property name="LCSC" value="C2297"/>
+      <property name="Description" value="Status LED GRN_FPV"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>84c314fe-2579-405d-b3b3-c7e6559b04ca</tstamps>
+    </comp>
+    <comp ref="LED5">
+      <value>AMB_BLE</value>
+      <footprint>LED_SMD:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">Status LED AMB_BLE</field>
+        <field name="LCSC">C2296</field>
+        <field name="MPN">LED_AMB_BLE</field>
+      </fields>
+      <libsource lib="drone_rf" part="LED_V" description=""/>
+      <property name="MPN" value="LED_AMB_BLE"/>
+      <property name="LCSC" value="C2296"/>
+      <property name="Description" value="Status LED AMB_BLE"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9fe21a40-4407-41f7-8bd4-ed5883bb796c</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>AO4407A</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="Description">30V 12A P-MOSFET Reverse Polarity Protection</field>
+        <field name="LCSC">C11270</field>
+        <field name="MPN">AO4407A</field>
+      </fields>
+      <libsource lib="drone_rf" part="AO4407A" description=""/>
+      <property name="MPN" value="AO4407A"/>
+      <property name="LCSC" value="C11270"/>
+      <property name="Description" value="30V 12A P-MOSFET Reverse Polarity Protection"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>421c3f4c-f2b4-4d22-8ce3-5c90a308df73</tstamps>
+    </comp>
+    <comp ref="Q2">
+      <value>S8050</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Description">NPN Buzzer Driver Transistor</field>
+        <field name="LCSC">C2146</field>
+        <field name="MPN">S8050-J3Y</field>
+      </fields>
+      <libsource lib="drone_rf" part="NPN_SOT23" description=""/>
+      <property name="MPN" value="S8050-J3Y"/>
+      <property name="LCSC" value="C2146"/>
+      <property name="Description" value="NPN Buzzer Driver Transistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9e05c5bb-ff23-41b4-a665-ee4e368144ad</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">P-MOSFET Gate Pull-Down</field>
+        <field name="LCSC">C17407</field>
+        <field name="MPN">RC0805FR-07100KL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="LCSC" value="C17407"/>
+      <property name="Description" value="P-MOSFET Gate Pull-Down"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a25ed0b-e608-4e16-ac30-0bb23171a84b</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">5V LED Current Limit</field>
+        <field name="LCSC">C17513</field>
+        <field name="MPN">RC0805FR-071KL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0805FR-071KL"/>
+      <property name="LCSC" value="C17513"/>
+      <property name="Description" value="5V LED Current Limit"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ac38d0b-33a8-4799-8679-179ce32d99df</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>100k_1%</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">VBAT Sense Divider High</field>
+        <field name="LCSC">C17407</field>
+        <field name="MPN">RC0805FR-07100KL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="LCSC" value="C17407"/>
+      <property name="Description" value="VBAT Sense Divider High"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1a8511be-b292-4732-a4fd-4c4e0b50cd68</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>33k_1%</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">VBAT Sense Divider Low</field>
+        <field name="LCSC">C17654</field>
+        <field name="MPN">RC0805FR-0733KL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0805FR-0733KL"/>
+      <property name="LCSC" value="C17654"/>
+      <property name="Description" value="VBAT Sense Divider Low"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0d93a436-25ff-4e82-851c-0d14985982ca</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>470R</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Description">3.3V LED Resistor</field>
+        <field name="LCSC">C17710</field>
+        <field name="MPN">RC0805FR-07470RL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0805FR-07470RL"/>
+      <property name="LCSC" value="C17710"/>
+      <property name="Description" value="3.3V LED Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>451d639b-f7ae-4d1d-ae48-ab551c78022d</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">EN Pull-Up</field>
+        <field name="LCSC">C25804</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="LCSC" value="C25804"/>
+      <property name="Description" value="EN Pull-Up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ba6acda4-2d17-4bef-8ea0-b533fbaec10e</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">BOOT Pull-Up</field>
+        <field name="LCSC">C25804</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="LCSC" value="C25804"/>
+      <property name="Description" value="BOOT Pull-Up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>78952dcc-460d-4e7c-b20a-3bc280166149</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">BIND Button Pull-Up</field>
+        <field name="LCSC">C25804</field>
+        <field name="MPN">RC0603FR-0710KL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0603FR-0710KL"/>
+      <property name="LCSC" value="C25804"/>
+      <property name="Description" value="BIND Button Pull-Up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7e738a91-a0b4-4537-9147-2afb13e1e9e5</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>4.7k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">I2C SDA Pull-Up</field>
+        <field name="LCSC">C23162</field>
+        <field name="MPN">RC0603FR-074K7L</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0603FR-074K7L"/>
+      <property name="LCSC" value="C23162"/>
+      <property name="Description" value="I2C SDA Pull-Up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>776ea090-f694-490a-b85a-8965da5de5b7</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>4.7k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">I2C SCL Pull-Up</field>
+        <field name="LCSC">C23162</field>
+        <field name="MPN">RC0603FR-074K7L</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0603FR-074K7L"/>
+      <property name="LCSC" value="C23162"/>
+      <property name="Description" value="I2C SCL Pull-Up"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3ef07191-f02f-46f9-873c-2e2ae09fdffe</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>330R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">Status LED Resistor</field>
+        <field name="LCSC">C23138</field>
+        <field name="MPN">RC0603FR-07330RL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0603FR-07330RL"/>
+      <property name="LCSC" value="C23138"/>
+      <property name="Description" value="Status LED Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89624096-9164-4bc6-bcba-fd07221a48f8</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>330R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">Status LED Resistor</field>
+        <field name="LCSC">C23138</field>
+        <field name="MPN">RC0603FR-07330RL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0603FR-07330RL"/>
+      <property name="LCSC" value="C23138"/>
+      <property name="Description" value="Status LED Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ac237233-a536-43f8-85d9-46ebed51a88a</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>330R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">Status LED Resistor</field>
+        <field name="LCSC">C23138</field>
+        <field name="MPN">RC0603FR-07330RL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0603FR-07330RL"/>
+      <property name="LCSC" value="C23138"/>
+      <property name="Description" value="Status LED Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5f277147-8cc9-4354-8333-4480380fc90a</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">Buzzer Base Resistor</field>
+        <field name="LCSC">C21190</field>
+        <field name="MPN">RC0603FR-071KL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_H" description=""/>
+      <property name="MPN" value="RC0603FR-071KL"/>
+      <property name="LCSC" value="C21190"/>
+      <property name="Description" value="Buzzer Base Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa30600a-e85a-4afe-827a-dd1562792ae2</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>5.1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">USB-C CC1 5.1k Device Rd</field>
+        <field name="LCSC">C23186</field>
+        <field name="MPN">RC0603FR-075K1L</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0603FR-075K1L"/>
+      <property name="LCSC" value="C23186"/>
+      <property name="Description" value="USB-C CC1 5.1k Device Rd"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cdce65e7-8eeb-4424-96b1-2c83f4763c70</tstamps>
+    </comp>
+    <comp ref="R16">
+      <value>5.1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">USB-C CC2 5.1k Device Rd</field>
+        <field name="LCSC">C23186</field>
+        <field name="MPN">RC0603FR-075K1L</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_V" description=""/>
+      <property name="MPN" value="RC0603FR-075K1L"/>
+      <property name="LCSC" value="C23186"/>
+      <property name="Description" value="USB-C CC2 5.1k Device Rd"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>55ff9efa-4fc1-44ad-813e-6c639f15082d</tstamps>
+    </comp>
+    <comp ref="R17">
+      <value>22R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">USB D- Series Termination</field>
+        <field name="LCSC">C23345</field>
+        <field name="MPN">RC0603FR-0722RL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_H" description=""/>
+      <property name="MPN" value="RC0603FR-0722RL"/>
+      <property name="LCSC" value="C23345"/>
+      <property name="Description" value="USB D- Series Termination"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1be43aac-7422-4870-88ed-40df7d3d515d</tstamps>
+    </comp>
+    <comp ref="R18">
+      <value>22R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">USB D+ Series Termination</field>
+        <field name="LCSC">C23345</field>
+        <field name="MPN">RC0603FR-0722RL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_H" description=""/>
+      <property name="MPN" value="RC0603FR-0722RL"/>
+      <property name="LCSC" value="C23345"/>
+      <property name="Description" value="USB D+ Series Termination"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89d036ea-e8c1-4dc8-be78-692a2c1bb376</tstamps>
+    </comp>
+    <comp ref="R19">
+      <value>0R_50R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Description">50-ohm RF Feed Coupling Jumper</field>
+        <field name="LCSC">C21189</field>
+        <field name="MPN">RC0603JR-070RL</field>
+      </fields>
+      <libsource lib="drone_rf" part="R_H" description=""/>
+      <property name="MPN" value="RC0603JR-070RL"/>
+      <property name="LCSC" value="C21189"/>
+      <property name="Description" value="50-ohm RF Feed Coupling Jumper"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>60dced50-96a8-4711-a369-bcb84bc70598</tstamps>
+    </comp>
+    <comp ref="SW1">
+      <value>RESET</value>
+      <footprint>Button_Switch_SMD:SW_SPST_TL3342</footprint>
+      <fields>
+        <field name="Description">Reset Tactile Button</field>
+        <field name="LCSC">C318884</field>
+        <field name="MPN">TS-1187A-B-A-B</field>
+      </fields>
+      <libsource lib="drone_rf" part="SW_V" description=""/>
+      <property name="MPN" value="TS-1187A-B-A-B"/>
+      <property name="LCSC" value="C318884"/>
+      <property name="Description" value="Reset Tactile Button"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a4d0d49-1cb8-4399-9276-941b70762228</tstamps>
+    </comp>
+    <comp ref="SW2">
+      <value>BOOT</value>
+      <footprint>Button_Switch_SMD:SW_SPST_TL3342</footprint>
+      <fields>
+        <field name="Description">BOOT Download Mode Button</field>
+        <field name="LCSC">C318884</field>
+        <field name="MPN">TS-1187A-B-A-B</field>
+      </fields>
+      <libsource lib="drone_rf" part="SW_V" description=""/>
+      <property name="MPN" value="TS-1187A-B-A-B"/>
+      <property name="LCSC" value="C318884"/>
+      <property name="Description" value="BOOT Download Mode Button"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d18b7559-9b28-4a78-84c7-c2c30e4c1888</tstamps>
+    </comp>
+    <comp ref="SW3">
+      <value>BIND</value>
+      <footprint>Button_Switch_SMD:SW_SPST_TL3342</footprint>
+      <fields>
+        <field name="Description">RF Bind / Mode Button</field>
+        <field name="LCSC">C318884</field>
+        <field name="MPN">TS-1187A-B-A-B</field>
+      </fields>
+      <libsource lib="drone_rf" part="SW_V" description=""/>
+      <property name="MPN" value="TS-1187A-B-A-B"/>
+      <property name="LCSC" value="C318884"/>
+      <property name="Description" value="RF Bind / Mode Button"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6161d7d2-a732-4604-958b-c0dfa1f41382</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>LM2596S-5.0</value>
+      <footprint>Package_TO_SOT_SMD:TO-263-5_TabPin3</footprint>
+      <fields>
+        <field name="Description">5.0V 3A Buck Regulator D2PAK-5</field>
+        <field name="LCSC">C29781</field>
+        <field name="MPN">LM2596S-5.0/NOPB</field>
+      </fields>
+      <libsource lib="drone_rf" part="LM2596S_5V" description=""/>
+      <property name="MPN" value="LM2596S-5.0/NOPB"/>
+      <property name="LCSC" value="C29781"/>
+      <property name="Description" value="5.0V 3A Buck Regulator D2PAK-5"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca786b2a-4f91-46e3-a106-2d52172e704f</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>AMS1117-3.3</value>
+      <footprint>Package_TO_SOT_SMD:SOT-223-3_TabPin2</footprint>
+      <fields>
+        <field name="Description">1A 3.3V LDO Dedicated for ESP32-S3</field>
+        <field name="LCSC">C6186</field>
+        <field name="MPN">AMS1117-3.3</field>
+      </fields>
+      <libsource lib="drone_rf" part="AMS1117_3V3" description=""/>
+      <property name="MPN" value="AMS1117-3.3"/>
+      <property name="LCSC" value="C6186"/>
+      <property name="Description" value="1A 3.3V LDO Dedicated for ESP32-S3"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3e355602-254b-41a7-87c9-807f07472599</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>AMS1117-3.3</value>
+      <footprint>Package_TO_SOT_SMD:SOT-223-3_TabPin2</footprint>
+      <fields>
+        <field name="Description">1A 3.3V LDO Dedicated Low-Noise for 2.4GHz RF2</field>
+        <field name="LCSC">C6186</field>
+        <field name="MPN">AMS1117-3.3</field>
+      </fields>
+      <libsource lib="drone_rf" part="AMS1117_3V3" description=""/>
+      <property name="MPN" value="AMS1117-3.3"/>
+      <property name="LCSC" value="C6186"/>
+      <property name="Description" value="1A 3.3V LDO Dedicated Low-Noise for 2.4GHz RF2"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b1850b4c-6a5c-469b-bfc9-09a7ae005c1b</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>ESP32-S3-WROOM-1-N16R8</value>
+      <footprint>RF_Module:ESP32-S3-WROOM-1</footprint>
+      <fields>
+        <field name="Description">Dual-Core 240MHz MCU 16MB Flash 8MB PSRAM BLE5 USB</field>
+        <field name="LCSC">C2913202</field>
+        <field name="MPN">ESP32-S3-WROOM-1-N16R8</field>
+      </fields>
+      <libsource lib="drone_rf" part="ESP32_S3_WROOM_1" description=""/>
+      <property name="MPN" value="ESP32-S3-WROOM-1-N16R8"/>
+      <property name="LCSC" value="C2913202"/>
+      <property name="Description" value="Dual-Core 240MHz MCU 16MB Flash 8MB PSRAM BLE5 USB"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef0d4709-de77-4b0e-9032-54a9b5e82632</tstamps>
+    </comp>
+    <comp ref="U5">
+      <value>USBLC6-2SC6</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <fields>
+        <field name="Description">USB 2.0 15kV ESD Protection Array</field>
+        <field name="LCSC">C7519</field>
+        <field name="MPN">USBLC6-2SC6</field>
+      </fields>
+      <libsource lib="drone_rf" part="USBLC6_2SC6" description=""/>
+      <property name="MPN" value="USBLC6-2SC6"/>
+      <property name="LCSC" value="C7519"/>
+      <property name="Description" value="USB 2.0 15kV ESD Protection Array"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4065b56d-ef74-444b-b9fa-c38577d0c10f</tstamps>
+    </comp>
+    <comp ref="U6">
+      <value>E22-400M30S</value>
+      <footprint>drone_rf:E22-400M30S</footprint>
+      <fields>
+        <field name="Description">SX1268 433MHz 1W (30dBm) Long-Range SPI LoRa Module</field>
+        <field name="LCSC">C492440</field>
+        <field name="MPN">EBYTE E22-400M30S</field>
+      </fields>
+      <libsource lib="drone_rf" part="E22_400M30S" description=""/>
+      <property name="MPN" value="EBYTE E22-400M30S"/>
+      <property name="LCSC" value="C492440"/>
+      <property name="Description" value="SX1268 433MHz 1W (30dBm) Long-Range SPI LoRa Module"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="drone_tx_lr_fpv.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>06d33fa8-b48a-46d2-ac60-9028c64d18e1</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="drone_rf" part="AMS1117_3V3">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AMS1117_3V3</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="VOUT" type="power_out"/>
+        <pin num="3" name="VIN" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="AO4407A">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">AO4407A</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="S1" type="passive"/>
+        <pin num="2" name="S2" type="passive"/>
+        <pin num="3" name="S3" type="passive"/>
+        <pin num="4" name="G" type="input"/>
+        <pin num="5" name="D1" type="passive"/>
+        <pin num="6" name="D2" type="passive"/>
+        <pin num="7" name="D3" type="passive"/>
+        <pin num="8" name="D4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="BUZZER_2P">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">BZ</field>
+        <field name="Value">BUZZER_2P</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="CP_V">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">220uF</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="C_V">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100nF</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="DZ_V">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BZT52C12</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="D_H">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">SS34</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="D_V">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">SS54</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="E22_400M30S">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">E22_400M30S</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND1" type="power_in"/>
+        <pin num="2" name="GND2" type="power_in"/>
+        <pin num="3" name="GND3" type="power_in"/>
+        <pin num="4" name="GND4" type="power_in"/>
+        <pin num="5" name="GND5" type="power_in"/>
+        <pin num="6" name="RXEN" type="input"/>
+        <pin num="7" name="TXEN" type="input"/>
+        <pin num="8" name="DIO2" type="bidirectional"/>
+        <pin num="9" name="VCC_9(5V)" type="power_in"/>
+        <pin num="10" name="VCC_10(5V)" type="power_in"/>
+        <pin num="11" name="GND11" type="power_in"/>
+        <pin num="12" name="GND12" type="power_in"/>
+        <pin num="13" name="DIO1" type="bidirectional"/>
+        <pin num="14" name="BUSY" type="output"/>
+        <pin num="15" name="NRST" type="input"/>
+        <pin num="16" name="MISO" type="output"/>
+        <pin num="17" name="MOSI" type="input"/>
+        <pin num="18" name="SCK" type="input"/>
+        <pin num="19" name="NSS" type="input"/>
+        <pin num="20" name="GND20" type="power_in"/>
+        <pin num="21" name="ANT_50R" type="output"/>
+        <pin num="22" name="GND22" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="ESP32_S3_WROOM_1">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32_S3_WROOM_1</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND1" type="power_in"/>
+        <pin num="2" name="3V3" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="IO4/LEDFPV" type="bidirectional"/>
+        <pin num="5" name="IO5/LEDBLE" type="bidirectional"/>
+        <pin num="6" name="IO6/BUZZ" type="bidirectional"/>
+        <pin num="7" name="IO7/BTN" type="bidirectional"/>
+        <pin num="8" name="IO15/NC" type="bidirectional"/>
+        <pin num="9" name="IO16/NC" type="bidirectional"/>
+        <pin num="10" name="IO17/NRF_CE" type="bidirectional"/>
+        <pin num="11" name="IO18/NRF_IRQ" type="bidirectional"/>
+        <pin num="12" name="IO8/SDA" type="bidirectional"/>
+        <pin num="13" name="IO19/USB_D-" type="bidirectional"/>
+        <pin num="14" name="IO20/USB_D+" type="bidirectional"/>
+        <pin num="15" name="IO3/STRAP" type="bidirectional"/>
+        <pin num="16" name="IO46/STRAP" type="bidirectional"/>
+        <pin num="17" name="IO9/SCL" type="bidirectional"/>
+        <pin num="18" name="IO10/LORA_NSS" type="bidirectional"/>
+        <pin num="19" name="IO11/LORA_MOSI" type="bidirectional"/>
+        <pin num="20" name="IO12/LORA_SCK" type="bidirectional"/>
+        <pin num="21" name="IO13/LORA_MISO" type="bidirectional"/>
+        <pin num="22" name="IO14/LORA_RST" type="bidirectional"/>
+        <pin num="23" name="IO21/LORA_BSY" type="bidirectional"/>
+        <pin num="24" name="IO47/LORA_DIO1" type="bidirectional"/>
+        <pin num="25" name="IO48/LORA_RXE" type="bidirectional"/>
+        <pin num="26" name="IO45/STRAP" type="bidirectional"/>
+        <pin num="27" name="IO0/BOOT" type="bidirectional"/>
+        <pin num="28" name="IO35/PSRAM" type="bidirectional"/>
+        <pin num="29" name="IO36/PSRAM" type="bidirectional"/>
+        <pin num="30" name="IO37/PSRAM" type="bidirectional"/>
+        <pin num="31" name="IO38/LORA_TXE" type="bidirectional"/>
+        <pin num="32" name="IO39/NRF_SCK" type="bidirectional"/>
+        <pin num="33" name="IO40/NRF_MOSI" type="bidirectional"/>
+        <pin num="34" name="IO41/NRF_MISO" type="bidirectional"/>
+        <pin num="35" name="IO42/NRF_CSN" type="bidirectional"/>
+        <pin num="36" name="IO44/RXD0" type="bidirectional"/>
+        <pin num="37" name="IO43/TXD0" type="bidirectional"/>
+        <pin num="38" name="IO2/LED433" type="bidirectional"/>
+        <pin num="39" name="IO1/ADC1_0" type="bidirectional"/>
+        <pin num="40" name="GND40" type="power_in"/>
+        <pin num="41" name="EPAD/GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="FB_H">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">FB</field>
+        <field name="Value">120R</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="FUSE_H">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">3A</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="HDR_1X4">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">HDR_1X4</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="P1" type="passive"/>
+        <pin num="2" name="P2" type="passive"/>
+        <pin num="3" name="P3" type="passive"/>
+        <pin num="4" name="P4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="LED_V">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="LM2596S_5V">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LM2596S_5V</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="SW_OUT" type="power_out"/>
+        <pin num="3" name="GND/TAB" type="power_in"/>
+        <pin num="4" name="FB" type="input"/>
+        <pin num="5" name="~{ON}/OFF" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="L_H">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">33uH</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="MH_M3">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MH_M3</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="NPN_SOT23">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">NPN_SOT23</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="NRF24_2X4">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">NRF24_2X4</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="VCC" type="power_in"/>
+        <pin num="3" name="CE" type="input"/>
+        <pin num="4" name="CSN" type="input"/>
+        <pin num="5" name="SCK" type="input"/>
+        <pin num="6" name="MOSI" type="input"/>
+        <pin num="7" name="MISO" type="output"/>
+        <pin num="8" name="IRQ" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="R_H">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="R_V">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="SJ_3P">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">SJ_3P</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="3V3" type="passive"/>
+        <pin num="2" name="OUT" type="passive"/>
+        <pin num="3" name="5V" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="SMA_EDGE">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">SMA_EDGE</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="RF" type="passive"/>
+        <pin num="2" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="SW_V">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="USBLC6_2SC6">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">USBLC6_2SC6</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IO1_A" type="passive"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="IO2_A" type="passive"/>
+        <pin num="4" name="IO2_B" type="passive"/>
+        <pin num="5" name="VBUS" type="power_in"/>
+        <pin num="6" name="IO1_B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="USB_C_16P">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">USB_C_16P</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND_A1" type="power_in"/>
+        <pin num="A4" name="VBUS_A4" type="power_out"/>
+        <pin num="A5" name="CC1" type="bidirectional"/>
+        <pin num="A6" name="DP1" type="bidirectional"/>
+        <pin num="A7" name="DN1" type="bidirectional"/>
+        <pin num="A8" name="SBU1" type="bidirectional"/>
+        <pin num="A9" name="VBUS_A9" type="power_out"/>
+        <pin num="A12" name="GND_A12" type="power_in"/>
+        <pin num="B1" name="GND_B1" type="power_in"/>
+        <pin num="B4" name="VBUS_B4" type="power_out"/>
+        <pin num="B5" name="CC2" type="bidirectional"/>
+        <pin num="B6" name="DP2" type="bidirectional"/>
+        <pin num="B7" name="DN2" type="bidirectional"/>
+        <pin num="B8" name="SBU2" type="bidirectional"/>
+        <pin num="B9" name="VBUS_B9" type="power_out"/>
+        <pin num="B12" name="GND_B12" type="power_in"/>
+        <pin num="S1" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="drone_rf" part="XT30_2P">
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">XT30_2P</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND-" type="power_out"/>
+        <pin num="2" name="VBAT+" type="power_out"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries/>
+  <nets>
+    <net code="1" name="+3V3_MCU">
+      <node ref="C10" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C19" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C20" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C9" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="P1" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="P1" pintype="passive"/>
+      <node ref="R10" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R5" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R6" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R7" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R8" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R9" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="VOUT" pintype="power_out"/>
+      <node ref="U4" pin="2" pinfunction="3V3" pintype="power_in"/>
+    </net>
+    <net code="2" name="+3V3_RF2">
+      <node ref="C12" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C13" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C14" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="JP1" pin="1" pinfunction="3V3" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="VOUT" pintype="power_out"/>
+    </net>
+    <net code="3" name="+5V_MAIN">
+      <node ref="BZ1" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C11" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C4" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C5" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C6" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="D3" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="D5" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="FB1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="JP1" pin="3" pinfunction="5V" pintype="passive"/>
+      <node ref="L1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="FB" pintype="input"/>
+      <node ref="U3" pin="3" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="4" name="+5V_RF1">
+      <node ref="C15" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C16" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C17" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C18" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="FB1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U6" pin="10" pinfunction="VCC_10(5V)" pintype="power_in"/>
+      <node ref="U6" pin="9" pinfunction="VCC_9(5V)" pintype="power_in"/>
+    </net>
+    <net code="5" name="+5V_SYS">
+      <node ref="C8" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="D4" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="6" name="+VBAT">
+      <node ref="C1" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="DZ1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="Q1" pin="1" pinfunction="S1" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="S2" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="S3" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="7" name="/BTN_BIND">
+      <node ref="R8" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="SW3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="7" pinfunction="IO7/BTN" pintype="bidirectional"/>
+    </net>
+    <net code="8" name="/BUCK_SW">
+      <node ref="D2" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="L1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="SW_OUT" pintype="power_out"/>
+    </net>
+    <net code="9" name="/BUZZ_CTRL">
+      <node ref="R14" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="IO6/BUZZ" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="/LED_FPV_2G4">
+      <node ref="R12" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="IO4/LEDFPV" pintype="bidirectional"/>
+    </net>
+    <net code="11" name="/LED_LINK_433">
+      <node ref="R11" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="38" pinfunction="IO2/LED433" pintype="bidirectional"/>
+    </net>
+    <net code="12" name="/LED_USB_BLE">
+      <node ref="R13" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="IO5/LEDBLE" pintype="bidirectional"/>
+    </net>
+    <net code="13" name="/USB_DN_CONN">
+      <node ref="J2" pin="A7" pinfunction="DN1" pintype="bidirectional"/>
+      <node ref="J2" pin="B7" pinfunction="DN2" pintype="bidirectional"/>
+      <node ref="U5" pin="1" pinfunction="IO1_A" pintype="passive"/>
+    </net>
+    <net code="14" name="/USB_DP_CONN">
+      <node ref="J2" pin="A6" pinfunction="DP1" pintype="bidirectional"/>
+      <node ref="J2" pin="B6" pinfunction="DP2" pintype="bidirectional"/>
+      <node ref="U5" pin="3" pinfunction="IO2_A" pintype="passive"/>
+    </net>
+    <net code="15" name="/VCC_RF2">
+      <node ref="C23" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C24" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J6" pin="2" pinfunction="VCC" pintype="power_in"/>
+      <node ref="JP1" pin="2" pinfunction="OUT" pintype="passive"/>
+    </net>
+    <net code="16" name="ESP_BOOT">
+      <node ref="R7" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="SW2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="27" pinfunction="IO0/BOOT" pintype="bidirectional"/>
+    </net>
+    <net code="17" name="ESP_EN">
+      <node ref="C21" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R6" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="18" name="ESP_USB_DN">
+      <node ref="R17" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U4" pin="13" pinfunction="IO19/USB_D-" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="ESP_USB_DP">
+      <node ref="R18" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U4" pin="14" pinfunction="IO20/USB_D+" pintype="bidirectional"/>
+    </net>
+    <net code="20" name="GND">
+      <node ref="C1" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C10" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C11" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C12" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C13" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C14" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C15" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C16" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C17" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C18" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C19" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C20" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C21" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C22" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C23" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C24" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C5" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C6" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C7" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C8" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C9" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="H1" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="H2" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="H3" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="H4" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="GND-" pintype="power_out"/>
+      <node ref="J2" pin="A1" pinfunction="GND_A1" pintype="power_in"/>
+      <node ref="J2" pin="A12" pinfunction="GND_A12" pintype="power_in"/>
+      <node ref="J2" pin="B1" pinfunction="GND_B1" pintype="power_in"/>
+      <node ref="J2" pin="B12" pinfunction="GND_B12" pintype="power_in"/>
+      <node ref="J2" pin="S1" pinfunction="SHIELD" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="P2" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="P2" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="J6" pin="1" pinfunction="GND" pintype="power_in"/>
+      <node ref="LED1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="LED2" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="LED3" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="LED4" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="LED5" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="E" pintype="passive"/>
+      <node ref="R1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R15" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R16" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R4" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="SW2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="SW3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="GND/TAB" pintype="power_in"/>
+      <node ref="U1" pin="5" pinfunction="~{ON}/OFF" pintype="input"/>
+      <node ref="U2" pin="1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U3" pin="1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U4" pin="1" pinfunction="GND1" pintype="power_in"/>
+      <node ref="U4" pin="40" pinfunction="GND40" pintype="power_in"/>
+      <node ref="U4" pin="41" pinfunction="EPAD/GND" pintype="power_in"/>
+      <node ref="U5" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U6" pin="1" pinfunction="GND1" pintype="power_in"/>
+      <node ref="U6" pin="11" pinfunction="GND11" pintype="power_in"/>
+      <node ref="U6" pin="12" pinfunction="GND12" pintype="power_in"/>
+      <node ref="U6" pin="2" pinfunction="GND2" pintype="power_in"/>
+      <node ref="U6" pin="20" pinfunction="GND20" pintype="power_in"/>
+      <node ref="U6" pin="22" pinfunction="GND22" pintype="power_in"/>
+      <node ref="U6" pin="3" pinfunction="GND3" pintype="power_in"/>
+      <node ref="U6" pin="4" pinfunction="GND4" pintype="power_in"/>
+      <node ref="U6" pin="5" pinfunction="GND5" pintype="power_in"/>
+    </net>
+    <net code="21" name="I2C_SCL">
+      <node ref="J4" pin="3" pinfunction="P3" pintype="passive"/>
+      <node ref="R10" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U4" pin="17" pinfunction="IO9/SCL" pintype="bidirectional"/>
+    </net>
+    <net code="22" name="I2C_SDA">
+      <node ref="J4" pin="4" pinfunction="P4" pintype="passive"/>
+      <node ref="R9" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U4" pin="12" pinfunction="IO8/SDA" pintype="bidirectional"/>
+    </net>
+    <net code="23" name="LORA_BUSY">
+      <node ref="U4" pin="23" pinfunction="IO21/LORA_BSY" pintype="bidirectional"/>
+      <node ref="U6" pin="14" pinfunction="BUSY" pintype="output"/>
+    </net>
+    <net code="24" name="LORA_DIO1">
+      <node ref="U4" pin="24" pinfunction="IO47/LORA_DIO1" pintype="bidirectional"/>
+      <node ref="U6" pin="13" pinfunction="DIO1" pintype="bidirectional"/>
+    </net>
+    <net code="25" name="LORA_MISO">
+      <node ref="U4" pin="21" pinfunction="IO13/LORA_MISO" pintype="bidirectional"/>
+      <node ref="U6" pin="16" pinfunction="MISO" pintype="output"/>
+    </net>
+    <net code="26" name="LORA_MOSI">
+      <node ref="U4" pin="19" pinfunction="IO11/LORA_MOSI" pintype="bidirectional"/>
+      <node ref="U6" pin="17" pinfunction="MOSI" pintype="input"/>
+    </net>
+    <net code="27" name="LORA_NRST">
+      <node ref="U4" pin="22" pinfunction="IO14/LORA_RST" pintype="bidirectional"/>
+      <node ref="U6" pin="15" pinfunction="NRST" pintype="input"/>
+    </net>
+    <net code="28" name="LORA_NSS">
+      <node ref="U4" pin="18" pinfunction="IO10/LORA_NSS" pintype="bidirectional"/>
+      <node ref="U6" pin="19" pinfunction="NSS" pintype="input"/>
+    </net>
+    <net code="29" name="LORA_RXEN">
+      <node ref="U4" pin="25" pinfunction="IO48/LORA_RXE" pintype="bidirectional"/>
+      <node ref="U6" pin="6" pinfunction="RXEN" pintype="input"/>
+    </net>
+    <net code="30" name="LORA_SCK">
+      <node ref="U4" pin="20" pinfunction="IO12/LORA_SCK" pintype="bidirectional"/>
+      <node ref="U6" pin="18" pinfunction="SCK" pintype="input"/>
+    </net>
+    <net code="31" name="LORA_TXEN">
+      <node ref="U4" pin="31" pinfunction="IO38/LORA_TXE" pintype="bidirectional"/>
+      <node ref="U6" pin="7" pinfunction="TXEN" pintype="input"/>
+    </net>
+    <net code="32" name="NRF_CE">
+      <node ref="J6" pin="3" pinfunction="CE" pintype="input"/>
+      <node ref="U4" pin="10" pinfunction="IO17/NRF_CE" pintype="bidirectional"/>
+    </net>
+    <net code="33" name="NRF_CSN">
+      <node ref="J6" pin="4" pinfunction="CSN" pintype="input"/>
+      <node ref="U4" pin="35" pinfunction="IO42/NRF_CSN" pintype="bidirectional"/>
+    </net>
+    <net code="34" name="NRF_IRQ">
+      <node ref="J6" pin="8" pinfunction="IRQ" pintype="output"/>
+      <node ref="U4" pin="11" pinfunction="IO18/NRF_IRQ" pintype="bidirectional"/>
+    </net>
+    <net code="35" name="NRF_MISO">
+      <node ref="J6" pin="7" pinfunction="MISO" pintype="output"/>
+      <node ref="U4" pin="34" pinfunction="IO41/NRF_MISO" pintype="bidirectional"/>
+    </net>
+    <net code="36" name="NRF_MOSI">
+      <node ref="J6" pin="6" pinfunction="MOSI" pintype="input"/>
+      <node ref="U4" pin="33" pinfunction="IO40/NRF_MOSI" pintype="bidirectional"/>
+    </net>
+    <net code="37" name="NRF_SCK">
+      <node ref="J6" pin="5" pinfunction="SCK" pintype="input"/>
+      <node ref="U4" pin="32" pinfunction="IO39/NRF_SCK" pintype="bidirectional"/>
+    </net>
+    <net code="38" name="Net-(BZ1--)">
+      <node ref="BZ1" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="D5" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="C" pintype="passive"/>
+    </net>
+    <net code="39" name="Net-(DZ1-A)">
+      <node ref="DZ1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="Q1" pin="4" pinfunction="G" pintype="input"/>
+      <node ref="R1" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="40" name="Net-(J1-VBAT+)">
+      <node ref="F1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="VBAT+" pintype="power_out"/>
+    </net>
+    <net code="41" name="Net-(J2-CC1)">
+      <node ref="J2" pin="A5" pinfunction="CC1" pintype="bidirectional"/>
+      <node ref="R15" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="42" name="Net-(J2-CC2)">
+      <node ref="J2" pin="B5" pinfunction="CC2" pintype="bidirectional"/>
+      <node ref="R16" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="43" name="Net-(J5-RF)">
+      <node ref="J5" pin="1" pinfunction="RF" pintype="passive"/>
+      <node ref="R19" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="44" name="Net-(LED1-A)">
+      <node ref="LED1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="45" name="Net-(LED2-A)">
+      <node ref="LED2" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R5" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="46" name="Net-(LED3-A)">
+      <node ref="LED3" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R11" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="47" name="Net-(LED4-A)">
+      <node ref="LED4" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R12" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="48" name="Net-(LED5-A)">
+      <node ref="LED5" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R13" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="49" name="Net-(Q1-D1)">
+      <node ref="F1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="Q1" pin="5" pinfunction="D1" pintype="passive"/>
+      <node ref="Q1" pin="6" pinfunction="D2" pintype="passive"/>
+      <node ref="Q1" pin="7" pinfunction="D3" pintype="passive"/>
+      <node ref="Q1" pin="8" pinfunction="D4" pintype="passive"/>
+    </net>
+    <net code="50" name="Net-(Q2-B)">
+      <node ref="Q2" pin="1" pinfunction="B" pintype="input"/>
+      <node ref="R14" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="51" name="Net-(U5-IO1_B)">
+      <node ref="R17" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U5" pin="6" pinfunction="IO1_B" pintype="passive"/>
+    </net>
+    <net code="52" name="Net-(U5-IO2_B)">
+      <node ref="R18" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U5" pin="4" pinfunction="IO2_B" pintype="passive"/>
+    </net>
+    <net code="53" name="Net-(U6-ANT_50R)">
+      <node ref="R19" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U6" pin="21" pinfunction="ANT_50R" pintype="output"/>
+    </net>
+    <net code="54" name="UART0_RX">
+      <node ref="J3" pin="4" pinfunction="P4" pintype="passive"/>
+      <node ref="U4" pin="36" pinfunction="IO44/RXD0" pintype="bidirectional"/>
+    </net>
+    <net code="55" name="UART0_TX">
+      <node ref="J3" pin="3" pinfunction="P3" pintype="passive"/>
+      <node ref="U4" pin="37" pinfunction="IO43/TXD0" pintype="bidirectional"/>
+    </net>
+    <net code="56" name="VBAT_ADC">
+      <node ref="C7" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R4" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="39" pinfunction="IO1/ADC1_0" pintype="bidirectional"/>
+    </net>
+    <net code="57" name="VBUS_5V">
+      <node ref="C22" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="D4" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="J2" pin="A4" pinfunction="VBUS_A4" pintype="power_out"/>
+      <node ref="J2" pin="A9" pinfunction="VBUS_A9" pintype="power_out"/>
+      <node ref="J2" pin="B4" pinfunction="VBUS_B4" pintype="power_out"/>
+      <node ref="J2" pin="B9" pinfunction="VBUS_B9" pintype="power_out"/>
+      <node ref="U5" pin="5" pinfunction="VBUS" pintype="power_in"/>
+    </net>
+    <net code="58" name="unconnected-(J2-SBU1-PadA8)">
+      <node ref="J2" pin="A8" pinfunction="SBU1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(J2-SBU2-PadB8)">
+      <node ref="J2" pin="B8" pinfunction="SBU2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U4-IO3{slash}STRAP-Pad15)">
+      <node ref="U4" pin="15" pinfunction="IO3/STRAP" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U4-IO15{slash}NC-Pad8)">
+      <node ref="U4" pin="8" pinfunction="IO15/NC" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U4-IO16{slash}NC-Pad9)">
+      <node ref="U4" pin="9" pinfunction="IO16/NC" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U4-IO35{slash}PSRAM-Pad28)">
+      <node ref="U4" pin="28" pinfunction="IO35/PSRAM" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U4-IO36{slash}PSRAM-Pad29)">
+      <node ref="U4" pin="29" pinfunction="IO36/PSRAM" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U4-IO37{slash}PSRAM-Pad30)">
+      <node ref="U4" pin="30" pinfunction="IO37/PSRAM" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U4-IO45{slash}STRAP-Pad26)">
+      <node ref="U4" pin="26" pinfunction="IO45/STRAP" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U4-IO46{slash}STRAP-Pad16)">
+      <node ref="U4" pin="16" pinfunction="IO46/STRAP" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U6-DIO2-Pad8)">
+      <node ref="U6" pin="8" pinfunction="DIO2" pintype="bidirectional+no_connect"/>
+    </net>
+  </nets>
+</export>

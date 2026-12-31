@@ -1,0 +1,14 @@
+[TEST 1] CRC-16/CCITT-FALSE canonical check...
+  CRC16('123456789') = 0x29B1 (expected 0x29B1)
+[TEST 2] Golden Vectors from protocol/test_vectors.json (encode + 1-byte streaming decode)...
+  [OK] rc_control_disarmed_idle -> AA5541011200DC05DC05E803DC05E803DC05080240E20100851B
+  [OK] rc_control_armed_flight  -> AA55412A1200B8068C057206E605D007DC05090306120F005A42
+  [OK] telemetry_nominal        -> AA5542071C00882C5C2BC2B960227D00D6FF0D07A81100006C02710040E201000114812C
+  [OK] video_chunk_jpeg_start   -> AA5543630F000A000003014001F000FFD8FFE00010B400
+  [OK] heartbeat_ping           -> AA5544000000AD20
+  [OK] log_text_ready           -> AA554803080054585F524541445925DB
+[TEST 3] Stream parser noise immunity & CRC rejection...
+[TEST 4] Arming Interlock, Emergency Kill, Failsafe & 2S/3S Battery...
+
+=== AERO-LINK v1 C++17 FIRMWARE PROTOCOL TEST SUMMARY ===
+  PASSED: 35 | FAILED: 0 | STATUS: PASS
