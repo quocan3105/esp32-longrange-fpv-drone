@@ -63,6 +63,10 @@ interface EngineeringDrawersProps {
   onChangeBatteryMode: (mode: BatteryMode) => void
   onResetDrone: () => void
   onSendTestVideoChunk: () => void
+  blackboxRecording: boolean
+  blackboxCount: number
+  onToggleBlackbox: () => void
+  onExportBlackbox: () => void
   // Hardware & Console
   transportKind: TransportKind
   connectionState: ConnectionState
@@ -301,6 +305,10 @@ function RfLabPanel({
   onChangeBatteryMode,
   onResetDrone,
   onSendTestVideoChunk,
+  blackboxRecording,
+  blackboxCount,
+  onToggleBlackbox,
+  onExportBlackbox,
 }: EngineeringDrawersProps) {
   const preset = RF_BAND_PRESETS[rfEnv.presetId]
 
@@ -473,6 +481,24 @@ function RfLabPanel({
             onClick={onSendTestVideoChunk}
           >
             Test gói 0x03 VIDEO_CHUNK
+          </button>
+          <button
+            type="button"
+            id="btn-toggle-blackbox"
+            className={`panel-btn ${blackboxRecording ? 'btn-danger' : ''}`}
+            onClick={onToggleBlackbox}
+          >
+            {blackboxRecording
+              ? `Dừng ghi Blackbox (${blackboxCount} mẫu)`
+              : `Ghi Blackbox Telemetry (${blackboxCount} mẫu)`}
+          </button>
+          <button
+            type="button"
+            id="btn-export-blackbox"
+            className="panel-btn"
+            onClick={onExportBlackbox}
+          >
+            Xuất file Blackbox (.CSV)
           </button>
         </div>
       </section>

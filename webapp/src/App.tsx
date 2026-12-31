@@ -49,6 +49,8 @@ import { WebBluetoothTransport } from './transports/webBluetoothTransport'
 import { WebSerialTransport } from './transports/webSerialTransport'
 import { WebSocketTransport } from './transports/webSocketTransport'
 import { WebUsbTransport } from './transports/webUsbTransport'
+import { createBlackboxRecord, serializeBlackboxCsv } from './utils/blackbox'
+import type { BlackboxRecord } from './utils/blackbox'
 
 const INITIAL_TELEMETRY: TelemetryPayload = {
   txVbatMv: 12360,
@@ -133,6 +135,8 @@ export function App() {
   const [lastTxHex, setLastTxHex] = useState('')
   const [lastRxHex, setLastRxHex] = useState('')
   const [logs, setLogs] = useState<LogEntry[]>([])
+  const [blackboxRecording, setBlackboxRecording] = useState(false)
+  const [blackboxCount, setBlackboxCount] = useState(0)
 
   // Mutable refs for 50Hz real-time transmit loop without React render lag
   const transportRef = useRef<DroneTransport | null>(null)
@@ -142,6 +146,9 @@ export function App() {
   const seqRef = useRef(0)
   const logIdRef = useRef(1)
   const alertTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const blackboxRecordsRef = useRef<BlackboxRecord[]>([])
+  const blackboxRecordingRef = useRef(false)
+  const latestRttRef = useRef(18)
 
   const computedRc = useMemo(
     () => computeSixChannels(sticks, rcConfig, armed, flightMode, emergencyKill),
@@ -180,6 +187,11 @@ export function App() {
     connectionState,
   ])
 
+  useEffect(() => {
+    blackboxRecordingRef.current = blackboxRecording
+    latestRttRef.current = rttMs
+  }, [blackboxRecording, rttMs])
+
   const pushLog = useCallback((level: 'info' | 'warn' | 'error', message: string) => {
     const id = logIdRef.current++
     setLogs((prev) => [{ id, time: nowTimeStr(), level, message }, ...prev].slice(0, 60))
@@ -203,10 +215,26 @@ export function App() {
           try {
             const telem = decodeTelemetryPayload(frame.payload)
             setTelemetry(telem)
+            let measuredRtt = latestRttRef.current
             const nowMs = Date.now() >>> 0
             if (telem.echoTimestampMs > 0) {
               const delta = (nowMs - telem.echoTimestampMs) >>> 0
-              if (delta < 2000) setRttMs(Math.max(4, delta))
+              if (delta < 2000) {
+                measuredRtt = Math.max(4, delta)
+                setRttMs(measuredRtt)
+              }
+            }
+            if (blackboxRecordingRef.current) {
+              const rec = createBlackboxRecord(
+                telem,
+                liveRcStateRef.current.channels,
+                measuredRtt,
+              )
+              blackboxRecordsRef.current.push(rec)
+              if (blackboxRecordsRef.current.length > 6000) {
+                blackboxRecordsRef.current.shift()
+              }
+              setBlackboxCount(blackboxRecordsRef.current.length)
             }
             setHistory((prev) =>
               [...prev, { lq: telem.linkQualityPct, rxVbatV: telem.rxVbatMv / 1000 }].slice(-40),
@@ -796,6 +824,39 @@ export function App() {
             simRef.current?.resetDrone()
           }}
           onSendTestVideoChunk={handleSendTestVideoChunk}
+          blackboxRecording={blackboxRecording}
+          blackboxCount={blackboxCount}
+          onToggleBlackbox={() => {
+            setBlackboxRecording((rec) => {
+              const next = !rec
+              if (next) {
+                blackboxRecordsRef.current = []
+                setBlackboxCount(0)
+                pushLog('info', 'Bắt đầu ghi nhật ký Blackbox Telemetry (10Hz)')
+              } else {
+                pushLog(
+                  'info',
+                  `Đã dừng ghi Blackbox (${blackboxRecordsRef.current.length} mẫu sẵn sàng xuất CSV)`,
+                )
+              }
+              return next
+            })
+          }}
+          onExportBlackbox={() => {
+            if (blackboxRecordsRef.current.length === 0) {
+              showTransientAlert('Chưa có mẫu Blackbox nào — hãy bật Ghi Blackbox trước')
+              return
+            }
+            const csv = serializeBlackboxCsv(blackboxRecordsRef.current)
+            const a = document.createElement('a')
+            a.href = `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`
+            a.download = `aero-link-blackbox-${Date.now()}.csv`
+            a.click()
+            pushLog(
+              'info',
+              `Đã xuất ${blackboxRecordsRef.current.length} mẫu Telemetry Blackbox (.CSV)`,
+            )
+          }}
           transportKind={transportKind}
           connectionState={connectionState}
           connectionDetail={connectionDetail}

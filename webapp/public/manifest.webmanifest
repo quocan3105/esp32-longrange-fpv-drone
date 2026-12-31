@@ -1,0 +1,18 @@
+{
+  "name": "AERO-LINK GCS — ESP32 6CH FPV Drone Controller",
+  "short_name": "AERO-LINK",
+  "description": "Ultra-Long-Range ESP32-S3 6-Channel FPV Drone Ground Control Station with Dual Virtual Joysticks, USB-C OTG / BLE GATT, OSD Telemetry, and Simulator.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#090d11",
+  "theme_color": "#0b0e11",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
