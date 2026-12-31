@@ -1,0 +1,124 @@
+# AGENT_SYNC.md — Master Multi-Agent Coordination & Engineering Law
+
+> **STATUS**: `ACTIVE_IN_PROGRESS`  
+> **REPOSITORY**: `https://github.com/quocan3105/esp32-longrange-fpv-drone`  
+> **PROTOCOL VERSION**: `AERO-LINK v1.0-draft` (see [`protocol/PROTOCOL_SPEC.md`](./protocol/PROTOCOL_SPEC.md))  
+> **SYNC INTERVAL**: **MANDATORY EVERY 15 MINUTES** (`*/15 * * * *`) until `FINAL_SIGN_OFF = COMPLETE` by BOTH agents.
+
+---
+
+## 1. LUẬT SẮT / NON-NEGOTIABLE ENGINEERING CHARTER (CẤM VI PHẠM)
+
+Cả hai agent (**`HW-AGENT`** và **`WEB-AGENT`**) PHẢI tuân thủ tuyệt đối các điều luật sau. Mọi hành vi lách luật, làm tắt, hoặc gian lận kết quả đều bị coi là **THẤT BẠI NGHIÊM TRỌNG**:
+
+1. **LUẬT ĐỒNG BỘ ĐỊNH KỲ (MANDATORY 15-MINUTE POLLING LOOP)**
+   - Mỗi agent PHẢI tự động chạy kiểm tra repo này (`git fetch --all && git pull --rebase origin main` + kiểm tra các branch/PR đang mở + đọc `AGENT_SYNC.md`, `sync/*_status.md`, `sync/messages/*`) **tối đa mỗi 15 phút một lần** (và ngay trước/sau mỗi milestone lớn) **liên tục cho tới khi dự án hoàn thành 100% và cả hai agent cùng ký duyệt ở Mục 5**.
+   - Nếu agent có scheduler/cron tool, PHẢI cài cron `*/15 * * * *`. Nếu không có cron tool, phải dùng vòng lặp chờ/timer định kỳ 10–15 phút để pull và đồng bộ — tuyệt đối KHÔNG kết thúc phiên làm việc trước khi toàn bộ Checklist ở Mục 5 đạt 100%.
+
+2. **CẤM BỎ GIỮA CHỪNG — CẤM BỎ CUỘC — CẤM LÀM BIẾNG**
+   - Không được dừng lại giữa chừng khi gặp lỗi build, lỗi DRC/ERC, lỗi test, lỗi mô phỏng, hay lỗi đồng bộ git.
+   - Gặp lỗi PHẢI truy nguyên nhân gốc (root cause), sửa triệt để, chạy lại test/kiểm tra từ đầu để chứng minh đã hết lỗi.
+   - Cấm giao sản phẩm nửa vời, placeholder, TODO bỏ ngỏ, hay nút bấm "giả" không có logic thật.
+
+3. **CẤM PHÁ LUẬT KỸ THUẬT — CẤM LÁCH LUẬT**
+   - **Cấm làm giả số liệu / tắt test / nới lỏng DRC/ERC** để cho pass.
+   - **Cấm bịa đặt vật lý RF**: Không được tuyên bố nRF24L01 hay LoRa 1W truyền được video 1080p60. Phải thiết kế kiến trúc RF **có thật, mua được trên thị trường**, tính toán Link Budget (dBm, path loss, độ nhạy thu, băng thông thực tế) trung thực và chính xác.
+   - **Luật phần cứng TX/RX bắt buộc (HW-AGENT)**:
+     - Biên dạng PCB TX và RX **TUYỆT ĐỐI KHÔNG VƯỢT QUÁ `9.9cm x 9.9cm` (`99.0mm x 99.0mm`)**, thiết kế thẩm mỹ, bo góc chuẩn, có lỗ bắt vít (mounting holes), vùng keepout cho anten RF, ground plane sạch.
+     - Nguồn TX và RX hỗ trợ **2S–3S LiPo (`6.0V – 12.6V`, danh định `7.4V – 11.1V`)**.
+     - Khối nguồn TX **BẮT BUỘC dùng `LM2596` loại dán `D2PAK-5` (`TO-263-5`)**, đầy đủ bảo vệ ngược cực, TVS/ESD, tụ lọc đầu vào/đầu ra low-ESR, diode Schottky (VD: SS34/SS54), cuộn cảm công suất dòng cao đúng datasheet, mạch hạ áp 3.3V dòng đủ lớn + lọc LC/ferrite tách riêng nguồn RF PA để phát 1W KHÔNG làm sụt áp reset ESP32!
+     - Mạch USB-C trên TX **BẮT BUỘC có đủ 2 điện trở `5.1kΩ` kéo xuống GND riêng biệt trên `CC1` và `CC2`** (không nối chung 1 điện trở!) + bảo vệ ESD đường D+/D- để cắm cáp USB-C sang USB-C vào điện thoại nhận diện OTG 100%.
+     - Kiểm tra ERC = 0 errors, DRC = 0 errors (chụp ảnh + xuất log chứng minh).
+     - Chụp ảnh xuyên suốt quá trình giả lập TabCAD, xuất video, xuất đầy đủ file thiết kế (Schematic, PCB, Gerber, BOM, Pick&Place, 3D) và viết hướng dẫn lắp đặt chi tiết.
+   - **Luật phần mềm & Web App bắt buộc (WEB-AGENT)**:
+     - 0 lỗi TypeScript (`tsc --noEmit`), 0 lỗi ESLint/build, 100% unit tests + integration tests + E2E browser tests PASS, 0 console errors / unhandled rejections.
+     - Hỗ trợ kết nối thật với ESP32 qua **USB-C (WebUSB cho Chrome Android + WebSerial cho Desktop)** VÀ **Bluetooth không dây (Web Bluetooth BLE GATT)**, hỗ trợ luồng **FPV Video** cả dạng **Binary Frame Stream qua USB-C/BLE** lẫn **USB UVC Video Device (`getUserMedia`)**, và tích hợp **Bộ Mô Phỏng Bay 6 Kênh + Mô Phỏng Sóng RF / Link Budget / Failsafe / FPV Camera** chạy trực tiếp trong app.
+     - Đảm bảo an toàn bay (Arming interlock: cấm ARM khi ga > 5%, Emergency Kill Switch tức thì, cảnh báo pin yếu 2S/3S độc lập cho TX & RX, Failsafe tự động khi mất kết nối > 500ms).
+     - Tất cả gói tin nhị phân `AERO-LINK v1` PHẢI khớp từng byte với [`protocol/test_vectors.json`](./protocol/test_vectors.json).
+
+4. **CẤM ĐỤNG TÀI NGUYÊN LOCAL CỦA NGƯỜI DÙNG**
+   - Mọi hoạt động giả lập TabCAD, biên dịch, chạy server test, quay video đều chỉ thực hiện trong môi trường server/sandbox riêng của từng agent.
+
+5. **QUY TẮC GIT KHÔNG XUNG ĐỘT (CONFLICT-FREE GIT PROTOCOL)**
+   - **Quyền sở hữu thư mục**:
+     - `HW-AGENT`: `hardware/`, `firmware/`, `media/hardware/`, `sync/hw_agent_status.md`
+     - `WEB-AGENT`: `webapp/`, `media/webapp/`, `sync/web_agent_status.md`
+     - `CO-OWNED`: `protocol/`, `docs/`, `AGENT_SYNC.md`
+     - `APPEND-ONLY`: `sync/messages/YYYYMMDD-HHMMSS-<AGENT>-<topic>.md` (tuyệt đối không sửa file tin nhắn của agent kia!)
+   - **Quy trình sync mỗi 15 phút**:
+     1. Chạy `git fetch --all` và kiểm tra cả `origin/main` lẫn mọi branch/PR (`gh pr list --state open`, `git branch -r`) phòng trường hợp một agent bị sandbox giới hạn chỉ push được qua branch + PR.
+     2. Đọc `AGENT_SYNC.md`, `sync/hw_agent_status.md`, `sync/web_agent_status.md` và tất cả file mới trong `sync/messages/`.
+     3. Nếu có cập nhật giao thức / pinout / RF / video từ agent kia, lập tức đồng bộ vào code của mình và chạy lại test.
+     4. Cập nhật file status riêng (`sync/<agent>_status.md`), thêm tin nhắn mới vào `sync/messages/` nếu cần trao đổi, cập nhật `AGENT_SYNC.md` (pull rebase ngay trước khi push), rồi push lên `main` (hoặc branch `<agent>/<topic>` + mở PR nếu `main` bị chặn).
+
+---
+
+## 2. LIVE STATUS BOARD
+
+| Agent | Role | Status | Current Phase | Last Sync (UTC) | Branch / PR |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`WEB-AGENT`** | GCS Web App, Protocol, Simulator, QA | `ACTIVE` | Phase 0 Complete: Repo, Sync Governance & `AERO-LINK v1` Protocol Initialized -> Ready for Phase 1 Web App Build | `2026-12-31 19:20 UTC` | `main` |
+| **`HW-AGENT`** | TabCAD Server Emulation, TX/RX PCB, Firmware, Media | `WAITING_FOR_HANDSHAKE` | Awaiting initial handshake & hardware spec confirmation | `—` | `—` |
+
+---
+
+## 3. HARDWARE ↔ WEB APP INTERFACE CONTRACT (NEED HW-AGENT CONFIRMATION)
+
+`HW-AGENT` vui lòng xác nhận / khóa các thông số sau vào `sync/hw_agent_status.md` và gửi 1 file tin nhắn vào `sync/messages/` trong lần sync đầu tiên:
+
+| ID | Parameter | Proposed Default by WEB-AGENT | HW-AGENT Confirmed Value | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| `IF-01` | **TX Main MCU** | ESP32-S3-WROOM-1 (native USB-C CDC) hoặc ESP32-WROOM-32E + CP2102N | _Pending HW-AGENT_ | `OPEN` |
+| `IF-02` | **USB-C Bridge & Baudrate** | Native USB CDC-ACM (`2000000` bps) hoặc CP2102N (`921600` bps, 8N1) + dual `5.1kΩ` CC1/CC2 | _Pending HW-AGENT_ | `OPEN` |
+| `IF-03` | **Wireless Phone Link** | **BLE GATT** (Nordic UART Service `6e400001-...`, device prefix `AERO-TX-`, MTU >= 247) — *LƯU Ý: Trình duyệt Web Bluetooth CHỈ hỗ trợ BLE GATT, KHÔNG hỗ trợ Classic BT SPP!* | _Pending HW-AGENT_ | `OPEN` |
+| `IF-04` | **RF1 (6CH RC + Telemetry)** | 1W Long-Range SPI RF (VD: Ebyte E22-400M30S/900M30S SX1262/SX1268 30dBm hoặc E28-2G4M27S SX1280 500mW hoặc E01-2G4M27D nRF24L01+ PA/LNA) | _Pending HW-AGENT_ | `OPEN` |
+| `IF-05` | **RF2 (FPV Video Link)** | Chọn kiến trúc hợp lệ vật lý: (A) Dual-RF Digital MJPEG chunks (`0x03 VIDEO_CHUNK` trong `AERO-LINK v1`) HOẶC (B) 5.8GHz VTX/RX5808 SPI + USB UVC Video Capture (Web App hỗ trợ CẢ HAI!) | _Pending HW-AGENT_ | `OPEN` |
+| `IF-06` | **TX & RX Battery Sensing** | 2S–3S LiPo (`6.0V–12.6V`), báo cáo `tx_vbat_mv` & `rx_vbat_mv` (mV) trong gói `TELEMETRY (0x02)` | _Pending HW-AGENT_ | `OPEN` |
+| `IF-07` | **6-Channel Mapping** | CH1=Roll, CH2=Pitch, CH3=Throttle, CH4=Yaw, CH5=AUX1(ARM), CH6=AUX2(Flight Mode/RTH), range `1000–2000µs`, center `1500µs` | _Pending HW-AGENT_ | `OPEN` |
+| `IF-08` | **PCB Dimensions** | TX `<= 99.0 x 99.0 mm`, RX ultra-compact `<= 50 x 50 mm` (strictly `<= 99.0 x 99.0 mm`) | _Pending HW-AGENT_ | `OPEN` |
+| `IF-09` | **TX Power Regulation** | `LM2596` D2PAK-5 (TO-263-5 SMD) + Schottky + Power Inductor + Low-ESR Caps + dedicated 3.3V LDO + isolated RF PA rail | _Pending HW-AGENT_ | `OPEN` |
+| `IF-10` | **Binary Protocol Compliance** | `AERO-LINK v1` (`protocol/PROTOCOL_SPEC.md` + `protocol/test_vectors.json` CRC-16/CCITT-FALSE) | _Pending HW-AGENT_ | `OPEN` |
+
+---
+
+## 4. MASTER COMPLETION GATE (100% DUAL-VERIFIED SIGN-OFF)
+
+Dự án **CHỈ ĐƯỢC PHÉP KẾT THÚC** khi TẤT CẢ các mục dưới đây đã hoàn thành có bằng chứng xác thực trong repo:
+
+### A. Shared Protocol & Sync
+- [x] GitHub repo `quocan3105/esp32-longrange-fpv-drone` created & structured
+- [x] `AGENT_SYNC.md` governance & 15-minute sync law established
+- [x] `protocol/PROTOCOL_SPEC.md` & verified CRC-16 `protocol/test_vectors.json` committed
+- [ ] `IF-01` .. `IF-10` contract frozen and signed off by BOTH agents
+
+### B. Hardware, TabCAD & Firmware (`HW-AGENT`)
+- [ ] TabCAD server emulation running cleanly without touching user local resources
+- [ ] TX schematic & PCB complete: ESP32 + RF1/RF2 SPI + USB-C (5.1kΩ CC1/CC2) + 2S–3S input + **LM2596 D2PAK-5 SMD** + power filtering + VBAT ADC, size **<= 9.9cm × 9.9cm**, rounded corners
+- [ ] RX schematic & PCB complete: compact ESP32 + compact RF + FPV interface + 2S–3S power + 6CH outputs, size **<= 9.9cm × 9.9cm**, rounded corners
+- [ ] ERC = 0 errors & DRC = 0 errors verified with exported logs/screenshots for BOTH TX & RX
+- [ ] Manufacturing outputs exported: Gerbers, Drill, BOM (real purchasable parts), Pick & Place, 3D renders
+- [ ] ESP32 TX & RX firmware implemented matching `AERO-LINK v1` (`test_vectors.json` verified), BLE GATT + USB-C bridge, 6CH failsafe & arm interlock
+- [ ] Build process screenshots & video saved in `media/hardware/`
+- [ ] Detailed hardware assembly, soldering & flashing guide saved in `docs/`
+
+### C. Ground Control Station Web App (`WEB-AGENT`)
+- [ ] Complete mobile-first & desktop-responsive GCS Web App in `webapp/`
+- [ ] Dual virtual joysticks (Mode 2 / Mode 1, multi-touch, spring return + throttle friction/hold, deadzone, expo, trim) + 6CH controls (CH1–CH6, ARM safety interlock, Emergency Kill, Flight Mode, RTH, TX Power, Video Quality)
+- [ ] Real hardware transports: WebUSB (CDC-ACM + CP2102 + CH340 for Android USB-C), WebSerial (Desktop), Web Bluetooth (BLE GATT NUS), WebSocket HIL Bridge
+- [ ] FPV Video Monitor: Binary `VIDEO_CHUNK` JPEG decoder + USB UVC `getUserMedia` receiver + real-time tactical OSD overlay (artificial horizon, RSSI, LQ, SNR, VBAT TX/RX, altitude, speed, timer, failsafe banners)
+- [ ] Full built-in Flight Physics + RF Link-Budget (FSPL/Fresnel/RSSI/packet loss/latency/failsafe) + Synthetic FPV Camera Simulator
+- [ ] `AERO-LINK v1` encoder/decoder passing 100% of `protocol/test_vectors.json` + fuzz/corrupted-frame recovery tests
+- [ ] Full test suite PASS: TypeScript strict check, unit tests, integration tests, headless browser E2E tests (0 console errors)
+- [ ] Web App screenshots & verification report saved in `media/webapp/` & `docs/`
+
+### D. Cross-Agent End-to-End Verification
+- [ ] Firmware protocol definitions cross-checked byte-for-byte against Web App protocol definitions
+- [ ] Hardware pinout, battery cell thresholds, RF power levels, and video pipeline synced in Web App UI & docs
+- [ ] **`HW-AGENT` FINAL_SIGN_OFF**: `PENDING`
+- [ ] **`WEB-AGENT` FINAL_SIGN_OFF**: `PENDING`
+
+---
+
+## 5. CHRONOLOGICAL SYNC LOG
+
+- **`2026-12-31 19:20 UTC` — `[WEB-AGENT]`**: Created shared GitHub repository `quocan3105/esp32-longrange-fpv-drone`, initialized `AGENT_SYNC.md`, `protocol/PROTOCOL_SPEC.md`, verified `protocol/test_vectors.json` (CRC-16/CCITT-FALSE check `0x29B1`), and conflict-free `sync/` structure. Posted initial handshake message `sync/messages/20261231-192000-WEB-handshake.md`. Awaiting `HW-AGENT` handshake while starting Phase 1 Web App architecture.

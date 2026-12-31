@@ -1,0 +1,111 @@
+{
+  "protocol": "AERO-LINK",
+  "version": 1,
+  "crc": {
+    "algorithm": "CRC-16/CCITT-FALSE",
+    "poly": "0x1021",
+    "init": "0xFFFF",
+    "xorout": "0x0000",
+    "check_123456789": "0x29B1"
+  },
+  "vectors": [
+    {
+      "name": "rc_control_disarmed_idle",
+      "msg_type": 1,
+      "seq": 1,
+      "fields": {
+        "channels": [
+          1500,
+          1500,
+          1000,
+          1500,
+          1000,
+          1500
+        ],
+        "flags": 8,
+        "tx_power_level": 2,
+        "timestamp_ms": 123456
+      },
+      "payload_len": 18,
+      "frame_hex": "AA5541011200DC05DC05E803DC05E803DC05080240E20100851B"
+    },
+    {
+      "name": "rc_control_armed_flight",
+      "msg_type": 1,
+      "seq": 42,
+      "fields": {
+        "channels": [
+          1720,
+          1420,
+          1650,
+          1510,
+          2000,
+          1500
+        ],
+        "flags": 9,
+        "tx_power_level": 3,
+        "timestamp_ms": 987654
+      },
+      "payload_len": 18,
+      "frame_hex": "AA55412A1200B8068C057206E605D007DC05090306120F005A42"
+    },
+    {
+      "name": "telemetry_nominal",
+      "msg_type": 2,
+      "seq": 7,
+      "fields": {
+        "tx_vbat_mv": 11400,
+        "rx_vbat_mv": 11100,
+        "tx_rssi_dbm": -62,
+        "rx_rssi_dbm": -71,
+        "link_quality_pct": 96,
+        "snr_db_x4": 34,
+        "roll_deg_x10": 125,
+        "pitch_deg_x10": -42,
+        "yaw_deg_x10": 1805,
+        "altitude_cm": 4520,
+        "speed_cms": 620,
+        "status_flags": 113,
+        "echo_timestamp_ms": 123456,
+        "tx_packet_loss_pct": 1,
+        "video_fps": 20
+      },
+      "payload_len": 28,
+      "frame_hex": "AA5542071C00882C5C2BC2B960227D00D6FF0D07A81100006C02710040E201000114812C"
+    },
+    {
+      "name": "video_chunk_jpeg_start",
+      "msg_type": 3,
+      "seq": 99,
+      "fields": {
+        "frame_id": 10,
+        "chunk_idx": 0,
+        "chunk_total": 3,
+        "codec": 1,
+        "width": 320,
+        "height": 240,
+        "data_hex": "FFD8FFE00010"
+      },
+      "payload_len": 15,
+      "frame_hex": "AA5543630F000A000003014001F000FFD8FFE00010B400"
+    },
+    {
+      "name": "heartbeat_ping",
+      "msg_type": 4,
+      "seq": 0,
+      "fields": {},
+      "payload_len": 0,
+      "frame_hex": "AA5544000000AD20"
+    },
+    {
+      "name": "log_text_ready",
+      "msg_type": 8,
+      "seq": 3,
+      "fields": {
+        "text": "TX_READY"
+      },
+      "payload_len": 8,
+      "frame_hex": "AA554803080054585F524541445925DB"
+    }
+  ]
+}
