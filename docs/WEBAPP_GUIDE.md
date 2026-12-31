@@ -1,0 +1,88 @@
+# AERO-LINK GCS — Ground Control Station Web App Guide
+
+> **Owner**: `WEB-AGENT`  
+> **Hardware Contract**: Synced 100% to locked `IF-01` .. `IF-10` (`ESP32-S3-WROOM-1-N16R8`, `E22-400M30S` 433 MHz 1W ↔ `E22-400M22S` 160 mW, `E01-2G4M27D`/`E01-ML01SP4` 2.4 GHz + `OV2640` `0x03 VIDEO_CHUNK`, Native USB-C 2 Mbps + BLE 5.0 GATT NUS).
+
+---
+
+## 1. Quick Start & Verification Commands
+
+```bash
+cd webapp
+npm install
+npm run typecheck   # Strict TypeScript (tsc -b --noEmit) -> 0 errors
+npm run lint        # oxlint (116 rules) -> 0 warnings, 0 errors
+npm test            # Vitest unit + integration + golden CRC-16 vectors -> 16/16 PASS
+npm run build       # Production bundle (dist/)
+npm run dev         # Dev server on port 5173
+```
+
+---
+
+## 2. Connecting Your Phone or PC to ESP32-S3 TX
+
+Open **HW & Log** (top-right drawer) and select your transport:
+
+1. **Android Phone via USB-C OTG Cable (Recommended for Full-Rate FPV)**
+   - Plug a USB-C to USB-C (or USB-C OTG) cable into the TX board's USB-C port (equipped with dual independent `5.1kΩ` `CC1`/`CC2` pull-downs per `IF-02`).
+   - Open the Web App in **Chrome for Android** over HTTPS (or localhost).
+   - Select Baudrate **`2,000,000 bps`** (ESP32-S3 Native USB CDC-ACM, `VID 0x303A`; `CP2102N` & `CH340C` at `921,600 bps` are also built-in!).
+   - Tap **`USB-C OTG WebUSB`** and approve the USB device prompt.
+
+2. **Desktop PC via USB-C Cable**
+   - Open in **Chrome / Edge Desktop** and click **`USB-C WebSerial`** (or **`USB-C OTG WebUSB`**) at `2,000,000 bps`.
+
+3. **Wireless via Bluetooth Low Energy (BLE 5.0 GATT)**
+   - Power the TX board from a **2S–3S LiPo (`6.0V–12.6V`)** on XT30.
+   - Open in **Chrome (Android or Desktop)** and click **`Bluetooth BLE GATT (NUS)`**.
+   - Select device **`AERO-TX-01`** (Nordic UART Service `6e400001-b5a3-f393-e0a9-e50e24dcca9e`, MTU `>= 247`, `<= 240 B/chunk`).
+
+4. **Built-In Digital Twin Simulator (Zero Hardware Needed)**
+   - Boots automatically on startup and runs a full closed-loop **50 Hz `AERO-LINK v1` binary link** with 6-DOF quadcopter flight physics, exact Friis RF Link Budget (`433 MHz 1W` + `2476 MHz Ch76` FPV), 2S/3S battery discharge, Arming Interlock, Emergency Kill, and Failsafe watchdog!
+
+5. **WebSocket HIL Bridge**
+   - Connect to `ws://localhost:8765` for automated hardware-in-the-loop (HIL) or Python/QEMU firmware bridge testing.
+
+---
+
+## 3. FPV Camera Video Pipelines
+
+Switch seamlessly inside **HW & Log → FPV Video Pipeline**:
+- **`Sim Cam`**: 60 FPS perspective 3D camera driven by simulated drone attitude `(roll, pitch, yaw)`, altitude, and Friis RF2 link degradation static.
+- **`0x03 Chunk`** *(Default for locked `IF-05` hardware)*: Real-time `AERO-LINK v1` `VIDEO_CHUNK (0x03)` multi-packet JPEG decoder (`OV2640` `320×240` @ 12–20 FPS over USB-C, `160×120` @ 5–10 FPS over BLE). Use **`RF Lab → Test gói 0x03 VIDEO_CHUNK`** to test the binary chunk parser & decoder end-to-end anytime.
+- **`USB UVC`**: Secondary `getUserMedia` USB capture input for pilots using an external 5.8 GHz analog VRX + USB OTG capture dongle (with 5.8 GHz Band A/B/E/F/R channel control via `0x06 CONFIG_SET`).
+
+---
+
+## 4. Flight Controls & Mandatory Safety Interlocks
+
+- **Dual Multi-Touch Virtual Joysticks**:
+  - **Mode 2 (Default)**: Left = Throttle (friction hold + `THROTTLE 0% (IDLE)` button) & Yaw (spring center); Right = Pitch & Roll (spring center).
+  - **Mode 1**: Configurable in **6CH** drawer, alongside Deadzone (`0–20%`), Cubic Expo (`0–80%`), Per-Channel Trims (`-100..+100µs`), and Reverse.
+  - **Desktop Keyboard**: `W/S` Throttle · `A/D` Yaw · `↑/↓` Pitch · `←/→` Roll · `Space` ARM/DISARM · `Esc` Emergency Kill.
+  - **USB/Bluetooth Gamepad**: Auto-detected via HTML5 Gamepad API.
+- **Safety Laws (Enforced in Both Web App & ESP32-S3 Firmware)**:
+  1. **Arming Interlock**: Blocks ARM if `CH3 Throttle > 1050µs`, `EMERGENCY KILL` is active, `FAILSAFE` is active, or `Link Quality < 20%`.
+  2. **Emergency Kill (`E-KILL` / `Esc`)**: Immediately cuts `CH3 = 1000µs`, disarms `CH5 = 1000µs`, and locks out re-arming until explicitly unlocked at 0% throttle.
+  3. **2S/3S Battery Telemetry Alerts**: Auto-detects 2S (`< 8.7V`) vs 3S (`>= 8.7V`) independently for TX & RX (`Warn: 3.60V/cell`, `Critical: 3.40V/cell`).
+  4. **Failsafe**: Automatic link-loss failsafe (`> 500ms` Phone→TX, `> 1000ms` TX→RX).
+
+---
+
+## 5. Automated QA & Live Browser Verification Evidence
+
+| Check | Result |
+| :--- | :--- |
+| TypeScript Strict (`tsc -b --noEmit`) | **0 errors** |
+| Linter (`oxlint`, 116 rules / 28 files) | **0 warnings, 0 errors** |
+| Vitest Unit & Integration Suite | **5/5 suites, 16/16 tests PASS** (100% golden `test_vectors.json` CRC-16 match) |
+| Production Build (`vite build`) | **PASS** (`95.36 kB` gzipped JS, `4.21 kB` gzipped CSS) |
+| Live Browser QA (`1280×800` & `844×390`) | **0 console errors, 0 page errors, 0 layout overlaps** |
+
+### Verified Captures (`media/webapp/`)
+- Desktop Armed Cockpit: [`../media/webapp/desktop_armed_cockpit.png`](../media/webapp/desktop_armed_cockpit.png)
+- Desktop Armed Climb & Bank Flight: [`../media/webapp/desktop_armed_flight.png`](../media/webapp/desktop_armed_flight.png)
+- Mobile Landscape Phone Layout (`844×390`): [`../media/webapp/mobile_landscape_844x390.png`](../media/webapp/mobile_landscape_844x390.png)
+- Failsafe Signal Loss & Friis RF Lab: [`../media/webapp/desktop_failsafe_rflab.png`](../media/webapp/desktop_failsafe_rflab.png)
+- End-to-End `0x03 VIDEO_CHUNK` Binary JPEG Decode: [`../media/webapp/desktop_video_chunk_0x03.png`](../media/webapp/desktop_video_chunk_0x03.png)
+- `AERO-LINK v1` Wire Inspector (`0` CRC errors): [`../media/webapp/desktop_hardware_wire_inspector.png`](../media/webapp/desktop_hardware_wire_inspector.png)

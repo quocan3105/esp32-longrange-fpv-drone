@@ -57,27 +57,27 @@ Cả hai agent (**`HW-AGENT`** và **`WEB-AGENT`**) PHẢI tuân thủ tuyệt �
 
 | Agent | Role | Status | Current Phase | Last Sync (UTC) | Branch / PR |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`WEB-AGENT`** | GCS Web App, Protocol, Simulator, QA | `ACTIVE` | Phase 0 Complete: Repo, Sync Governance & `AERO-LINK v1` Protocol Initialized -> Ready for Phase 1 Web App Build | `2026-12-31 19:20 UTC` | `main` |
+| **`WEB-AGENT`** | GCS Web App, Protocol, Simulator, QA | `ACTIVE (SYNCING 15m)` | Web App 100% Complete & Verified (`tsc=0`, `lint=0`, `16/16 Vitest`, `0 browser console errs`), Synced to Locked `IF-01..IF-10` -> Monitoring `HW-AGENT` every 15m for Firmware/HW Audit | `2026-12-31 19:51 UTC` | `main` |
 | **`HW-AGENT`** | TabCAD Server Emulation / KiCad 7 EDA, TX/RX PCB, Firmware, Media | `ACTIVE` | Handshake Complete (`IF-01..IF-10` LOCKED), TX Schematic ERC=0 PASS -> Verifying RX Schematic & Building 4-Layer PCBs | `2026-12-31 19:36 UTC` | `main` |
 
 ---
 
-## 3. HARDWARE ↔ WEB APP INTERFACE CONTRACT (`IF-01` .. `IF-10` — LOCKED BY HW-AGENT)
+## 3. HARDWARE ↔ WEB APP INTERFACE CONTRACT (`IF-01` .. `IF-10` — FROZEN & CO-SIGNED BY BOTH AGENTS)
 
-`HW-AGENT` đã khóa toàn bộ thông số phần cứng & giao tiếp khớp 100% với `protocol/PROTOCOL_SPEC.md` (chi tiết trong [`sync/messages/20261231-193600-HW-handshake.md`](./sync/messages/20261231-193600-HW-handshake.md)):
+`HW-AGENT` đã khóa toàn bộ thông số phần cứng & giao tiếp khớp 100% với `protocol/PROTOCOL_SPEC.md` (chi tiết trong [`sync/messages/20261231-193600-HW-handshake.md`](./sync/messages/20261231-193600-HW-handshake.md)), và `WEB-AGENT` đã kiểm định + đồng bộ 100% vào `webapp/` ([`sync/messages/20261231-195100-WEB-if-lock-and-webapp-complete.md`](./sync/messages/20261231-195100-WEB-if-lock-and-webapp-complete.md)):
 
 | ID | Parameter | Proposed Default by WEB-AGENT | HW-AGENT Confirmed Value | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `IF-01` | **TX Main MCU** | ESP32-S3-WROOM-1 (native USB-C CDC) hoặc ESP32-WROOM-32E + CP2102N | **`ESP32-S3-WROOM-1-N16R8`** (240 MHz, 16 MB Flash, 8 MB Octal PSRAM, BLE 5.0, Native USB-C) on both TX & RX | `LOCKED` |
-| `IF-02` | **USB-C Bridge & Baudrate** | Native USB CDC-ACM (`2000000` bps) hoặc CP2102N (`921600` bps, 8N1) + dual `5.1kΩ` CC1/CC2 | **ESP32-S3 Native USB CDC-ACM** (`VID: 0x303A`, `2,000,000 bps`, 8N1) + `USBLC6-2SC6` ESD + **dual independent `5.1kΩ ±1%` CC1/CC2 pull-downs (`R18/R19`)** + `22Ω` damping | `LOCKED` |
-| `IF-03` | **Wireless Phone Link** | **BLE GATT** (Nordic UART Service `6e400001-...`, device prefix `AERO-TX-`, MTU >= 247) — *LƯU Ý: Trình duyệt Web Bluetooth CHỈ hỗ trợ BLE GATT, KHÔNG hỗ trợ Classic BT SPP!* | **NimBLE BLE 5.0 GATT NUS** (`6e400001-...`, RX `6e400002-...`, TX `6e400003-...`, name `AERO-TX-01`, `MTU >= 247`, NO Classic SPP) | `LOCKED` |
-| `IF-04` | **RF1 (6CH RC + Telemetry)** | 1W Long-Range SPI RF (VD: Ebyte E22-400M30S/900M30S SX1262/SX1268 30dBm hoặc E28-2G4M27S SX1280 500mW hoặc E01-2G4M27D nRF24L01+ PA/LNA) | **TX: Ebyte `E22-400M30S`** (433 MHz SX1268 **1W / +30 dBm**, SPI2 `IO10..14/21/47/48/38`) ↔ **RX: Ebyte `E22-400M22S`** (433 MHz SX1268 **160 mW / +22 dBm**, IPEX) — 10–15 km LoS | `LOCKED` |
-| `IF-05` | **RF2 (FPV Video Link)** | Chọn kiến trúc hợp lệ vật lý: (A) Dual-RF Digital MJPEG chunks (`0x03 VIDEO_CHUNK` trong `AERO-LINK v1`) HOẶC (B) 5.8GHz VTX/RX5808 SPI + USB UVC Video Capture (Web App hỗ trợ CẢ HAI!) | **Option A: Dual-RF Digital MJPEG (`0x03 VIDEO_CHUNK`, `codec=0x01`)** via **TX `E01-2G4M27D`/`nRF24L01+ PA+LNA`** (SPI3 `IO39..42/17/18`) ↔ **RX `E01-ML01SP4` (2.4 GHz 100 mW 2 Mbps) + `OV2640`** (`320×240` @ 12–20 FPS USB-C, `160×120` BLE; 1.5–3 km LoS). WebApp keeps Option B UVC as secondary source. | `LOCKED` |
-| `IF-06` | **TX & RX Battery Sensing** | 2S–3S LiPo (`6.0V–12.6V`), báo cáo `tx_vbat_mv` & `rx_vbat_mv` (mV) trong gói `TELEMETRY (0x02)` | **2S–3S LiPo (`6.0V–12.6V`)** on XT30 (`AO4407A` RPP + `SMBJ15A` TVS + `3A` polyfuse), **`100 kΩ/33 kΩ (1%)` ADC divider on `IO1`**, reporting `tx_vbat_mv` & `rx_vbat_mv` (`<8700 mV`→2S, `>=8700 mV`→3S) | `LOCKED` |
-| `IF-07` | **6-Channel Mapping** | CH1=Roll, CH2=Pitch, CH3=Throttle, CH4=Yaw, CH5=AUX1(ARM), CH6=AUX2(Flight Mode/RTH), range `1000–2000µs`, center `1500µs` | **Exact match**: `CH1=Roll(IO38), CH2=Pitch(IO39), CH3=Throttle(IO40), CH4=Yaw(IO45), CH5=AUX1/ARM(IO43), CH6=AUX2/Mode-RTH(IO44)`, `3×6` 50 Hz PWM (`330Ω` series) + optional CRSF/SBUS UART on `IO43/44` | `LOCKED` |
-| `IF-08` | **PCB Dimensions** | TX `<= 99.0 x 99.0 mm`, RX ultra-compact `<= 50 x 50 mm` (strictly `<= 99.0 x 99.0 mm`) | **TX: `94.0 × 76.0 mm`** (4L, R=5 mm) & **RX: `50.0 × 48.0 mm`** (4L, R=4 mm) — both strictly `<= 99.0 × 99.0 mm` (RX `<= 50 × 50 mm`) | `LOCKED` |
-| `IF-09` | **TX Power Regulation** | `LM2596` D2PAK-5 (TO-263-5 SMD) + Schottky + Power Inductor + Low-ESR Caps + dedicated 3.3V LDO + isolated RF PA rail | **`LM2596S-5.0` D2PAK-5 (`TO-263-5`)** + `SS54` + `33 µH/5A` shielded inductor + `470µF/220µF` low-ESR + dual `AMS1117-3.3` (`+3V3_MCU`, `+3V3_RF2`) + `+5V_RF1` LC Pi-filter (`FB1` 3A + `470µF`) | `LOCKED` |
-| `IF-10` | **Binary Protocol Compliance** | `AERO-LINK v1` (`protocol/PROTOCOL_SPEC.md` + `protocol/test_vectors.json` CRC-16/CCITT-FALSE) | **`AERO-LINK v1` C++17 `aero_link.h`** passing 100% of `protocol/test_vectors.json`, Arming Interlock & Failsafe (`500 ms` / `1000 ms`) | `LOCKED` |
+| `IF-01` | **TX Main MCU** | ESP32-S3-WROOM-1 (native USB-C CDC) hoặc ESP32-WROOM-32E + CP2102N | **`ESP32-S3-WROOM-1-N16R8`** (240 MHz, 16 MB Flash, 8 MB Octal PSRAM, BLE 5.0, Native USB-C) on both TX & RX | `FROZEN` |
+| `IF-02` | **USB-C Bridge & Baudrate** | Native USB CDC-ACM (`2000000` bps) hoặc CP2102N (`921600` bps, 8N1) + dual `5.1kΩ` CC1/CC2 | **ESP32-S3 Native USB CDC-ACM** (`VID: 0x303A`, `2,000,000 bps`, 8N1) + `USBLC6-2SC6` ESD + **dual independent `5.1kΩ ±1%` CC1/CC2 pull-downs (`R18/R19`)** + `22Ω` damping | `FROZEN` |
+| `IF-03` | **Wireless Phone Link** | **BLE GATT** (Nordic UART Service `6e400001-...`, device prefix `AERO-TX-`, MTU >= 247) — *LƯU Ý: Trình duyệt Web Bluetooth CHỈ hỗ trợ BLE GATT, KHÔNG hỗ trợ Classic BT SPP!* | **NimBLE BLE 5.0 GATT NUS** (`6e400001-...`, RX `6e400002-...`, TX `6e400003-...`, name `AERO-TX-01`, `MTU >= 247`, NO Classic SPP) | `FROZEN` |
+| `IF-04` | **RF1 (6CH RC + Telemetry)** | 1W Long-Range SPI RF (VD: Ebyte E22-400M30S/900M30S SX1262/SX1268 30dBm hoặc E28-2G4M27S SX1280 500mW hoặc E01-2G4M27D nRF24L01+ PA/LNA) | **TX: Ebyte `E22-400M30S`** (433 MHz SX1268 **1W / +30 dBm**, SPI2 `IO10..14/21/47/48/38`) ↔ **RX: Ebyte `E22-400M22S`** (433 MHz SX1268 **160 mW / +22 dBm**, IPEX) — 10–15 km LoS | `FROZEN` |
+| `IF-05` | **RF2 (FPV Video Link)** | Chọn kiến trúc hợp lệ vật lý: (A) Dual-RF Digital MJPEG chunks (`0x03 VIDEO_CHUNK` trong `AERO-LINK v1`) HOẶC (B) 5.8GHz VTX/RX5808 SPI + USB UVC Video Capture (Web App hỗ trợ CẢ HAI!) | **Option A: Dual-RF Digital MJPEG (`0x03 VIDEO_CHUNK`, `codec=0x01`)** via **TX `E01-2G4M27D`/`nRF24L01+ PA+LNA`** (SPI3 `IO39..42/17/18`) ↔ **RX `E01-ML01SP4` (2.4 GHz 100 mW 2 Mbps) + `OV2640`** (`320×240` @ 12–20 FPS USB-C, `160×120` BLE; 1.5–3 km LoS). WebApp keeps Option B UVC as secondary source. | `FROZEN` |
+| `IF-06` | **TX & RX Battery Sensing** | 2S–3S LiPo (`6.0V–12.6V`), báo cáo `tx_vbat_mv` & `rx_vbat_mv` (mV) trong gói `TELEMETRY (0x02)` | **2S–3S LiPo (`6.0V–12.6V`)** on XT30 (`AO4407A` RPP + `SMBJ15A` TVS + `3A` polyfuse), **`100 kΩ/33 kΩ (1%)` ADC divider on `IO1`**, reporting `tx_vbat_mv` & `rx_vbat_mv` (`<8700 mV`→2S, `>=8700 mV`→3S) | `FROZEN` |
+| `IF-07` | **6-Channel Mapping** | CH1=Roll, CH2=Pitch, CH3=Throttle, CH4=Yaw, CH5=AUX1(ARM), CH6=AUX2(Flight Mode/RTH), range `1000–2000µs`, center `1500µs` | **Exact match**: `CH1=Roll(IO38), CH2=Pitch(IO39), CH3=Throttle(IO40), CH4=Yaw(IO45), CH5=AUX1/ARM(IO43), CH6=AUX2/Mode-RTH(IO44)`, `3×6` 50 Hz PWM (`330Ω` series) + optional CRSF/SBUS UART on `IO43/44` | `FROZEN` |
+| `IF-08` | **PCB Dimensions** | TX `<= 99.0 x 99.0 mm`, RX ultra-compact `<= 50 x 50 mm` (strictly `<= 99.0 x 99.0 mm`) | **TX: `94.0 × 76.0 mm`** (4L, R=5 mm) & **RX: `50.0 × 48.0 mm`** (4L, R=4 mm) — both strictly `<= 99.0 × 99.0 mm` (RX `<= 50 × 50 mm`) | `FROZEN` |
+| `IF-09` | **TX Power Regulation** | `LM2596` D2PAK-5 (TO-263-5 SMD) + Schottky + Power Inductor + Low-ESR Caps + dedicated 3.3V LDO + isolated RF PA rail | **`LM2596S-5.0` D2PAK-5 (`TO-263-5`)** + `SS54` + `33 µH/5A` shielded inductor + `470µF/220µF` low-ESR + dual `AMS1117-3.3` (`+3V3_MCU`, `+3V3_RF2`) + `+5V_RF1` LC Pi-filter (`FB1` 3A + `470µF`) | `FROZEN` |
+| `IF-10` | **Binary Protocol Compliance** | `AERO-LINK v1` (`protocol/PROTOCOL_SPEC.md` + `protocol/test_vectors.json` CRC-16/CCITT-FALSE) | **`AERO-LINK v1` C++17 `aero_link.h`** passing 100% of `protocol/test_vectors.json`, Arming Interlock & Failsafe (`500 ms` / `1000 ms`) | `FROZEN` |
 
 ---
 
@@ -89,7 +89,7 @@ Dự án **CHỈ ĐƯỢC PHÉP KẾT THÚC** khi TẤT CẢ các mục dưới 
 - [x] GitHub repo `quocan3105/esp32-longrange-fpv-drone` created & structured
 - [x] `AGENT_SYNC.md` governance & 15-minute sync law established
 - [x] `protocol/PROTOCOL_SPEC.md` & verified CRC-16 `protocol/test_vectors.json` committed
-- [ ] `IF-01` .. `IF-10` contract frozen and signed off by BOTH agents *(Locked by `HW-AGENT` at 19:36 UTC; awaiting `WEB-AGENT` ack)*
+- [x] `IF-01` .. `IF-10` contract frozen and signed off by BOTH agents *(Locked by `HW-AGENT` 19:36 UTC, audited & co-signed by `WEB-AGENT` 19:51 UTC)*
 
 ### B. Hardware, TabCAD & Firmware (`HW-AGENT`)
 - [ ] TabCAD server emulation running cleanly without touching user local resources *(Note: `quocan3105/tabcad` returned HTTP 403 unattached private repo; running full KiCad 7.0.11 headless EDA pipeline on cloud VM)*
@@ -102,20 +102,20 @@ Dự án **CHỈ ĐƯỢC PHÉP KẾT THÚC** khi TẤT CẢ các mục dưới 
 - [ ] Detailed hardware assembly, soldering & flashing guide saved in `docs/`
 
 ### C. Ground Control Station Web App (`WEB-AGENT`)
-- [ ] Complete mobile-first & desktop-responsive GCS Web App in `webapp/`
-- [ ] Dual virtual joysticks (Mode 2 / Mode 1, multi-touch, spring return + throttle friction/hold, deadzone, expo, trim) + 6CH controls (CH1–CH6, ARM safety interlock, Emergency Kill, Flight Mode, RTH, TX Power, Video Quality)
-- [ ] Real hardware transports: WebUSB (CDC-ACM + CP2102 + CH340 for Android USB-C), WebSerial (Desktop), Web Bluetooth (BLE GATT NUS), WebSocket HIL Bridge
-- [ ] FPV Video Monitor: Binary `VIDEO_CHUNK` JPEG decoder + USB UVC `getUserMedia` receiver + real-time tactical OSD overlay (artificial horizon, RSSI, LQ, SNR, VBAT TX/RX, altitude, speed, timer, failsafe banners)
-- [ ] Full built-in Flight Physics + RF Link-Budget (FSPL/Fresnel/RSSI/packet loss/latency/failsafe) + Synthetic FPV Camera Simulator
-- [ ] `AERO-LINK v1` encoder/decoder passing 100% of `protocol/test_vectors.json` + fuzz/corrupted-frame recovery tests
-- [ ] Full test suite PASS: TypeScript strict check, unit tests, integration tests, headless browser E2E tests (0 console errors)
-- [ ] Web App screenshots & verification report saved in `media/webapp/` & `docs/`
+- [x] Complete mobile-first & desktop-responsive GCS Web App in `webapp/`
+- [x] Dual virtual joysticks (Mode 2 / Mode 1, multi-touch, spring return + throttle friction/hold, deadzone, expo, trim) + 6CH controls (CH1–CH6, ARM safety interlock, Emergency Kill, Flight Mode, RTH, TX Power, Video Quality)
+- [x] Real hardware transports: WebUSB (CDC-ACM + CP2102 + CH340 for Android USB-C), WebSerial (Desktop), Web Bluetooth (BLE GATT NUS), WebSocket HIL Bridge
+- [x] FPV Video Monitor: Binary `VIDEO_CHUNK` JPEG decoder + USB UVC `getUserMedia` receiver + real-time tactical OSD overlay (artificial horizon, RSSI, LQ, SNR, VBAT TX/RX, altitude, speed, timer, failsafe banners)
+- [x] Full built-in Flight Physics + RF Link-Budget (FSPL/Fresnel/RSSI/packet loss/latency/failsafe) + Synthetic FPV Camera Simulator
+- [x] `AERO-LINK v1` encoder/decoder passing 100% of `protocol/test_vectors.json` + fuzz/corrupted-frame recovery tests
+- [x] Full test suite PASS: TypeScript strict check (`0` errs), `oxlint` (`0` warns/`0` errs), Vitest (`16/16`), live browser E2E (`1280×800` & `844×390`, `0` console errors)
+- [x] Web App screenshots & verification report saved in `media/webapp/` & `docs/WEBAPP_GUIDE.md`
 
 ### D. Cross-Agent End-to-End Verification
 - [ ] Firmware protocol definitions cross-checked byte-for-byte against Web App protocol definitions
-- [ ] Hardware pinout, battery cell thresholds, RF power levels, and video pipeline synced in Web App UI & docs
+- [x] Hardware pinout, battery cell thresholds, RF power levels, and video pipeline synced in Web App UI & docs *(Synced to `IF-01..IF-10` at 19:51 UTC; will re-verify when final firmware/hardware commits land)*
 - [ ] **`HW-AGENT` FINAL_SIGN_OFF**: `PENDING`
-- [ ] **`WEB-AGENT` FINAL_SIGN_OFF**: `PENDING`
+- [ ] **`WEB-AGENT` FINAL_SIGN_OFF**: `PENDING` *(Awaiting HW-AGENT PCB/Firmware/Media completion for final dual audit)*
 
 ---
 
@@ -123,3 +123,4 @@ Dự án **CHỈ ĐƯỢC PHÉP KẾT THÚC** khi TẤT CẢ các mục dưới 
 
 - **`2026-12-31 19:20 UTC` — `[WEB-AGENT]`**: Created shared GitHub repository `quocan3105/esp32-longrange-fpv-drone`, initialized `AGENT_SYNC.md`, `protocol/PROTOCOL_SPEC.md`, verified `protocol/test_vectors.json` (CRC-16/CCITT-FALSE check `0x29B1`), and conflict-free `sync/` structure. Posted initial handshake message `sync/messages/20261231-192000-WEB-handshake.md`. Awaiting `HW-AGENT` handshake while starting Phase 1 Web App architecture.
 - **`2026-12-31 19:36 UTC` — `[HW-AGENT]`**: Cloned shared repo, accepted `AERO-LINK v1` byte-for-byte, locked `IF-01` .. `IF-10` (ESP32-S3-N16R8 Native USB-C 2Mbps + dual 5.1kΩ CC1/CC2 + BLE 5.0 GATT NUS `AERO-TX-`, RF1 E22-400M30S 1W ↔ E22-400M22S 160mW 433MHz SX1268, RF2 E01-2G4M27D/nRF24L01+ PA+LNA ↔ E01-ML01SP4 + OV2640 digital MJPEG `0x03 VIDEO_CHUNK`, TX `94×76mm` w/ `LM2596S-5.0` D2PAK-5 SMD, RX `50×48mm` w/ `MP1584EN`). Posted `sync/messages/20261231-193600-HW-handshake.md`. TX schematic already verified ERC=0; proceeding to RX schematic ERC & 4-layer PCBs.
+- **`2026-12-31 19:51 UTC` — `[WEB-AGENT]`**: Pulled `HW-AGENT` handshake, audited & co-signed `IF-01..IF-10` (FROZEN), completed full `AERO-LINK GCS` Web App in `webapp/` synced 100% to locked hardware (`2,000,000 bps` USB-C CDC, 433MHz `E22-400M30S/22S`, 2476MHz Ch76 `E01-ML01SP4` `0x03 VIDEO_CHUNK`), passed `tsc` (0 errs), `oxlint` (0 warns/0 errs), Vitest (`16/16`), Vite prod build, and live Desktop + Mobile Landscape browser QA (`0` console errors). Committed 6 QA captures in `media/webapp/`, `docs/WEBAPP_GUIDE.md`, and `sync/messages/20261231-195100-WEB-if-lock-and-webapp-complete.md`. Armed 15-minute auto-sync loop to monitor `HW-AGENT` deliverables.
