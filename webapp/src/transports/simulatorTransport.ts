@@ -348,7 +348,7 @@ export class SimulatorTransport implements DroneTransport {
         rf2: 'E01-2G4-PA-LNA',
         vid: 'chunk',
         pcbTxMm: '94.0x76.0',
-        pcbRxMm: '50.0x48.0',
+        pcbRxMm: '84.0x68.0',
       }),
     )
     this.callbacks.onData(frame)

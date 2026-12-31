@@ -115,9 +115,9 @@ export function App() {
   const [distanceOverrideM, setDistanceOverrideM] = useState<number | null>(null)
   const [forcedSignalLoss, setForcedSignalLoss] = useState(false)
 
-  // FPV Video State
+  // FPV Video State (Default Ch 108 = 2508 MHz above Wi-Fi Ch 11, matching TX/RX firmware)
   const [videoSource, setVideoSource] = useState<FpvVideoSource>('simulator')
-  const [rf2Channel, setRf2Channel] = useState(76)
+  const [rf2Channel, setRf2Channel] = useState(108)
   const [vrxBand, setVrxBand] = useState<'A' | 'B' | 'E' | 'F' | 'R'>('R')
   const [vrxChannel, setVrxChannel] = useState(4)
   const [videoResolution, setVideoResolution] = useState('320x240')

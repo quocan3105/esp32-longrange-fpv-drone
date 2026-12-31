@@ -433,7 +433,7 @@ export class VideoFrameReassembler {
   private pending = new Map<number, PendingVideoFrame>()
   private readonly maxAgeMs: number
 
-  constructor(maxAgeMs = 600) {
+  constructor(maxAgeMs = 1200) {
     this.maxAgeMs = maxAgeMs
   }
 

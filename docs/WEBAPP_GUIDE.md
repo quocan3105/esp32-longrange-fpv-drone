@@ -1,7 +1,7 @@
 # AERO-LINK GCS — Ground Control Station Web App Guide
 
 > **Owner**: `WEB-AGENT`  
-> **Hardware Contract**: Synced 100% to locked `IF-01` .. `IF-10` (`ESP32-S3-WROOM-1-N16R8`, `E22-400M30S` 433 MHz 1W ↔ `E22-400M22S` 160 mW, `E01-2G4M27D`/`E01-ML01SP4` 2.4 GHz + `OV2640` `0x03 VIDEO_CHUNK`, Native USB-C 2 Mbps + BLE 5.0 GATT NUS).
+> **Hardware Contract**: Synced 100% to final built & verified `IF-01` .. `IF-10` (`ESP32-S3-WROOM-1-N16R8`, TX `94.0×76.0 mm` w/ `LM2596S-5.0` D2PAK-5 SMD + `R15/R16` dual `5.1kΩ` CC1/CC2, RX `84.0×68.0 mm` 4L single-sided, `E22-400M30S` 433 MHz 1W ↔ `E22-400M22S` 160 mW, `E01-2G4M27D`/`E01-ML01SP4` 2.4 GHz Ch 108 `2508 MHz` + `OV2640` `0x03 VIDEO_CHUNK`, Native USB-C 2 Mbps + BLE 5.0 GATT NUS).
 
 ---
 
@@ -12,7 +12,7 @@ cd webapp
 npm install
 npm run typecheck   # Strict TypeScript (tsc -b --noEmit) -> 0 errors
 npm run lint        # oxlint (116 rules) -> 0 warnings, 0 errors
-npm test            # Vitest unit + integration + golden CRC-16 vectors -> 16/16 PASS
+npm test            # Vitest unit + integration + golden CRC-16 vectors -> 17/17 PASS
 npm run build       # Production bundle (dist/)
 npm run dev         # Dev server on port 5173
 ```
@@ -21,10 +21,10 @@ npm run dev         # Dev server on port 5173
 
 ## 2. Connecting Your Phone or PC to ESP32-S3 TX
 
-Open **HW & Log** (top-right drawer) and select your transport:
+Open **HW & Log** (top-right drawer) and select your transport (or install as a fullscreen landscape Android PWA via Chrome **"Add to Home Screen"** using `manifest.webmanifest`):
 
 1. **Android Phone via USB-C OTG Cable (Recommended for Full-Rate FPV)**
-   - Plug a USB-C to USB-C (or USB-C OTG) cable into the TX board's USB-C port (equipped with dual independent `5.1kΩ` `CC1`/`CC2` pull-downs per `IF-02`).
+   - Plug a USB-C to USB-C (or USB-C OTG) cable into the TX board's USB-C port (equipped with dual independent `5.1kΩ ±1%` pull-downs `R15` on `CC1` and `R16` on `CC2` per `IF-02`).
    - Open the Web App in **Chrome for Android** over HTTPS (or localhost).
    - Select Baudrate **`2,000,000 bps`** (ESP32-S3 Native USB CDC-ACM, `VID 0x303A`; `CP2102N` & `CH340C` at `921,600 bps` are also built-in!).
    - Tap **`USB-C OTG WebUSB`** and approve the USB device prompt.
@@ -38,7 +38,7 @@ Open **HW & Log** (top-right drawer) and select your transport:
    - Select device **`AERO-TX-01`** (Nordic UART Service `6e400001-b5a3-f393-e0a9-e50e24dcca9e`, MTU `>= 247`, `<= 240 B/chunk`).
 
 4. **Built-In Digital Twin Simulator (Zero Hardware Needed)**
-   - Boots automatically on startup and runs a full closed-loop **50 Hz `AERO-LINK v1` binary link** with 6-DOF quadcopter flight physics, exact Friis RF Link Budget (`433 MHz 1W` + `2476 MHz Ch76` FPV), 2S/3S battery discharge, Arming Interlock, Emergency Kill, and Failsafe watchdog!
+   - Boots automatically on startup and runs a full closed-loop **50 Hz `AERO-LINK v1` binary link** with 6-DOF quadcopter flight physics, exact Friis RF Link Budget (`433 MHz 1W` + `2508 MHz Ch 108` FPV tunable `CH 0..125`), 2S/3S battery discharge, Arming Interlock, Emergency Kill, Telemetry Blackbox CSV Recorder, and Failsafe watchdog!
 
 5. **WebSocket HIL Bridge**
    - Connect to `ws://localhost:8765` for automated hardware-in-the-loop (HIL) or Python/QEMU firmware bridge testing.
@@ -49,18 +49,19 @@ Open **HW & Log** (top-right drawer) and select your transport:
 
 Switch seamlessly inside **HW & Log → FPV Video Pipeline**:
 - **`Sim Cam`**: 60 FPS perspective 3D camera driven by simulated drone attitude `(roll, pitch, yaw)`, altitude, and Friis RF2 link degradation static.
-- **`0x03 Chunk`** *(Default for locked `IF-05` hardware)*: Real-time `AERO-LINK v1` `VIDEO_CHUNK (0x03)` multi-packet JPEG decoder (`OV2640` `320×240` @ 12–20 FPS over USB-C, `160×120` @ 5–10 FPS over BLE). Use **`RF Lab → Test gói 0x03 VIDEO_CHUNK`** to test the binary chunk parser & decoder end-to-end anytime.
+- **`0x03 Chunk`** *(Default for locked `IF-05` hardware)*: Real-time `AERO-LINK v1` `VIDEO_CHUNK (0x03)` multi-packet JPEG decoder (`OV2640` `320×240` @ 12–20 FPS over USB-C, `160×120` @ 5–10 FPS over BLE, RF2 default `CH 108 = 2508 MHz` tunable via `0x06 CONFIG_SET`). Use **`RF Lab → Test gói 0x03 VIDEO_CHUNK`** to test the binary chunk parser & decoder end-to-end anytime.
 - **`USB UVC`**: Secondary `getUserMedia` USB capture input for pilots using an external 5.8 GHz analog VRX + USB OTG capture dongle (with 5.8 GHz Band A/B/E/F/R channel control via `0x06 CONFIG_SET`).
 
 ---
 
-## 4. Flight Controls & Mandatory Safety Interlocks
+## 4. Flight Controls, Blackbox & Mandatory Safety Interlocks
 
 - **Dual Multi-Touch Virtual Joysticks**:
   - **Mode 2 (Default)**: Left = Throttle (friction hold + `THROTTLE 0% (IDLE)` button) & Yaw (spring center); Right = Pitch & Roll (spring center).
   - **Mode 1**: Configurable in **6CH** drawer, alongside Deadzone (`0–20%`), Cubic Expo (`0–80%`), Per-Channel Trims (`-100..+100µs`), and Reverse.
   - **Desktop Keyboard**: `W/S` Throttle · `A/D` Yaw · `↑/↓` Pitch · `←/→` Roll · `Space` ARM/DISARM · `Esc` Emergency Kill.
   - **USB/Bluetooth Gamepad**: Auto-detected via HTML5 Gamepad API.
+  - **Telemetry Blackbox Recorder**: Record live 10 Hz flight & RF link-budget samples inside **RF Lab** and export `.CSV` logs directly from phone or desktop.
 - **Safety Laws (Enforced in Both Web App & ESP32-S3 Firmware)**:
   1. **Arming Interlock**: Blocks ARM if `CH3 Throttle > 1050µs`, `EMERGENCY KILL` is active, `FAILSAFE` is active, or `Link Quality < 20%`.
   2. **Emergency Kill (`E-KILL` / `Esc`)**: Immediately cuts `CH3 = 1000µs`, disarms `CH5 = 1000µs`, and locks out re-arming until explicitly unlocked at 0% throttle.
@@ -69,14 +70,15 @@ Switch seamlessly inside **HW & Log → FPV Video Pipeline**:
 
 ---
 
-## 5. Automated QA & Live Browser Verification Evidence
+## 5. Automated QA & Cross-Agent Verification Evidence
 
 | Check | Result |
 | :--- | :--- |
 | TypeScript Strict (`tsc -b --noEmit`) | **0 errors** |
-| Linter (`oxlint`, 116 rules / 28 files) | **0 warnings, 0 errors** |
-| Vitest Unit & Integration Suite | **5/5 suites, 16/16 tests PASS** (100% golden `test_vectors.json` CRC-16 match) |
-| Production Build (`vite build`) | **PASS** (`95.36 kB` gzipped JS, `4.21 kB` gzipped CSS) |
+| Linter (`oxlint`, 116 rules / 30 files) | **0 warnings, 0 errors** |
+| Vitest Unit & Integration Suite | **6/6 suites, 17/17 tests PASS** (100% golden `test_vectors.json` CRC-16 match) |
+| Cross-Language Interop (`TS ↔ C++17 aero_link.h ↔ Python`) | **100% byte-for-byte PASS** (`35/35` C++17 + `6/6` Python + `17/17` TS) |
+| Production Build (`vite build`) | **PASS** (`96.42 kB` gzipped JS, `4.21 kB` gzipped CSS) |
 | Live Browser QA (`1280×800` & `844×390`) | **0 console errors, 0 page errors, 0 layout overlaps** |
 
 ### Verified Captures (`media/webapp/`)

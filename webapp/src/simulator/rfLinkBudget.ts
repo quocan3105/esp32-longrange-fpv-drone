@@ -68,7 +68,7 @@ export interface RfEnvironmentConfig {
   rxAntennaGainDbi: number
   obstacleLossDb: number
   fadeMarginDb: number
-  fpvFreqMhz: number // Locked IF-05: 2476 MHz (nRF24 Ch 76) or 5800 MHz (optional 5.8GHz UVC)
+  fpvFreqMhz: number // Locked IF-05: 2508 MHz (nRF24 Ch 108 above Wi-Fi) or 5800 MHz (optional 5.8GHz UVC)
   fpvTxPowerDbm: number // Locked IF-05: +20 dBm (100mW E01-ML01SP4)
 }
 
@@ -79,7 +79,7 @@ export const DEFAULT_RF_ENV: RfEnvironmentConfig = {
   rxAntennaGainDbi: 2.0,
   obstacleLossDb: 3,
   fadeMarginDb: 3,
-  fpvFreqMhz: 2476,
+  fpvFreqMhz: 2508,
   fpvTxPowerDbm: 20,
 }
 
