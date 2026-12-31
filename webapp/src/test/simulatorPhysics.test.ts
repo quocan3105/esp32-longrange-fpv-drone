@@ -54,19 +54,31 @@ describe('Friis RF Link Budget & Closed-Loop Digital Twin Simulator', () => {
     const cap = decodeJsonPayload<{ mcu: string }>(pongs[pongs.length - 1].payload)
     expect(cap.mcu).toContain('ESP32')
 
-    // 2. Verify CONFIG_SET -> CONFIG_ACK
+    // 2. Verify CONFIG_SET -> CONFIG_ACK (including IF-05 rfChannel 2.4GHz tuning)
     await sim.send(
       encodeFrame(
         MSG_TYPE.CONFIG_SET,
         2,
-        encodeJsonPayload({ vrxBand: 'F', vrxChannel: 7, videoWidth: 640, videoHeight: 480 }),
+        encodeJsonPayload({
+          rfChannel: 84,
+          vrxBand: 'F',
+          vrxChannel: 7,
+          videoWidth: 640,
+          videoHeight: 480,
+        }),
       ),
     )
     const acks = receivedFrames.filter((f) => f.msgType === MSG_TYPE.CONFIG_ACK)
     expect(acks.length).toBe(1)
-    const ackJson = decodeJsonPayload<{ vrxBand: string; vrxChannel: number }>(acks[0].payload)
+    const ackJson = decodeJsonPayload<{
+      rfChannel: number
+      vrxBand: string
+      vrxChannel: number
+    }>(acks[0].payload)
+    expect(ackJson.rfChannel).toBe(84)
     expect(ackJson.vrxBand).toBe('F')
     expect(ackJson.vrxChannel).toBe(7)
+    expect(sim.getSnapshot().rfEnv.fpvFreqMhz).toBe(2484)
 
     // 3. Verify Arming Interlock inside RX firmware refuses high throttle (1600us)
     const sendRc = async (

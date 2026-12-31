@@ -115,6 +115,7 @@ export function App() {
 
   // FPV Video State
   const [videoSource, setVideoSource] = useState<FpvVideoSource>('simulator')
+  const [rf2Channel, setRf2Channel] = useState(76)
   const [vrxBand, setVrxBand] = useState<'A' | 'B' | 'E' | 'F' | 'R'>('R')
   const [vrxChannel, setVrxChannel] = useState(4)
   const [videoResolution, setVideoResolution] = useState('320x240')
@@ -614,7 +615,7 @@ export function App() {
             ? `UVC ${vrxBand}${vrxChannel}`
             : videoSource === 'serial_chunk'
               ? `CHUNK ${videoResolution}`
-              : `2.4G CH76`
+              : `2.4G CH${rf2Channel}`
         }
         flightTimeSec={simDrone.flightTimeSec}
         osdVisible={osdVisible}
@@ -811,6 +812,12 @@ export function App() {
           capabilities={capabilities}
           videoSource={videoSource}
           onChangeVideoSource={setVideoSource}
+          rf2Channel={rf2Channel}
+          onApplyRf2Channel={(ch) => {
+            setRf2Channel(ch)
+            setRfEnv((prev) => ({ ...prev, fpvFreqMhz: 2400 + ch }))
+            void sendConfigCommand({ rfChannel: ch })
+          }}
           vrxBand={vrxBand}
           vrxChannel={vrxChannel}
           videoResolution={videoResolution}

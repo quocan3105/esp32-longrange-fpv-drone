@@ -76,6 +76,8 @@ interface EngineeringDrawersProps {
   capabilities: HeartbeatCapabilities | null
   videoSource: FpvVideoSource
   onChangeVideoSource: (src: FpvVideoSource) => void
+  rf2Channel: number
+  onApplyRf2Channel: (ch: number) => void
   vrxBand: 'A' | 'B' | 'E' | 'F' | 'R'
   vrxChannel: number
   videoResolution: string
@@ -491,6 +493,8 @@ function HardwarePanel({
   capabilities,
   videoSource,
   onChangeVideoSource,
+  rf2Channel,
+  onApplyRf2Channel,
   vrxBand,
   vrxChannel,
   videoResolution,
@@ -596,7 +600,7 @@ function HardwarePanel({
       </section>
 
       <section className="drawer-section">
-        <h3>FPV Video Pipeline & 5.8GHz VRX Config (0x06)</h3>
+        <h3>FPV Video Pipeline & RF2 / VRX Config (0x06)</h3>
         <div className="seg-group">
           {(
             [
@@ -615,6 +619,24 @@ function HardwarePanel({
             </button>
           ))}
         </div>
+
+        <label className="field-label">
+          <span>
+            RF2 2.4GHz (E01-ML01SP4) Channel{' '}
+            <strong className="mono">
+              CH {rf2Channel} ({2400 + rf2Channel} MHz)
+            </strong>
+          </span>
+          <input
+            id="slider-rf2-channel"
+            type="range"
+            min={0}
+            max={125}
+            step={1}
+            value={rf2Channel}
+            onChange={(e) => onApplyRf2Channel(Number(e.target.value))}
+          />
+        </label>
 
         <div className="vrx-row">
           <select
@@ -659,7 +681,7 @@ function HardwarePanel({
           </select>
         </div>
         <div className="kv-line">
-          <span>Active VRX Frequency</span>
+          <span>Active Secondary 5.8G UVC VRX</span>
           <span className="mono">
             {vrxBand}
             {vrxChannel} · {activeFreqMhz} MHz

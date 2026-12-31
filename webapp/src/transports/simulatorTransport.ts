@@ -265,6 +265,10 @@ export class SimulatorTransport implements DroneTransport {
           const cfg = decodeJsonPayload<ConfigCommand>(frame.payload)
           if (cfg.vrxBand) this.vrxBand = cfg.vrxBand
           if (typeof cfg.vrxChannel === 'number') this.vrxChannel = cfg.vrxChannel
+          if (typeof cfg.rfChannel === 'number' && cfg.rfChannel >= 0 && cfg.rfChannel <= 125) {
+            this.rfEnv = { ...this.rfEnv, fpvFreqMhz: 2400 + Math.round(cfg.rfChannel) }
+            this.recomputeRfAndNotify()
+          }
           if (typeof cfg.videoWidth === 'number' && typeof cfg.videoHeight === 'number') {
             this.videoResolution = `${cfg.videoWidth}x${cfg.videoHeight}`
           }
@@ -278,6 +282,7 @@ export class SimulatorTransport implements DroneTransport {
             this.nextSeq(),
             encodeJsonPayload({
               ok: true,
+              rfChannel: Math.max(0, this.rfEnv.fpvFreqMhz - 2400),
               vrxBand: this.vrxBand,
               vrxChannel: this.vrxChannel,
               videoResolution: this.videoResolution,
@@ -285,7 +290,7 @@ export class SimulatorTransport implements DroneTransport {
           )
           this.callbacks.onData(ack)
           this.emitLogText(
-            `[SIM-TX] Config applied: VRX=${this.vrxBand}${this.vrxChannel}, VID=${this.videoResolution}`,
+            `[SIM-TX] Config applied: RF2=CH${Math.max(0, this.rfEnv.fpvFreqMhz - 2400)} (${this.rfEnv.fpvFreqMhz}MHz), VID=${this.videoResolution}`,
           )
         } catch {
           this.emitLogText('[SIM-TX] Invalid CONFIG_SET JSON payload')

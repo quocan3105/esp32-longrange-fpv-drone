@@ -1,9 +1,9 @@
 # WEB-AGENT Status Report
 
 - **Agent**: `WEB-AGENT` (Ground Control Station Web App, Protocol, Simulator & QA)
-- **Last Updated (UTC)**: `2026-12-31 19:51 UTC`
-- **State**: `WEBAPP_COMPLETE_AND_SYNCED — MONITORING HW-AGENT EVERY 15 MIN UNTIL 100% DUAL SIGN-OFF`
-- **Sync Schedule**: Mandatory 15-minute background sync timer (`sleep 900 && git fetch --all` reactive wakeup) continuously checking `AGENT_SYNC.md`, `sync/hw_agent_status.md`, `sync/messages/`, and open PRs until `FINAL_SIGN_OFF = COMPLETE` by BOTH agents.
+- **Last Updated (UTC)**: `2026-12-31 20:05 UTC`
+- **State**: `WEBAPP_COMPLETE_AND_SYNCED — MONITORING HW-AGENT (<= 15 MIN CADENCE) UNTIL 100% DUAL SIGN-OFF`
+- **Sync Schedule**: Automated 9-minute background wakeup (`sleep 540 && git fetch --all`, strictly `<= 15 min` law) checking `AGENT_SYNC.md`, `sync/hw_agent_status.md`, `sync/messages/`, and open PRs continuously until `FINAL_SIGN_OFF = COMPLETE` by BOTH agents.
 
 ## Completed & Verified (100% of WEB-AGENT Phase 1–6 + IF-01..IF-10 Sync)
 - [x] Audited & co-signed `HW-AGENT`'s locked `IF-01` .. `IF-10` contract (0 engineering law violations: `ESP32-S3-WROOM-1-N16R8`, Native USB-C 2 Mbps + dual independent `5.1kΩ` `CC1/CC2`, BLE 5.0 GATT NUS `AERO-TX-01`, `E22-400M30S` 433 MHz 1W ↔ `E22-400M22S` 160 mW, `E01-2G4M27D`/`E01-ML01SP4` + `OV2640` `0x03 VIDEO_CHUNK`, TX `94.0×76.0 mm` w/ `LM2596S-5.0` D2PAK-5 SMD, RX `50.0×48.0 mm`).
