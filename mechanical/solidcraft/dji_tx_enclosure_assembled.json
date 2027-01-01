@@ -1,0 +1,4497 @@
+{
+  "commands": [
+    {
+      "command": "file.new",
+      "params": {
+        "name": "AERO-LINK DJI-Style TX Enclosure + iPhone 12 Pro Mount (5-Part Assembly)"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "pcb_w",
+        "expression": "94.0 mm",
+        "comment": "TX PCB width (X)"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "pcb_d",
+        "expression": "76.0 mm",
+        "comment": "TX PCB depth (Y)"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "wall_t",
+        "expression": "3.0 mm",
+        "comment": "Minimum enclosure wall thickness"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "iphone_w",
+        "expression": "71.5 mm",
+        "comment": "iPhone 12 Pro landscape height"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "iphone_l",
+        "expression": "146.7 mm",
+        "comment": "iPhone 12 Pro landscape width"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "iphone_t",
+        "expression": "7.4 mm",
+        "comment": "iPhone 12 Pro body thickness"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "clamp_jaw_open",
+        "expression": "0 mm",
+        "comment": "Extra telescoping jaw opening for thick phone case (0..10 mm)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_001_Lower_Outline",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -46.0,
+            41.6
+          ],
+          [
+            46.0,
+            41.6
+          ]
+        ],
+        "ids": [
+          "lo_top"
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          46.0,
+          41.6
+        ],
+        "through": [
+          74.2843,
+          29.8843
+        ],
+        "end": [
+          86.0,
+          1.6
+        ],
+        "id": "lo_sh_r"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            86.0,
+            1.6
+          ],
+          [
+            86.0,
+            -44.0
+          ]
+        ],
+        "ids": [
+          "lo_flank_r"
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          86.0,
+          -44.0
+        ],
+        "through": [
+          68.0,
+          -62.0
+        ],
+        "end": [
+          50.0,
+          -44.0
+        ],
+        "id": "lo_palm_r"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          50.0,
+          -44.0
+        ],
+        "through": [
+          49.2971,
+          -42.3029
+        ],
+        "end": [
+          47.6,
+          -41.6
+        ],
+        "id": "lo_inner_r"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            47.6,
+            -41.6
+          ],
+          [
+            -47.6,
+            -41.6
+          ]
+        ],
+        "ids": [
+          "lo_bot"
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -47.6,
+          -41.6
+        ],
+        "through": [
+          -49.2971,
+          -42.3029
+        ],
+        "end": [
+          -50.0,
+          -44.0
+        ],
+        "id": "lo_inner_l"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -50.0,
+          -44.0
+        ],
+        "through": [
+          -68.0,
+          -62.0
+        ],
+        "end": [
+          -86.0,
+          -44.0
+        ],
+        "id": "lo_palm_l"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -86.0,
+            -44.0
+          ],
+          [
+            -86.0,
+            1.6
+          ]
+        ],
+        "ids": [
+          "lo_flank_l"
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -86.0,
+          1.6
+        ],
+        "through": [
+          -74.2843,
+          29.8843
+        ],
+        "end": [
+          -46.0,
+          41.6
+        ],
+        "id": "lo_sh_l"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 36.0,
+        "operation": "new",
+        "body_name": "TX_Lower_Shell"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_002_PCB_Cavity",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            24.2
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -47.6,
+          -38.6
+        ],
+        "p1": [
+          47.6,
+          38.6
+        ],
+        "radius": 5.2
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 12.8,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "PCB cavity 95.2x77.2"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_003_Grip_Hollow_L",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            4.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -77.0,
+          -38.0
+        ],
+        "p1": [
+          -60.0,
+          2.0
+        ],
+        "radius": 6.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 33.0,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Grip hollow L"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_004_Grip_Hollow_R",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            4.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          60.0,
+          -38.0
+        ],
+        "p1": [
+          77.0,
+          2.0
+        ],
+        "radius": 6.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 33.0,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Grip hollow R"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_005_Bat_Cover_Rebate",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            -0.5
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -42.0,
+          -20.0
+        ],
+        "p1": [
+          42.0,
+          20.0
+        ],
+        "radius": 4.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 2.9,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Battery cover rebate"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_006_Bat_Bay_Chamber",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            2.2
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -39.0,
+          -18.0
+        ],
+        "p1": [
+          39.0,
+          18.0
+        ],
+        "radius": 3.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 19.7,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "2S-3S LiPo battery chamber"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_007_XT30_PassThrough",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            21.4
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -37.0,
+          -16.0
+        ],
+        "p1": [
+          -25.0,
+          -8.0
+        ],
+        "radius": 3.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 3.3,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "XT30 wire pass-through"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -42.0,
+          33.0,
+          23.7
+        ],
+        "radius": 4.2,
+        "height": 3.8,
+        "axis": "Z",
+        "operation": "join",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "PCB standoff H1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -42.0,
+          33.0,
+          24.4
+        ],
+        "radius": 2.0,
+        "height": 3.8,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "PCB M3 insert bore H1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          42.0,
+          33.0,
+          23.7
+        ],
+        "radius": 4.2,
+        "height": 3.8,
+        "axis": "Z",
+        "operation": "join",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "PCB standoff H2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          42.0,
+          33.0,
+          24.4
+        ],
+        "radius": 2.0,
+        "height": 3.8,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "PCB M3 insert bore H2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -42.0,
+          -33.0,
+          23.7
+        ],
+        "radius": 4.2,
+        "height": 3.8,
+        "axis": "Z",
+        "operation": "join",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "PCB standoff H3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -42.0,
+          -33.0,
+          24.4
+        ],
+        "radius": 2.0,
+        "height": 3.8,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "PCB M3 insert bore H3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          42.0,
+          -33.0,
+          23.7
+        ],
+        "radius": 4.2,
+        "height": 3.8,
+        "axis": "Z",
+        "operation": "join",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "PCB standoff H4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          42.0,
+          -33.0,
+          24.4
+        ],
+        "radius": 2.0,
+        "height": 3.8,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "PCB M3 insert bore H4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -56.0,
+          24.0,
+          26.0
+        ],
+        "radius": 2.0,
+        "height": 11.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Shell M3 insert 1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          56.0,
+          24.0,
+          26.0
+        ],
+        "radius": 2.0,
+        "height": 11.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Shell M3 insert 2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -56.0,
+          -34.0,
+          26.0
+        ],
+        "radius": 2.0,
+        "height": 11.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Shell M3 insert 3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          56.0,
+          -34.0,
+          26.0
+        ],
+        "radius": 2.0,
+        "height": 11.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Shell M3 insert 4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -68.0,
+          -50.0,
+          26.0
+        ],
+        "radius": 2.0,
+        "height": 11.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Shell M3 insert 5"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          68.0,
+          -50.0,
+          26.0
+        ],
+        "radius": 2.0,
+        "height": 11.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Shell M3 insert 6"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -25.0,
+          37.5,
+          28.35
+        ],
+        "radius": 3.4,
+        "height": 5.5,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "SMA_433MHz_J5"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          25.0,
+          37.5,
+          28.35
+        ],
+        "radius": 3.4,
+        "height": 5.5,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "SMA_2G4_RF2"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_008_USBC_Slot",
+        "plane": {
+          "origin": [
+            0.0,
+            -37.0,
+            0.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          0.6,
+          28.4
+        ],
+        "p1": [
+          11.4,
+          33.2
+        ],
+        "radius": 2.1
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 6.0,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "USB-C port slot J2"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_009_USBC_PlugRecess",
+        "plane": {
+          "origin": [
+            0.0,
+            -40.4,
+            0.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -1.2,
+          26.8
+        ],
+        "p1": [
+          13.2,
+          34.8
+        ],
+        "radius": 3.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 2.0,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "USB-C plug recess"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_010_Lanyard_Tab",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            14.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -10.0,
+          -49.5
+        ],
+        "p1": [
+          10.0,
+          -38.5
+        ],
+        "radius": 4.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 10.0,
+        "operation": "join",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Lanyard loop body"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_011_Lanyard_Eye",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            13.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -5.5,
+          -47.6
+        ],
+        "p1": [
+          5.5,
+          -43.4
+        ],
+        "radius": 1.8
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 12.0,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Lanyard strap slot"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -52.0,
+          -13.2,
+          25.5
+        ],
+        "length": 6.0,
+        "width": 2.4,
+        "height": 5.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Thermal intake L1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          46.0,
+          -13.2,
+          25.5
+        ],
+        "length": 6.0,
+        "width": 2.4,
+        "height": 5.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Thermal intake R1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -52.0,
+          -5.7,
+          25.5
+        ],
+        "length": 6.0,
+        "width": 2.4,
+        "height": 5.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Thermal intake L2"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          46.0,
+          -5.7,
+          25.5
+        ],
+        "length": 6.0,
+        "width": 2.4,
+        "height": 5.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Thermal intake R2"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -52.0,
+          1.8,
+          25.5
+        ],
+        "length": 6.0,
+        "width": 2.4,
+        "height": 5.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Thermal intake L3"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          46.0,
+          1.8,
+          25.5
+        ],
+        "length": 6.0,
+        "width": 2.4,
+        "height": 5.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Thermal intake R3"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -52.0,
+          9.3,
+          25.5
+        ],
+        "length": 6.0,
+        "width": 2.4,
+        "height": 5.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Thermal intake L4"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          46.0,
+          9.3,
+          25.5
+        ],
+        "length": 6.0,
+        "width": 2.4,
+        "height": 5.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Lower_Shell"
+        ],
+        "name": "Thermal intake R4"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_012_Bat_Cover_Main",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -41.6,
+          -19.6
+        ],
+        "p1": [
+          41.6,
+          19.6
+        ],
+        "radius": 3.6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 2.2,
+        "operation": "new",
+        "body_name": "Battery_Cover"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_013_Bat_Vent_0",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            -0.5
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -26.0,
+          -1.2
+        ],
+        "p1": [
+          -18.0,
+          1.2
+        ],
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 3.2,
+        "operation": "cut",
+        "targets": [
+          "Battery_Cover"
+        ],
+        "name": "Battery cover vent 1"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_014_Bat_Vent_1",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            -0.5
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -11.5,
+          -1.2
+        ],
+        "p1": [
+          -3.5,
+          1.2
+        ],
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 3.2,
+        "operation": "cut",
+        "targets": [
+          "Battery_Cover"
+        ],
+        "name": "Battery cover vent 2"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_015_Bat_Vent_2",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            -0.5
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          3.0,
+          -1.2
+        ],
+        "p1": [
+          11.0,
+          1.2
+        ],
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 3.2,
+        "operation": "cut",
+        "targets": [
+          "Battery_Cover"
+        ],
+        "name": "Battery cover vent 3"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_016_Bat_Vent_3",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            -0.5
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          17.5,
+          -1.2
+        ],
+        "p1": [
+          25.5,
+          1.2
+        ],
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 3.2,
+        "operation": "cut",
+        "targets": [
+          "Battery_Cover"
+        ],
+        "name": "Battery cover vent 4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          36.0,
+          0.0,
+          -0.5
+        ],
+        "radius": 1.7,
+        "height": 3.2,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Battery_Cover"
+        ],
+        "name": "Battery cover M3 screw hole"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_017_Upper_Outline",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            36.05
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -46.0,
+            41.6
+          ],
+          [
+            46.0,
+            41.6
+          ]
+        ],
+        "ids": [
+          "up_top"
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          46.0,
+          41.6
+        ],
+        "through": [
+          74.2843,
+          29.8843
+        ],
+        "end": [
+          86.0,
+          1.6
+        ],
+        "id": "up_sh_r"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            86.0,
+            1.6
+          ],
+          [
+            86.0,
+            -44.0
+          ]
+        ],
+        "ids": [
+          "up_flank_r"
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          86.0,
+          -44.0
+        ],
+        "through": [
+          68.0,
+          -62.0
+        ],
+        "end": [
+          50.0,
+          -44.0
+        ],
+        "id": "up_palm_r"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          50.0,
+          -44.0
+        ],
+        "through": [
+          49.2971,
+          -42.3029
+        ],
+        "end": [
+          47.6,
+          -41.6
+        ],
+        "id": "up_inner_r"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            47.6,
+            -41.6
+          ],
+          [
+            -47.6,
+            -41.6
+          ]
+        ],
+        "ids": [
+          "up_bot"
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -47.6,
+          -41.6
+        ],
+        "through": [
+          -49.2971,
+          -42.3029
+        ],
+        "end": [
+          -50.0,
+          -44.0
+        ],
+        "id": "up_inner_l"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -50.0,
+          -44.0
+        ],
+        "through": [
+          -68.0,
+          -62.0
+        ],
+        "end": [
+          -86.0,
+          -44.0
+        ],
+        "id": "up_palm_l"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -86.0,
+            -44.0
+          ],
+          [
+            -86.0,
+            1.6
+          ]
+        ],
+        "ids": [
+          "up_flank_l"
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -86.0,
+          1.6
+        ],
+        "through": [
+          -74.2843,
+          29.8843
+        ],
+        "end": [
+          -46.0,
+          41.6
+        ],
+        "id": "up_sh_l"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 10.45,
+        "operation": "new",
+        "body_name": "TX_Upper_Bezel"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_018_Upper_Cavity",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            35.55
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -47.6,
+          -38.6
+        ],
+        "p1": [
+          47.6,
+          38.6
+        ],
+        "radius": 5.2
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 8.45,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper component clearance cavity"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_019_Upper_Grip_Hollow_L",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            35.55
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -77.0,
+          -38.0
+        ],
+        "p1": [
+          -60.0,
+          2.0
+        ],
+        "radius": 6.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 8.45,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper grip hollow L"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_020_Upper_Grip_Hollow_R",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            35.55
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          60.0,
+          -38.0
+        ],
+        "p1": [
+          77.0,
+          2.0
+        ],
+        "radius": 6.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 8.45,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper grip hollow R"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_021_OLED_Cowl_Outer",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            46.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -18.0,
+          -33.0
+        ],
+        "p1": [
+          18.0,
+          -1.0
+        ],
+        "radius": 5.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 3.0,
+        "operation": "join",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "DJI central OLED cowl"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_022_OLED_Window",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            43.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -12.0,
+          -23.5
+        ],
+        "p1": [
+          12.0,
+          -10.5
+        ],
+        "radius": 1.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 7.0,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "OLED 0.96in viewing window"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -10.5,
+          23.5,
+          43.0
+        ],
+        "radius": 2.2,
+        "height": 4.5,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Button port SW1_RESET"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -10.5,
+          14.0,
+          43.0
+        ],
+        "radius": 2.2,
+        "height": 4.5,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Button port SW2_BOOT"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -10.5,
+          4.5,
+          43.0
+        ],
+        "radius": 2.2,
+        "height": 4.5,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Button port SW3_BIND"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          27.0,
+          28.0,
+          43.0
+        ],
+        "radius": 1.05,
+        "height": 4.5,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "LED3 light pipe"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          27.0,
+          25.0,
+          43.0
+        ],
+        "radius": 1.05,
+        "height": 4.5,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "LED4 light pipe"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          27.0,
+          22.0,
+          43.0
+        ],
+        "radius": 1.05,
+        "height": 4.5,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "LED5 light pipe"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_023_Buzzer_Slot_0",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            43.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          35.5,
+          -28.7
+        ],
+        "p1": [
+          44.5,
+          -27.3
+        ],
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 4.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "BZ1 acoustic slot 1"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_024_Buzzer_Slot_1",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            43.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          35.5,
+          -25.7
+        ],
+        "p1": [
+          44.5,
+          -24.3
+        ],
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 4.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "BZ1 acoustic slot 2"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_025_Buzzer_Slot_2",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            43.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          35.5,
+          -22.7
+        ],
+        "p1": [
+          44.5,
+          -21.3
+        ],
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 4.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "BZ1 acoustic slot 3"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_026_Buzzer_Slot_3",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            43.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          35.5,
+          -19.7
+        ],
+        "p1": [
+          44.5,
+          -18.3
+        ],
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 4.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "BZ1 acoustic slot 4"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_027_PA_Vent_0",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            43.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -36.0,
+          -4.5
+        ],
+        "p1": [
+          -20.0,
+          -2.5
+        ],
+        "radius": 0.9
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 4.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "E22 1W PA cooling louver 1"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_028_PA_Vent_1",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            43.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -36.0,
+          0.5
+        ],
+        "p1": [
+          -20.0,
+          2.5
+        ],
+        "radius": 0.9
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 4.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "E22 1W PA cooling louver 2"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_029_PA_Vent_2",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            43.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -36.0,
+          5.5
+        ],
+        "p1": [
+          -20.0,
+          7.5
+        ],
+        "radius": 0.9
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 4.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "E22 1W PA cooling louver 3"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_030_PA_Vent_3",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            43.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -36.0,
+          10.5
+        ],
+        "p1": [
+          -20.0,
+          12.5
+        ],
+        "radius": 0.9
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 4.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "E22 1W PA cooling louver 4"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_031_PA_Vent_4",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            43.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -36.0,
+          15.5
+        ],
+        "p1": [
+          -20.0,
+          17.5
+        ],
+        "radius": 0.9
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 4.5,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "E22 1W PA cooling louver 5"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_032_Thumb_Rest_L",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            45.7
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -67.0,
+          -8.0
+        ],
+        "radius": 12.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 1.4,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Ergonomic thumb rest L"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_033_Grip_Rib_L_0",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            45.9
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -74.5,
+          -28.8
+        ],
+        "p1": [
+          -60.5,
+          -27.2
+        ],
+        "radius": 0.7
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 1.2,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Grip texture rib L1"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_034_Grip_Rib_L_1",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            45.9
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -74.5,
+          -33.3
+        ],
+        "p1": [
+          -60.5,
+          -31.7
+        ],
+        "radius": 0.7
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 1.2,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Grip texture rib L2"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_035_Grip_Rib_L_2",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            45.9
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -74.5,
+          -37.8
+        ],
+        "p1": [
+          -60.5,
+          -36.2
+        ],
+        "radius": 0.7
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 1.2,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Grip texture rib L3"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_036_Grip_Rib_L_3",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            45.9
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -74.5,
+          -42.3
+        ],
+        "p1": [
+          -60.5,
+          -40.7
+        ],
+        "radius": 0.7
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 1.2,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Grip texture rib L4"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_037_Thumb_Rest_R",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            45.7
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          67.0,
+          -8.0
+        ],
+        "radius": 12.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 1.4,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Ergonomic thumb rest R"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_038_Grip_Rib_R_0",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            45.9
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          60.5,
+          -28.8
+        ],
+        "p1": [
+          74.5,
+          -27.2
+        ],
+        "radius": 0.7
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 1.2,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Grip texture rib R1"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_039_Grip_Rib_R_1",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            45.9
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          60.5,
+          -33.3
+        ],
+        "p1": [
+          74.5,
+          -31.7
+        ],
+        "radius": 0.7
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 1.2,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Grip texture rib R2"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_040_Grip_Rib_R_2",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            45.9
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          60.5,
+          -37.8
+        ],
+        "p1": [
+          74.5,
+          -36.2
+        ],
+        "radius": 0.7
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 1.2,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Grip texture rib R3"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_041_Grip_Rib_R_3",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            45.9
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          60.5,
+          -42.3
+        ],
+        "p1": [
+          74.5,
+          -40.7
+        ],
+        "radius": 0.7
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 1.2,
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Grip texture rib R4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -56.0,
+          24.0,
+          35.05
+        ],
+        "radius": 1.7,
+        "height": 13.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 thru 1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -56.0,
+          24.0,
+          43.5
+        ],
+        "radius": 3.2,
+        "height": 4.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 cbore 1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          56.0,
+          24.0,
+          35.05
+        ],
+        "radius": 1.7,
+        "height": 13.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 thru 2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          56.0,
+          24.0,
+          43.5
+        ],
+        "radius": 3.2,
+        "height": 4.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 cbore 2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -56.0,
+          -34.0,
+          35.05
+        ],
+        "radius": 1.7,
+        "height": 13.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 thru 3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -56.0,
+          -34.0,
+          43.5
+        ],
+        "radius": 3.2,
+        "height": 4.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 cbore 3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          56.0,
+          -34.0,
+          35.05
+        ],
+        "radius": 1.7,
+        "height": 13.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 thru 4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          56.0,
+          -34.0,
+          43.5
+        ],
+        "radius": 3.2,
+        "height": 4.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 cbore 4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -68.0,
+          -50.0,
+          35.05
+        ],
+        "radius": 1.7,
+        "height": 13.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 thru 5"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -68.0,
+          -50.0,
+          43.5
+        ],
+        "radius": 3.2,
+        "height": 4.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 cbore 5"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          68.0,
+          -50.0,
+          35.05
+        ],
+        "radius": 1.7,
+        "height": 13.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 thru 6"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          68.0,
+          -50.0,
+          43.5
+        ],
+        "radius": 3.2,
+        "height": 4.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Upper M3 cbore 6"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -34.0,
+          22.0,
+          43.5
+        ],
+        "radius": 1.7,
+        "height": 4.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Cradle mount hole 1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          34.0,
+          22.0,
+          43.5
+        ],
+        "radius": 1.7,
+        "height": 4.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Cradle mount hole 2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -34.0,
+          30.0,
+          43.5
+        ],
+        "radius": 1.7,
+        "height": 4.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Cradle mount hole 3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          34.0,
+          30.0,
+          43.5
+        ],
+        "radius": 1.7,
+        "height": 4.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "TX_Upper_Bezel"
+        ],
+        "name": "Cradle mount hole 4"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_042_Cradle_Backplate",
+        "plane": {
+          "origin": [
+            0.0,
+            18.4147,
+            53.6526
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -58.0,
+          -4.5
+        ],
+        "p1": [
+          58.0,
+          68.0
+        ],
+        "radius": 5.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 4.5,
+        "operation": "new",
+        "body_name": "Phone_Cradle_Base"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_043_Cradle_Pylon_L",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            46.55
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -41.0,
+          19.0
+        ],
+        "p1": [
+          -27.0,
+          33.0
+        ],
+        "radius": 3.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 14.95,
+        "operation": "join",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Left cradle pylon"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_044_Cradle_Pylon_R",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            46.55
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          27.0,
+          19.0
+        ],
+        "p1": [
+          41.0,
+          33.0
+        ],
+        "radius": 3.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 14.95,
+        "operation": "join",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Right cradle pylon"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_045_Cradle_Bridge",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            54.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -41.0,
+          21.0
+        ],
+        "p1": [
+          41.0,
+          31.0
+        ],
+        "radius": 3.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 6.5,
+        "operation": "join",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Pylon cross-brace"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_046_Camera_Island_Relief",
+        "plane": {
+          "origin": [
+            0.0,
+            19.7392,
+            52.9484
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -62.0,
+          35.0
+        ],
+        "p1": [
+          -36.0,
+          72.0
+        ],
+        "radius": 5.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 8.0,
+        "operation": "cut",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "iPhone 12 Pro triple-camera relief"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_047_Lower_Jaw_Left_Shelf",
+        "plane": {
+          "origin": [
+            0.0,
+            18.4147,
+            53.6526
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -58.0,
+          -4.5
+        ],
+        "p1": [
+          -40.0,
+          -0.5
+        ],
+        "radius": 1.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 17.5,
+        "operation": "join",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Lower_Jaw_Left shelf"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_048_Lower_Jaw_Left_Lip",
+        "plane": {
+          "origin": [
+            0.0,
+            3.4046,
+            61.6337
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -58.0,
+          -4.5
+        ],
+        "p1": [
+          -40.0,
+          3.2
+        ],
+        "radius": 1.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 3.3,
+        "operation": "join",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Lower_Jaw_Left front retention lip"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_049_Lower_Jaw_Right_Shelf",
+        "plane": {
+          "origin": [
+            0.0,
+            18.4147,
+            53.6526
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -14.0,
+          -4.5
+        ],
+        "p1": [
+          58.0,
+          -0.5
+        ],
+        "radius": 1.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 17.5,
+        "operation": "join",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Lower_Jaw_Right shelf"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_050_Lower_Jaw_Right_Lip",
+        "plane": {
+          "origin": [
+            0.0,
+            3.4046,
+            61.6337
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -14.0,
+          -4.5
+        ],
+        "p1": [
+          58.0,
+          3.2
+        ],
+        "radius": 1.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 3.3,
+        "operation": "join",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Lower_Jaw_Right front retention lip"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_051_Guide_Rail_L",
+        "plane": {
+          "origin": [
+            0.0,
+            21.9465,
+            51.7748
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -23.5,
+          5.0
+        ],
+        "p1": [
+          -16.5,
+          68.0
+        ],
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 5.0,
+        "operation": "join",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Telescoping guide rail L"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_052_Guide_Rail_R",
+        "plane": {
+          "origin": [
+            0.0,
+            21.9465,
+            51.7748
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          16.5,
+          5.0
+        ],
+        "p1": [
+          23.5,
+          68.0
+        ],
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 5.0,
+        "operation": "join",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Telescoping guide rail R"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -34.0,
+          22.0,
+          45.5
+        ],
+        "radius": 1.7,
+        "height": 12.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Pylon M3 hole 1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          34.0,
+          22.0,
+          45.5
+        ],
+        "radius": 1.7,
+        "height": 12.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Pylon M3 hole 2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -34.0,
+          30.0,
+          45.5
+        ],
+        "radius": 1.7,
+        "height": 12.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Pylon M3 hole 3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          34.0,
+          30.0,
+          45.5
+        ],
+        "radius": 1.7,
+        "height": 12.0,
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Phone_Cradle_Base"
+        ],
+        "name": "Pylon M3 hole 4"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_053_Upper_Jaw_Cap",
+        "plane": {
+          "origin": [
+            0.0,
+            25.9198,
+            49.6621
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -58.0,
+          72.1
+        ],
+        "p1": [
+          58.0,
+          78.1
+        ],
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 28.8,
+        "operation": "new",
+        "body_name": "Phone_Clamp_Upper_Jaw"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_054_Upper_Jaw_Spine",
+        "plane": {
+          "origin": [
+            0.0,
+            25.9198,
+            49.6621
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -28.0,
+          40.0
+        ],
+        "p1": [
+          28.0,
+          75.5
+        ],
+        "radius": 4.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 4.2,
+        "operation": "join",
+        "targets": [
+          "Phone_Clamp_Upper_Jaw"
+        ],
+        "name": "Upper jaw sliding spine"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_055_Jaw_Guide_Wrap_L",
+        "plane": {
+          "origin": [
+            0.0,
+            25.9198,
+            49.6621
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -28.2,
+          42.0
+        ],
+        "p1": [
+          -23.8,
+          75.5
+        ],
+        "radius": 1.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 8.2,
+        "operation": "join",
+        "targets": [
+          "Phone_Clamp_Upper_Jaw"
+        ],
+        "name": "Slide guide wrap L"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_056_Jaw_Guide_Wrap_R",
+        "plane": {
+          "origin": [
+            0.0,
+            25.9198,
+            49.6621
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          23.8,
+          42.0
+        ],
+        "p1": [
+          28.2,
+          75.5
+        ],
+        "radius": 1.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 8.2,
+        "operation": "join",
+        "targets": [
+          "Phone_Clamp_Upper_Jaw"
+        ],
+        "name": "Slide guide wrap R"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_057_Upper_Vol_Relief",
+        "plane": {
+          "origin": [
+            0.0,
+            14.8829,
+            55.5305
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -53.0,
+          71.3
+        ],
+        "p1": [
+          -15.0,
+          74.1
+        ],
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 15.0,
+        "operation": "cut",
+        "targets": [
+          "Phone_Clamp_Upper_Jaw"
+        ],
+        "name": "iPhone 12 Pro Volume/Mute button relief"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_058_Upper_Lip_Left",
+        "plane": {
+          "origin": [
+            0.0,
+            3.4046,
+            61.6337
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -58.0,
+          68.8
+        ],
+        "p1": [
+          -40.0,
+          78.1
+        ],
+        "radius": 1.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 3.3,
+        "operation": "join",
+        "targets": [
+          "Phone_Clamp_Upper_Jaw"
+        ],
+        "name": "Upper_Lip_Left catch"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_059_Upper_Lip_Right",
+        "plane": {
+          "origin": [
+            0.0,
+            3.4046,
+            61.6337
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -12.0,
+          68.8
+        ],
+        "p1": [
+          58.0,
+          78.1
+        ],
+        "radius": 1.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 3.3,
+        "operation": "join",
+        "targets": [
+          "Phone_Clamp_Upper_Jaw"
+        ],
+        "name": "Upper_Lip_Right catch"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "SK_060_Upper_Pull_Tab",
+        "plane": {
+          "origin": [
+            0.0,
+            18.4147,
+            53.6526
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.469472,
+            0.882948
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -18.0,
+          76.5
+        ],
+        "p1": [
+          18.0,
+          84.5
+        ],
+        "radius": 3.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 11.0,
+        "operation": "join",
+        "targets": [
+          "Phone_Clamp_Upper_Jaw"
+        ],
+        "name": "DJI finger pull tab"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "TX_Lower_Shell"
+        ],
+        "material": "ABS Plastic"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "TX_Upper_Bezel"
+        ],
+        "material": "ABS Plastic"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Battery_Cover"
+        ],
+        "material": "ABS Plastic"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Phone_Cradle_Base"
+        ],
+        "material": "ABS Plastic"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Phone_Clamp_Upper_Jaw"
+        ],
+        "material": "ABS Plastic"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "TX_Lower_Shell",
+          "Phone_Clamp_Upper_Jaw"
+        ],
+        "color": "#AEB5BE",
+        "pbr": {
+          "metallic": 0.06,
+          "roughness": 0.42,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Battery_Cover",
+          "TX_Upper_Bezel",
+          "Phone_Cradle_Base"
+        ],
+        "color": "#2C323D",
+        "pbr": {
+          "metallic": 0.08,
+          "roughness": 0.36,
+          "dielectric_ior": 1.5
+        }
+      }
+    }
+  ]
+}

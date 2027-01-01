@@ -1,0 +1,219 @@
+{
+  "bodies": [
+    {
+      "area_mm2": 66303.01203779443,
+      "bbox": {
+        "max": [
+          86.00000000012048,
+          41.60000000012047,
+          36.00000000000001
+        ],
+        "min": [
+          -86.00000000012048,
+          -62.0,
+          -5.551115123125783e-17
+        ]
+      },
+      "center_of_mass": [
+        0.014584950028094323,
+        -6.585928644337621,
+        15.990319376136755
+      ],
+      "closed": true,
+      "density_g_cm3": 1.06,
+      "edges": 414,
+      "face_types": {
+        "cylinder": 62,
+        "plane": 107
+      },
+      "faces": 169,
+      "kernel": {
+        "edges": 414,
+        "faces": 169,
+        "shells": 1,
+        "vertices": 276
+      },
+      "mass_g": 363.47237654980813,
+      "material": "ABS Plastic",
+      "measured_by": "smlib",
+      "name": "TX_Lower_Shell",
+      "notes": [],
+      "vertices": 276,
+      "volume_mm3": 342898.4684432152
+    },
+    {
+      "area_mm2": 7052.132906199468,
+      "bbox": {
+        "max": [
+          41.6,
+          19.6,
+          2.2
+        ],
+        "min": [
+          -41.6,
+          -19.6,
+          -5.551115123125783e-17
+        ]
+      },
+      "center_of_mass": [
+        -0.0973871272790751,
+        -6.387309278628406e-16,
+        1.0999999999999999
+      ],
+      "closed": true,
+      "density_g_cm3": 1.06,
+      "edges": 123,
+      "face_types": {
+        "cylinder": 21,
+        "plane": 22
+      },
+      "faces": 43,
+      "kernel": {
+        "edges": 123,
+        "faces": 43,
+        "shells": 1,
+        "vertices": 82
+      },
+      "mass_g": 7.387471597993802,
+      "material": "ABS Plastic",
+      "measured_by": "smlib",
+      "name": "Battery_Cover",
+      "notes": [],
+      "vertices": 82,
+      "volume_mm3": 6969.312828296039
+    },
+    {
+      "area_mm2": 40762.8905854138,
+      "bbox": {
+        "max": [
+          86.00000000012048,
+          41.60000000012047,
+          49.0
+        ],
+        "min": [
+          -86.00000000012048,
+          -62.0,
+          36.04999999999999
+        ]
+      },
+      "center_of_mass": [
+        0.07684107006680006,
+        -7.928754713339334,
+        42.30017549164899
+      ],
+      "closed": true,
+      "density_g_cm3": 1.06,
+      "edges": 630,
+      "face_types": {
+        "cylinder": 118,
+        "plane": 114
+      },
+      "faces": 232,
+      "kernel": {
+        "edges": 630,
+        "faces": 232,
+        "shells": 1,
+        "vertices": 420
+      },
+      "mass_g": 90.16620168636331,
+      "material": "ABS Plastic",
+      "measured_by": "smlib",
+      "name": "TX_Upper_Bezel",
+      "notes": [],
+      "vertices": 420,
+      "volume_mm3": 85062.45442109746
+    },
+    {
+      "area_mm2": 25278.900176395462,
+      "bbox": {
+        "max": [
+          58.0,
+          53.8705779710736,
+          115.80565289944622
+        ],
+        "min": [
+          -58.0,
+          -1.6217495614000446,
+          46.54999999999999
+        ]
+      },
+      "center_of_mass": [
+        3.864332265061352,
+        27.11665737998039,
+        74.4338240421652
+      ],
+      "closed": true,
+      "density_g_cm3": 1.06,
+      "edges": 281,
+      "face_types": {
+        "cylinder": 42,
+        "plane": 59
+      },
+      "faces": 101,
+      "kernel": {
+        "edges": 285,
+        "faces": 101,
+        "shells": 1,
+        "vertices": 190
+      },
+      "mass_g": 56.161447368168616,
+      "material": "ABS Plastic",
+      "measured_by": "smlib",
+      "name": "Phone_Cradle_Base",
+      "notes": [],
+      "vertices": 186,
+      "volume_mm3": 52982.4975171402
+    },
+    {
+      "area_mm2": 14042.119298082669,
+      "bbox": {
+        "max": [
+          58.0,
+          62.58554249324777,
+          133.42585294854675
+        ],
+        "min": [
+          -58.0,
+          32.79052860447782,
+          84.98000005443349
+        ]
+      },
+      "center_of_mass": [
+        1.4273357306131114,
+        48.939861873920435,
+        117.00363203003516
+      ],
+      "closed": true,
+      "density_g_cm3": 1.06,
+      "edges": 183,
+      "face_types": {
+        "cylinder": 26,
+        "plane": 38
+      },
+      "faces": 64,
+      "kernel": {
+        "edges": 183,
+        "faces": 64,
+        "shells": 1,
+        "vertices": 122
+      },
+      "mass_g": 32.79153046633473,
+      "material": "ABS Plastic",
+      "measured_by": "smlib",
+      "name": "Phone_Clamp_Upper_Jaw",
+      "notes": [],
+      "vertices": 122,
+      "volume_mm3": 30935.40610031578
+    }
+  ],
+  "body_count": 5,
+  "total": {
+    "area_mm2": 153439.05500388582,
+    "edges": 1631,
+    "faces": 609,
+    "mass_g": 549.9790276686686,
+    "open_bodies_skipped": 0,
+    "vertices": 1086,
+    "volume_mm3": 518848.13931006467
+  }
+}

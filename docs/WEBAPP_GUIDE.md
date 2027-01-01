@@ -32,15 +32,33 @@ Open **HW & Log** (top-right drawer) and select your transport (or install as a 
 2. **Desktop PC via USB-C Cable**
    - Open in **Chrome / Edge Desktop** and click **`USB-C WebSerial`** (or **`USB-C OTG WebUSB`**) at `2,000,000 bps`.
 
-3. **Wireless via Bluetooth Low Energy (BLE 5.0 GATT)**
+3. **iPhone 12 Pro / iOS Safari (Khuyên dùng: Wi-Fi SoftAP không cần cài thêm app!)**
+   - ⚠️ **Lưu ý kỹ thuật iOS (WebKit)**: Apple **chặn hoàn toàn** `WebUSB`, `WebSerial`, và `WebBluetooth` (`navigator.bluetooth`) trên iOS Safari / Chrome iOS, và **iPhone 12 Pro dùng cổng Lightning** (không cắm trực tiếp USB-C OTG vào WebUSB).
+   - ✅ **Cách 1 — Native iOS Safari qua Wi-Fi SoftAP (Tốt nhất, độ trễ `< 8 ms`, đủ băng thông `320×240` FPV 20 FPS + 50 Hz RC, không cần app phụ)**:
+     1. Bật nguồn mạch TX (ESP32-S3 phát Wi-Fi SoftAP **`AERO-TX-AP`** / mật khẩu `aerolink2027` ở **Kênh 1 = 2412 MHz**, cách biệt **96 MHz** so với RF2 FPV `Ch 108 = 2508 MHz` nên không nhiễu sóng).
+     2. Trên **iPhone 12 Pro** vào **Settings → Wi-Fi** kết nối vào `AERO-TX-AP`.
+     3. Mở Web App trên **Safari** qua `http://` (không dùng `https://` vì Safari chặn mixed-content `ws://`), vào **HW & Log** và bấm nút **`iPhone / Safari Wi-Fi SoftAP (AERO-TX-AP · 192.168.4.1:81)`**.
+     4. Xoay ngang iPhone 12 Pro (`844×390 px` CSS viewport) — giao diện tự né **tai thỏ (Notch)** và thanh Home Indicator bằng `env(safe-area-inset-*)`, hỗ trợ Add to Home Screen (`apple-mobile-web-app-capable`).
+   - ✅ **Cách 2 — Bluetooth BLE trên iPhone 12 Pro qua `Bluefy`**:
+     - Cài ứng dụng miễn phí **Bluefy — Web BLE Browser** trên App Store, mở Web App bằng Bluefy → bấm **`Bluetooth BLE GATT (NUS)`** → chọn `AERO-TX-01`.
+   - ✅ **Bảng tương thích thiết bị thực tế**:
+
+| Thiết bị / Trình duyệt | Multi-Touch 6CH + OSD + Simulator | Wi-Fi SoftAP (`ws://192.168.4.1:81/ws`) | BLE GATT (`AERO-TX-01`) | USB-C OTG (`WebUSB` / `WebSerial`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **iPhone 12 Pro — iOS Safari** | ✅ Đầy đủ (`844×390` + Notch safe-area) | ✅ **Khuyên dùng** (50Hz RC + 20FPS FPV) | ❌ Apple chặn WebBLE | ❌ Apple chặn + Lightning |
+| **iPhone 12 Pro — Bluefy App** | ✅ Đầy đủ | ✅ Có | ✅ **Hoạt động** (`AERO-TX-01`) | ❌ Lightning |
+| **Android — Chrome** | ✅ Đầy đủ (PWA fullscreen) | ✅ Có | ✅ Có | ✅ **WebUSB OTG 2 Mbps** |
+| **PC / Mac — Chrome / Edge** | ✅ Đầy đủ (Keyboard + Gamepad) | ✅ Có | ✅ Có | ✅ **WebSerial / WebUSB 2 Mbps** |
+
+4. **Wireless via Bluetooth Low Energy (BLE 5.0 GATT — Android / PC / iOS Bluefy)**
    - Power the TX board from a **2S–3S LiPo (`6.0V–12.6V`)** on XT30.
-   - Open in **Chrome (Android or Desktop)** and click **`Bluetooth BLE GATT (NUS)`**.
+   - Open in **Chrome (Android or Desktop)** or **Bluefy (iOS)** and click **`Bluetooth BLE GATT (NUS)`**.
    - Select device **`AERO-TX-01`** (Nordic UART Service `6e400001-b5a3-f393-e0a9-e50e24dcca9e`, MTU `>= 247`, `<= 240 B/chunk`).
 
-4. **Built-In Digital Twin Simulator (Zero Hardware Needed)**
+5. **Built-In Digital Twin Simulator (Zero Hardware Needed — Runs on iPhone, Android & PC)**
    - Boots automatically on startup and runs a full closed-loop **50 Hz `AERO-LINK v1` binary link** with 6-DOF quadcopter flight physics, exact Friis RF Link Budget (`433 MHz 1W` + `2508 MHz Ch 108` FPV tunable `CH 0..125`), 2S/3S battery discharge, Arming Interlock, Emergency Kill, Telemetry Blackbox CSV Recorder, and Failsafe watchdog!
 
-5. **WebSocket HIL Bridge**
+6. **WebSocket HIL Bridge**
    - Connect to `ws://localhost:8765` for automated hardware-in-the-loop (HIL) or Python/QEMU firmware bridge testing.
 
 ---

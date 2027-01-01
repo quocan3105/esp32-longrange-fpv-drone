@@ -1,0 +1,114 @@
+{
+  "analysis": {
+    "edge_margin": 1.5,
+    "focus": false,
+    "max": null,
+    "method": "ray",
+    "min": 2.0,
+    "type": "thickness"
+  },
+  "bodies": [
+    {
+      "below_min": 0,
+      "body": "TX_Lower_Shell",
+      "measured": 0,
+      "near_edge": 598,
+      "not_measured": "5209 points were not measured, to keep the analysis to about a second: the points measured are spread over every face, and each face is coloured from its own",
+      "thickest": null,
+      "thinnest": null,
+      "unmeasured": 5209
+    },
+    {
+      "below_min": 0,
+      "body": "Battery_Cover",
+      "measured": 111,
+      "near_edge": 1141,
+      "thickest": {
+        "face": 9,
+        "point": [
+          -25.280332335854062,
+          -3.255480875208576,
+          0.0
+        ],
+        "thickness": 2.1999999999999997
+      },
+      "thinnest": {
+        "face": 0,
+        "point": [
+          -38.000000000000306,
+          -16.00000000000002,
+          2.1999999999999997
+        ],
+        "thickness": 2.1999999999999997
+      },
+      "unmeasured": 0
+    },
+    {
+      "below_min": 0,
+      "body": "TX_Upper_Bezel",
+      "measured": 0,
+      "near_edge": 580,
+      "not_measured": "8802 points were not measured, to keep the analysis to about a second: the points measured are spread over every face, and each face is coloured from its own",
+      "thickest": null,
+      "thinnest": null,
+      "unmeasured": 8802
+    },
+    {
+      "below_min": 0,
+      "body": "Phone_Cradle_Base",
+      "measured": 0,
+      "near_edge": 1108,
+      "not_measured": "2033 points were not measured, to keep the analysis to about a second: the points measured are spread over every face, and each face is coloured from its own",
+      "thickest": null,
+      "thinnest": null,
+      "unmeasured": 2033
+    },
+    {
+      "below_min": 6,
+      "body": "Phone_Clamp_Upper_Jaw",
+      "measured": 127,
+      "near_edge": 1093,
+      "not_measured": "230 points were not measured, to keep the analysis to about a second: the points measured are spread over every face, and each face is coloured from its own",
+      "thickest": {
+        "face": 44,
+        "point": [
+          58.0,
+          49.45004515441643,
+          121.07429029250238
+        ],
+        "thickness": 116.0
+      },
+      "thinnest": {
+        "face": 24,
+        "point": [
+          -15.292893218813454,
+          36.28903794579266,
+          127.7403765381521
+        ],
+        "thickness": 1.2999487933269336
+      },
+      "unmeasured": 230
+    }
+  ],
+  "method": "ray",
+  "thickest": {
+    "body": "Phone_Clamp_Upper_Jaw",
+    "face": 44,
+    "point": [
+      58.0,
+      49.45004515441643,
+      121.07429029250238
+    ],
+    "thickness": 116.0
+  },
+  "thinnest": {
+    "body": "Phone_Clamp_Upper_Jaw",
+    "face": 24,
+    "point": [
+      -15.292893218813454,
+      36.28903794579266,
+      127.7403765381521
+    ],
+    "thickness": 1.2999487933269336
+  }
+}

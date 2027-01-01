@@ -1,0 +1,1173 @@
+{
+  "TX_Lower_Shell": {
+    "angle_deg": 45.0,
+    "angle_tolerance_deg": 0.0,
+    "complete": true,
+    "direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "effective_angle_deg": 45.0,
+    "face_count": 19,
+    "faces": [
+      {
+        "area_mm2": 545.99114857513,
+        "body": "TX_Lower_Shell",
+        "face": 47,
+        "lowest_point_mm": [
+          -7.105427357601002e-15,
+          -18.75,
+          2.399999999999999
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          -7.105427357601002e-15,
+          -18.75,
+          2.399999999999999
+        ]
+      },
+      {
+        "area_mm2": 2712.000000000001,
+        "body": "TX_Lower_Shell",
+        "face": 56,
+        "lowest_point_mm": [
+          -7.105427357601002e-15,
+          -16.875,
+          21.899999999999995
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          -7.105427357601002e-15,
+          -16.875,
+          21.899999999999995
+        ]
+      },
+      {
+        "area_mm2": 16.022122533308256,
+        "body": "TX_Lower_Shell",
+        "face": 93,
+        "lowest_point_mm": [
+          -27.404153505476298,
+          38.6000000003,
+          30.754172606554285
+        ],
+        "steepest_angle_deg": 89.9998942471485,
+        "steepest_point_mm": [
+          -25.000006275500535,
+          41.22481689453125,
+          31.749999999994213
+        ]
+      },
+      {
+        "area_mm2": 16.022122533308227,
+        "body": "TX_Lower_Shell",
+        "face": 94,
+        "lowest_point_mm": [
+          22.595846494523695,
+          38.6000000003,
+          30.75417260655428
+        ],
+        "steepest_angle_deg": 89.9998942471485,
+        "steepest_point_mm": [
+          24.999993724499454,
+          41.22481689453125,
+          31.74999999999421
+        ]
+      },
+      {
+        "area_mm2": 2.968763689775551,
+        "body": "TX_Lower_Shell",
+        "face": 99,
+        "lowest_point_mm": [
+          10.784919547828695,
+          -38.60000000018,
+          32.58492893313998
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          9.299999999999992,
+          -38.96,
+          33.2
+        ]
+      },
+      {
+        "area_mm2": 11.880000000000035,
+        "body": "TX_Lower_Shell",
+        "face": 100,
+        "lowest_point_mm": [
+          9.093750000000004,
+          -39.5,
+          33.2
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          9.093750000000004,
+          -39.5,
+          33.2
+        ]
+      },
+      {
+        "area_mm2": 2.9687636897755834,
+        "body": "TX_Lower_Shell",
+        "face": 101,
+        "lowest_point_mm": [
+          1.2150804521712995,
+          -38.600000000179996,
+          32.58492893313998
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          2.7000000000000006,
+          -40.4,
+          33.2
+        ]
+      },
+      {
+        "area_mm2": 2.8274069378177065,
+        "body": "TX_Lower_Shell",
+        "face": 103,
+        "lowest_point_mm": [
+          -0.3213136397552798,
+          -40.400000000119995,
+          33.921327047342814
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          1.8000000000000003,
+          -41.44,
+          34.8
+        ]
+      },
+      {
+        "area_mm2": 10.080000000000021,
+        "body": "TX_Lower_Shell",
+        "face": 104,
+        "lowest_point_mm": [
+          9.9375,
+          -41.0,
+          34.8
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          9.9375,
+          -41.0,
+          34.8
+        ]
+      },
+      {
+        "area_mm2": 2.8274069378177105,
+        "body": "TX_Lower_Shell",
+        "face": 105,
+        "lowest_point_mm": [
+          12.321313639755289,
+          -40.400000000119995,
+          33.92132704734281
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          10.200000000000008,
+          -40.4,
+          34.8
+        ]
+      },
+      {
+        "area_mm2": 105.68354804345672,
+        "body": "TX_Lower_Shell",
+        "face": 114,
+        "lowest_point_mm": [
+          9.375,
+          -44.44393782610769,
+          14.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          9.375,
+          -44.44393782610769,
+          14.0
+        ]
+      },
+      {
+        "area_mm2": 10.559999999999999,
+        "body": "TX_Lower_Shell",
+        "face": 132,
+        "lowest_point_mm": [
+          -49.8,
+          -13.125,
+          31.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          -49.8,
+          -13.125,
+          31.0
+        ]
+      },
+      {
+        "area_mm2": 10.56,
+        "body": "TX_Lower_Shell",
+        "face": 137,
+        "lowest_point_mm": [
+          49.8,
+          -13.125,
+          31.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          49.8,
+          -13.125,
+          31.0
+        ]
+      },
+      {
+        "area_mm2": 10.560000000000011,
+        "body": "TX_Lower_Shell",
+        "face": 142,
+        "lowest_point_mm": [
+          -49.8,
+          -5.625,
+          31.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          -49.8,
+          -5.625,
+          31.0
+        ]
+      },
+      {
+        "area_mm2": 10.559999999999997,
+        "body": "TX_Lower_Shell",
+        "face": 147,
+        "lowest_point_mm": [
+          49.8,
+          -5.625,
+          31.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          49.8,
+          -5.625,
+          31.0
+        ]
+      },
+      {
+        "area_mm2": 10.559999999999981,
+        "body": "TX_Lower_Shell",
+        "face": 152,
+        "lowest_point_mm": [
+          -49.800000000000004,
+          1.875,
+          31.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          -49.800000000000004,
+          1.875,
+          31.0
+        ]
+      },
+      {
+        "area_mm2": 10.559999999999997,
+        "body": "TX_Lower_Shell",
+        "face": 157,
+        "lowest_point_mm": [
+          49.8,
+          1.875,
+          31.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          49.8,
+          1.875,
+          31.0
+        ]
+      },
+      {
+        "area_mm2": 10.559999999999999,
+        "body": "TX_Lower_Shell",
+        "face": 162,
+        "lowest_point_mm": [
+          -49.8,
+          9.375,
+          31.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          -49.8,
+          9.375,
+          31.0
+        ]
+      },
+      {
+        "area_mm2": 10.55999999999998,
+        "body": "TX_Lower_Shell",
+        "face": 167,
+        "lowest_point_mm": [
+          49.800000000000004,
+          9.375,
+          31.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          49.800000000000004,
+          9.375,
+          31.0
+        ]
+      }
+    ],
+    "lowest_point_mm": [
+      -7.105427357601002e-15,
+      -18.75,
+      2.399999999999999
+    ],
+    "plate_level_mm": -5.551115123125783e-17,
+    "steepest_angle_deg": 90.0,
+    "steepest_point_mm": [
+      49.800000000000004,
+      9.375,
+      31.0
+    ],
+    "total_area_mm2": 3513.7512829403904,
+    "unchecked": []
+  },
+  "TX_Upper_Bezel": {
+    "angle_deg": 45.0,
+    "angle_tolerance_deg": 0.0,
+    "complete": true,
+    "direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "effective_angle_deg": 45.0,
+    "face_count": 3,
+    "faces": [
+      {
+        "area_mm2": 6718.149184106921,
+        "body": "TX_Upper_Bezel",
+        "face": 20,
+        "lowest_point_mm": [
+          -1.4210854715202004e-14,
+          -36.1875,
+          44.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          -1.4210854715202004e-14,
+          -36.1875,
+          44.0
+        ]
+      },
+      {
+        "area_mm2": 643.7322896141688,
+        "body": "TX_Upper_Bezel",
+        "face": 29,
+        "lowest_point_mm": [
+          -68.5,
+          -36.75,
+          44.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          -68.5,
+          -36.75,
+          44.0
+        ]
+      },
+      {
+        "area_mm2": 643.7322896141686,
+        "body": "TX_Upper_Bezel",
+        "face": 38,
+        "lowest_point_mm": [
+          68.5,
+          -36.75,
+          44.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          68.5,
+          -36.75,
+          44.0
+        ]
+      }
+    ],
+    "lowest_point_mm": [
+      -1.4210854715202004e-14,
+      -36.1875,
+      44.0
+    ],
+    "plate_level_mm": 36.04999999999999,
+    "steepest_angle_deg": 90.0,
+    "steepest_point_mm": [
+      68.5,
+      -36.75,
+      44.0
+    ],
+    "total_area_mm2": 8005.613763335258,
+    "unchecked": []
+  },
+  "Battery_Cover": {
+    "angle_deg": 45.0,
+    "angle_tolerance_deg": 0.0,
+    "complete": true,
+    "direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "effective_angle_deg": 45.0,
+    "face_count": 0,
+    "faces": [],
+    "lowest_point_mm": null,
+    "plate_level_mm": -5.551115123125783e-17,
+    "steepest_angle_deg": null,
+    "steepest_point_mm": null,
+    "total_area_mm2": -0.0,
+    "unchecked": []
+  },
+  "Phone_Cradle_Base": {
+    "angle_deg": 45.0,
+    "angle_tolerance_deg": 0.0,
+    "complete": true,
+    "direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "effective_angle_deg": 45.0,
+    "face_count": 22,
+    "faces": [
+      {
+        "area_mm2": 540.2260813803335,
+        "body": "Phone_Cradle_Base",
+        "face": 4,
+        "lowest_point_mm": [
+          25.473349570550447,
+          26.0,
+          54.0
+        ],
+        "steepest_angle_deg": 90.0,
+        "steepest_point_mm": [
+          25.473349570550447,
+          26.0,
+          54.0
+        ]
+      },
+      {
+        "area_mm2": 12.520482291858887,
+        "body": "Phone_Cradle_Base",
+        "face": 34,
+        "lowest_point_mm": [
+          -41.49999999999999,
+          12.328813436966952,
+          51.791959050785515
+        ],
+        "steepest_angle_deg": 61.999988833288675,
+        "steepest_point_mm": [
+          -41.49999999999999,
+          12.328813436966952,
+          51.791959050785515
+        ]
+      },
+      {
+        "area_mm2": 16.85449539288696,
+        "body": "Phone_Cradle_Base",
+        "face": 35,
+        "lowest_point_mm": [
+          -56.499999999999964,
+          16.302077193090714,
+          49.67933624387623
+        ],
+        "steepest_angle_deg": 61.999988833288675,
+        "steepest_point_mm": [
+          -56.49999999999997,
+          0.8504959192760637,
+          57.89509160407899
+        ]
+      },
+      {
+        "area_mm2": 1600.496890385946,
+        "body": "Phone_Cradle_Base",
+        "face": 36,
+        "lowest_point_mm": [
+          -56.5,
+          16.302077193090717,
+          49.679336243876236
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -49.4375,
+          16.30207719154556,
+          49.67933624469781
+        ]
+      },
+      {
+        "area_mm2": 2.696749267077737,
+        "body": "Phone_Cradle_Base",
+        "face": 43,
+        "lowest_point_mm": [
+          -41.499999999999986,
+          0.8505309491714632,
+          57.89515748569938
+        ],
+        "steepest_angle_deg": 61.99998883328865,
+        "steepest_point_mm": [
+          -41.5,
+          -1.6217495614000392,
+          59.20969296894305
+        ]
+      },
+      {
+        "area_mm2": 42.00041389370075,
+        "body": "Phone_Cradle_Base",
+        "face": 44,
+        "lowest_point_mm": [
+          -56.5,
+          0.8505309491714628,
+          57.89515748569938
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -55.5625,
+          0.8505309489242348,
+          57.89515748583083
+        ]
+      },
+      {
+        "area_mm2": 2.6967492670777444,
+        "body": "Phone_Cradle_Base",
+        "face": 49,
+        "lowest_point_mm": [
+          -56.49999999999997,
+          0.8505309491714703,
+          57.895157485699364
+        ],
+        "steepest_angle_deg": 61.999988833288825,
+        "steepest_point_mm": [
+          -56.49999999999997,
+          0.5208935477619283,
+          58.07042888346519
+        ]
+      },
+      {
+        "area_mm2": 12.520482291858896,
+        "body": "Phone_Cradle_Base",
+        "face": 53,
+        "lowest_point_mm": [
+          -12.499999999999986,
+          12.32881343696695,
+          51.79195905078551
+        ],
+        "steepest_angle_deg": 61.999988833288704,
+        "steepest_point_mm": [
+          -12.499999999999988,
+          1.615717087122123,
+          57.488216100526095
+        ]
+      },
+      {
+        "area_mm2": 16.854495392886957,
+        "body": "Phone_Cradle_Base",
+        "face": 55,
+        "lowest_point_mm": [
+          56.50000000000001,
+          16.302077193090717,
+          49.679336243876236
+        ],
+        "steepest_angle_deg": 61.999988833288675,
+        "steepest_point_mm": [
+          56.5,
+          0.8504959192760584,
+          57.89509160407899
+        ]
+      },
+      {
+        "area_mm2": 2.696749267077735,
+        "body": "Phone_Cradle_Base",
+        "face": 61,
+        "lowest_point_mm": [
+          -12.499999999999984,
+          0.8505309491714603,
+          57.895157485699364
+        ],
+        "steepest_angle_deg": 61.999988833288825,
+        "steepest_point_mm": [
+          -12.499999999999977,
+          -1.6217495614000448,
+          59.20969296894303
+        ]
+      },
+      {
+        "area_mm2": 2.6967492670777427,
+        "body": "Phone_Cradle_Base",
+        "face": 63,
+        "lowest_point_mm": [
+          56.500000000000014,
+          0.8505309491714665,
+          57.89515748569938
+        ],
+        "steepest_angle_deg": 61.99998883328865,
+        "steepest_point_mm": [
+          56.5,
+          -1.6217495614000392,
+          59.20969296894305
+        ]
+      },
+      {
+        "area_mm2": 193.2019039110239,
+        "body": "Phone_Cradle_Base",
+        "face": 68,
+        "lowest_point_mm": [
+          -7.900000000000002,
+          0.850530949171466,
+          57.89515748569937
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -8.187500000000002,
+          0.8505309489242387,
+          57.89515748583083
+        ]
+      },
+      {
+        "area_mm2": 0.2540854736321742,
+        "body": "Phone_Cradle_Base",
+        "face": 69,
+        "lowest_point_mm": [
+          -21.499999999999996,
+          21.0,
+          57.94091405396378
+        ],
+        "steepest_angle_deg": 61.99998883328865,
+        "steepest_point_mm": [
+          -21.499999999999996,
+          20.999999999999986,
+          57.94091405396378
+        ]
+      },
+      {
+        "area_mm2": 0.80831450384193,
+        "body": "Phone_Cradle_Base",
+        "face": 70,
+        "lowest_point_mm": [
+          -21.5,
+          20.999999999999996,
+          57.94091405396377
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -21.3125,
+          20.999999999976204,
+          57.94091405397642
+        ]
+      },
+      {
+        "area_mm2": 0.254085473632188,
+        "body": "Phone_Cradle_Base",
+        "face": 71,
+        "lowest_point_mm": [
+          -18.500000000000004,
+          21.0,
+          57.94091405396375
+        ],
+        "steepest_angle_deg": 61.99998883328864,
+        "steepest_point_mm": [
+          -18.5,
+          20.762096915236103,
+          58.06740942742887
+        ]
+      },
+      {
+        "area_mm2": 0.2540854736321831,
+        "body": "Phone_Cradle_Base",
+        "face": 90,
+        "lowest_point_mm": [
+          18.499999999999954,
+          21.0,
+          57.940914053963766
+        ],
+        "steepest_angle_deg": 61.99998883328865,
+        "steepest_point_mm": [
+          18.499999999999954,
+          21.0,
+          57.940914053963766
+        ]
+      },
+      {
+        "area_mm2": 0.8083145038419375,
+        "body": "Phone_Cradle_Base",
+        "face": 91,
+        "lowest_point_mm": [
+          18.5,
+          20.999999999999996,
+          57.94091405396377
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          18.687499999999996,
+          20.999999999976207,
+          57.94091405397642
+        ]
+      },
+      {
+        "area_mm2": 0.2540854736321868,
+        "body": "Phone_Cradle_Base",
+        "face": 92,
+        "lowest_point_mm": [
+          21.499999999999996,
+          21.0,
+          57.940914053963766
+        ],
+        "steepest_angle_deg": 61.99998883328864,
+        "steepest_point_mm": [
+          21.499999999999996,
+          21.0,
+          57.940914053963766
+        ]
+      },
+      {
+        "area_mm2": 9.079202768874506,
+        "body": "Phone_Cradle_Base",
+        "face": 93,
+        "lowest_point_mm": [
+          -34.0,
+          20.371611239917534,
+          57.5
+        ],
+        "steepest_angle_deg": 89.9999999999999,
+        "steepest_point_mm": [
+          -34.0,
+          20.371611239917534,
+          57.5
+        ]
+      },
+      {
+        "area_mm2": 9.079202768874504,
+        "body": "Phone_Cradle_Base",
+        "face": 95,
+        "lowest_point_mm": [
+          34.0,
+          20.371611239917534,
+          57.5
+        ],
+        "steepest_angle_deg": 89.9999999999999,
+        "steepest_point_mm": [
+          34.0,
+          20.371611239917534,
+          57.5
+        ]
+      },
+      {
+        "area_mm2": 9.079205165016539,
+        "body": "Phone_Cradle_Base",
+        "face": 97,
+        "lowest_point_mm": [
+          -35.4495100384956,
+          29.11178794904593,
+          57.499999999999986
+        ],
+        "steepest_angle_deg": 89.99999999999955,
+        "steepest_point_mm": [
+          -33.164204715988404,
+          28.519646581743213,
+          57.50000000000001
+        ]
+      },
+      {
+        "area_mm2": 9.079205165016536,
+        "body": "Phone_Cradle_Base",
+        "face": 99,
+        "lowest_point_mm": [
+          32.5504899615044,
+          29.11178794904593,
+          57.499999999999986
+        ],
+        "steepest_angle_deg": 89.99999999999955,
+        "steepest_point_mm": [
+          34.835795284011596,
+          28.519646581743213,
+          57.50000000000001
+        ]
+      }
+    ],
+    "lowest_point_mm": [
+      -56.499999999999964,
+      16.302077193090714,
+      49.67933624387623
+    ],
+    "plate_level_mm": 46.54999999999999,
+    "steepest_angle_deg": 90.0,
+    "steepest_point_mm": [
+      25.473349570550447,
+      26.0,
+      54.0
+    ],
+    "total_area_mm2": 2484.412028778801,
+    "unchecked": []
+  },
+  "Phone_Clamp_Upper_Jaw": {
+    "angle_deg": 45.0,
+    "angle_tolerance_deg": 0.0,
+    "complete": true,
+    "direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "effective_angle_deg": 45.0,
+    "face_count": 21,
+    "faces": [
+      {
+        "area_mm2": 201.58951939041148,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 0,
+        "lowest_point_mm": [
+          -21.0,
+          44.69848132187406,
+          84.98010005460205
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -21.0,
+          44.54415358201103,
+          85.06215760803552
+        ]
+      },
+      {
+        "area_mm2": 10.78694930724445,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 1,
+        "lowest_point_mm": [
+          24.019783225546465,
+          44.69858552931829,
+          84.98010005443349
+        ],
+        "steepest_angle_deg": 61.99998883328865,
+        "steepest_point_mm": [
+          24.0,
+          40.99028988903366,
+          86.95178134088215
+        ]
+      },
+      {
+        "area_mm2": 10.786949307311437,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 2,
+        "lowest_point_mm": [
+          -24.01582337367699,
+          44.69854798758204,
+          84.98010005443349
+        ],
+        "steepest_angle_deg": 61.999988833288825,
+        "steepest_point_mm": [
+          -24.00000000000003,
+          44.204218793987096,
+          85.24290422595998
+        ]
+      },
+      {
+        "area_mm2": 3.8524560898027396,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 6,
+        "lowest_point_mm": [
+          -25.3,
+          41.92923335877114,
+          88.71767634360384
+        ],
+        "steepest_angle_deg": 61.99998883328874,
+        "steepest_point_mm": [
+          -25.3,
+          41.92923335877114,
+          88.71767634360384
+        ]
+      },
+      {
+        "area_mm2": 5.599836222330718,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 7,
+        "lowest_point_mm": [
+          -26.7,
+          41.929233358771114,
+          88.71767634360383
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -26.6125,
+          41.92923335841794,
+          88.71767634379162
+        ]
+      },
+      {
+        "area_mm2": 3.852456089802732,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 8,
+        "lowest_point_mm": [
+          -26.699999999999996,
+          41.92923335877113,
+          88.71767634360384
+        ],
+        "steepest_angle_deg": 61.99998883328874,
+        "steepest_point_mm": [
+          -26.699999999999996,
+          41.92923335877113,
+          88.71767634360384
+        ]
+      },
+      {
+        "area_mm2": 3.852456089802739,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 11,
+        "lowest_point_mm": [
+          26.7,
+          41.92923335877114,
+          88.71767634360384
+        ],
+        "steepest_angle_deg": 61.99998883328865,
+        "steepest_point_mm": [
+          26.7,
+          41.92923335877114,
+          88.71767634360384
+        ]
+      },
+      {
+        "area_mm2": 5.599836222330766,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 12,
+        "lowest_point_mm": [
+          25.3,
+          41.92923335877112,
+          88.71767634360383
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          25.387500000000003,
+          41.929233358417946,
+          88.71767634379161
+        ]
+      },
+      {
+        "area_mm2": 3.852456089802745,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 13,
+        "lowest_point_mm": [
+          25.299999999999958,
+          41.929233358771135,
+          88.71767634360384
+        ],
+        "steepest_angle_deg": 61.99998883328865,
+        "steepest_point_mm": [
+          25.299999999999958,
+          41.92923335877112,
+          88.71767634360384
+        ]
+      },
+      {
+        "area_mm2": 9.631059302075503,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 20,
+        "lowest_point_mm": [
+          -15.401133001572468,
+          49.57725955172647,
+          120.78106953125594
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -16.000000000000004,
+          49.67075555377285,
+          120.95690985083804
+        ]
+      },
+      {
+        "area_mm2": 32.746055032236825,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 21,
+        "lowest_point_mm": [
+          -56.00000000000001,
+          59.7687120840354,
+          113.32261484811637
+        ],
+        "steepest_angle_deg": 61.999988833288675,
+        "steepest_point_mm": [
+          -56.00000000000001,
+          59.7687120840354,
+          113.32261484811637
+        ]
+      },
+      {
+        "area_mm2": 515.9995992719377,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 25,
+        "lowest_point_mm": [
+          -16.0,
+          49.67075555377285,
+          120.95690985083803
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -18.25,
+          49.670755552448426,
+          120.95690985154224
+        ]
+      },
+      {
+        "area_mm2": 8.346928461494251,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 26,
+        "lowest_point_mm": [
+          -52.598866998427575,
+          49.57725955190305,
+          120.78106953116202
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -52.0,
+          38.19242373487454,
+          127.06005000822205
+        ]
+      },
+      {
+        "area_mm2": 3.1782762740872523,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 32,
+        "lowest_point_mm": [
+          -41.50000000000001,
+          35.70425535896859,
+          122.38048809362559
+        ],
+        "steepest_angle_deg": 61.99998883328851,
+        "steepest_point_mm": [
+          -41.5,
+          32.790528604477814,
+          123.92974481869238
+        ]
+      },
+      {
+        "area_mm2": 49.499937057495316,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 33,
+        "lowest_point_mm": [
+          -56.5,
+          35.70425535896859,
+          122.38048809362559
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -55.5625,
+          35.704255358677216,
+          122.38048809378051
+        ]
+      },
+      {
+        "area_mm2": 3.1782762740872568,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 37,
+        "lowest_point_mm": [
+          -56.49999999999999,
+          35.70425535896858,
+          122.38048809362559
+        ],
+        "steepest_angle_deg": 61.99998883328852,
+        "steepest_point_mm": [
+          -56.49999999999999,
+          35.5100069086692,
+          122.48377187529671
+        ]
+      },
+      {
+        "area_mm2": 32.74605503223691,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 39,
+        "lowest_point_mm": [
+          55.999999999999964,
+          59.768712084035386,
+          113.32261484811636
+        ],
+        "steepest_angle_deg": 61.999988833288675,
+        "steepest_point_mm": [
+          55.99999999999999,
+          37.2534912853225,
+          125.29417573144498
+        ]
+      },
+      {
+        "area_mm2": 2132.8868664673546,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 43,
+        "lowest_point_mm": [
+          -56.0,
+          59.768712084035386,
+          113.32261484811636
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -49.0,
+          59.7687120829317,
+          113.3226148487032
+        ]
+      },
+      {
+        "area_mm2": 3.178276274087256,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 49,
+        "lowest_point_mm": [
+          -10.500000000000023,
+          35.70425535896858,
+          122.38048809362559
+        ],
+        "steepest_angle_deg": 61.99998883328851,
+        "steepest_point_mm": [
+          -10.500000000000023,
+          35.70425535896858,
+          122.38048809362559
+        ]
+      },
+      {
+        "area_mm2": 221.09971885681242,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 50,
+        "lowest_point_mm": [
+          -10.5,
+          35.70425535896859,
+          122.38048809362559
+        ],
+        "steepest_angle_deg": 61.99998883328866,
+        "steepest_point_mm": [
+          -6.3125,
+          35.704255358677216,
+          122.38048809378051
+        ]
+      },
+      {
+        "area_mm2": 3.1782762740872554,
+        "body": "Phone_Clamp_Upper_Jaw",
+        "face": 51,
+        "lowest_point_mm": [
+          56.49999999999999,
+          35.70425535896859,
+          122.38048809362559
+        ],
+        "steepest_angle_deg": 61.99998883328851,
+        "steepest_point_mm": [
+          56.5,
+          32.790528604477814,
+          123.92974481869238
+        ]
+      }
+    ],
+    "lowest_point_mm": [
+      24.019783225546465,
+      44.69858552931829,
+      84.98010005443349
+    ],
+    "plate_level_mm": 84.98000005443349,
+    "steepest_angle_deg": 61.999988833288825,
+    "steepest_point_mm": [
+      -24.00000000000003,
+      44.204218793987096,
+      85.24290422595998
+    ],
+    "total_area_mm2": 3265.4422393868326,
+    "unchecked": []
+  }
+}

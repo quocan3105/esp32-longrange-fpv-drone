@@ -1,0 +1,46 @@
+{
+  "bodies": 4,
+  "elapsed_ms": 46600.015789,
+  "ms": 46600.015789,
+  "near": [
+    {
+      "a": "REF_J5_SMA_433MHz",
+      "b": "REF_Ant_433MHz_Left",
+      "distance_mm": 0.1500000000000003,
+      "from": [
+        -25.84402695893859,
+        47.449999999999996,
+        31.332887609780983
+      ],
+      "to": [
+        -25.884866986769605,
+        47.45,
+        31.477220877348657
+      ]
+    },
+    {
+      "a": "TX_Lower_Shell",
+      "b": "Battery_Cover",
+      "distance_mm": 0.19999999999999885,
+      "from": [
+        -41.53989941287003,
+        -16.65506652086822,
+        2.399999999999999
+      ],
+      "to": [
+        -41.53989941287003,
+        -16.65506652086822,
+        2.2
+      ]
+    }
+  ],
+  "nearest": {},
+  "overlaps": [],
+  "pairs_checked": 2,
+  "pairs_pruned": 0,
+  "pairs_reused": 0,
+  "pairs_tested": 2,
+  "truncated": false,
+  "unchecked": [],
+  "unchecked_count": 0
+}

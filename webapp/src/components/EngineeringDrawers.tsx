@@ -9,6 +9,7 @@ import type { ConnectionState, TransportKind } from '../transports/types'
 import { WebBluetoothTransport } from '../transports/webBluetoothTransport'
 import { WebSerialTransport } from '../transports/webSerialTransport'
 import { WebUsbTransport } from '../transports/webUsbTransport'
+import { DEFAULT_TX_WIFI_AP_SSID, DEFAULT_TX_WIFI_AP_WS_URL, detectClientPlatform } from '../utils/platform'
 import type { FpvVideoSource } from './FpvViewport'
 import type { DrawerTab } from './TopTelemetryBar'
 
@@ -76,6 +77,7 @@ interface EngineeringDrawersProps {
   onChangeBaudRate: (baud: number) => void
   onChangeWsUrl: (url: string) => void
   onConnectTransport: (kind: TransportKind) => void
+  onConnectWifiAp: () => void
   onDisconnectTransport: () => void
   capabilities: HeartbeatCapabilities | null
   videoSource: FpvVideoSource
@@ -515,6 +517,7 @@ function HardwarePanel({
   onChangeBaudRate,
   onChangeWsUrl,
   onConnectTransport,
+  onConnectWifiAp,
   onDisconnectTransport,
   capabilities,
   videoSource,
@@ -534,13 +537,14 @@ function HardwarePanel({
   const usbSupported = WebUsbTransport.isSupported()
   const serialSupported = WebSerialTransport.isSupported()
   const bleSupported = WebBluetoothTransport.isSupported()
+  const platform = detectClientPlatform()
 
   const activeFreqMhz = VRX_FREQS_MHZ[vrxBand][vrxChannel - 1] ?? 5806
 
   return (
     <div className="drawer-sections">
       <section className="drawer-section">
-        <h3>Transport Connection (ESP32 TX ↔ Phone)</h3>
+        <h3>Transport Connection (ESP32-S3 TX ↔ Phone)</h3>
         <div className="conn-summary">
           <span className={`dot dot-${connectionState}`} />
           <span className="mono">{connectionDetail || connectionState}</span>
@@ -549,6 +553,22 @@ function HardwarePanel({
               Ngắt
             </button>
           )}
+        </div>
+
+        <div className="ios-compat-box" data-testid="platform-compat-box">
+          <div className="ios-compat-title">
+            {platform.isIOS
+              ? 'iPhone / iOS Safari Mode'
+              : platform.isAndroid
+                ? 'Android Chrome Mode'
+                : 'Desktop Browser Mode'}
+          </div>
+          <p className="hint-text" style={{ marginTop: 4 }}>
+            {platform.summaryVi}
+          </p>
+          <p className="hint-text" style={{ marginTop: 4 }}>
+            <strong>iPhone 12 Pro:</strong> Kết nối Wi-Fi <code>{DEFAULT_TX_WIFI_AP_SSID}</code> (Ch 1, 2412 MHz — cách RF2 Ch 108 tới 96 MHz) rồi bấm nút Wi-Fi SoftAP bên dưới (hoặc dùng app <code>Bluefy</code> cho BLE GATT).
+          </p>
         </div>
 
         <div className="two-col-sliders">
@@ -566,7 +586,7 @@ function HardwarePanel({
             </select>
           </label>
           <label className="field-label">
-            WebSocket HIL URL
+            Wi-Fi SoftAP / WS HIL URL
             <input
               type="text"
               className="field-input mono"
@@ -587,11 +607,19 @@ function HardwarePanel({
           </button>
           <button
             type="button"
+            id="btn-connect-iphone-wifi"
+            className={`panel-btn ${transportKind === 'websocket' && wsUrl === DEFAULT_TX_WIFI_AP_WS_URL && connectionState === 'connected' ? 'is-selected' : ''}`}
+            onClick={onConnectWifiAp}
+          >
+            iPhone / Safari Wi-Fi SoftAP ({DEFAULT_TX_WIFI_AP_SSID} · 192.168.4.1:81)
+          </button>
+          <button
+            type="button"
             id="btn-connect-webusb"
             className={`panel-btn ${transportKind === 'webusb' && connectionState === 'connected' ? 'is-selected' : ''}`}
             onClick={() => onConnectTransport('webusb')}
           >
-            USB-C OTG WebUSB {usbSupported ? '(Sẵn sàng)' : '(Không hỗ trợ)'}
+            USB-C OTG WebUSB {usbSupported ? '(Sẵn sàng)' : '(Android Chrome only)'}
           </button>
           <button
             type="button"
@@ -607,15 +635,15 @@ function HardwarePanel({
             className={`panel-btn ${transportKind === 'ble' && connectionState === 'connected' ? 'is-selected' : ''}`}
             onClick={() => onConnectTransport('ble')}
           >
-            Bluetooth BLE GATT {bleSupported ? '(NUS)' : '(Không hỗ trợ)'}
+            Bluetooth BLE GATT {bleSupported ? '(NUS Sẵn sàng)' : '(iPhone dùng app Bluefy)'}
           </button>
           <button
             type="button"
             id="btn-connect-ws"
-            className={`panel-btn ${transportKind === 'websocket' && connectionState === 'connected' ? 'is-selected' : ''}`}
+            className={`panel-btn ${transportKind === 'websocket' && wsUrl !== DEFAULT_TX_WIFI_AP_WS_URL && connectionState === 'connected' ? 'is-selected' : ''}`}
             onClick={() => onConnectTransport('websocket')}
           >
-            WebSocket HIL Bridge
+            Custom WebSocket HIL Bridge
           </button>
         </div>
 

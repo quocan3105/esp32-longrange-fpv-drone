@@ -51,6 +51,7 @@ import { WebSocketTransport } from './transports/webSocketTransport'
 import { WebUsbTransport } from './transports/webUsbTransport'
 import { createBlackboxRecord, serializeBlackboxCsv } from './utils/blackbox'
 import type { BlackboxRecord } from './utils/blackbox'
+import { DEFAULT_TX_WIFI_AP_WS_URL } from './utils/platform'
 
 const INITIAL_TELEMETRY: TelemetryPayload = {
   txVbatMv: 12360,
@@ -99,7 +100,7 @@ export function App() {
   const [connectionState, setConnectionState] = useState<ConnectionState>('disconnected')
   const [connectionDetail, setConnectionDetail] = useState('Khởi tạo Simulator...')
   const [baudRate, setBaudRate] = useState(2000000)
-  const [wsUrl, setWsUrl] = useState('ws://localhost:8765')
+  const [wsUrl, setWsUrl] = useState(DEFAULT_TX_WIFI_AP_WS_URL)
   const [telemetry, setTelemetry] = useState<TelemetryPayload>(INITIAL_TELEMETRY)
   const [rttMs, setRttMs] = useState(18)
   const [capabilities, setCapabilities] = useState<HeartbeatCapabilities | null>(null)
@@ -281,7 +282,7 @@ export function App() {
   )
 
   const connectTransport = useCallback(
-    async (kind: TransportKind) => {
+    async (kind: TransportKind, overrideWsUrl?: string) => {
       if (transportRef.current) {
         await transportRef.current.disconnect()
         transportRef.current = null
@@ -318,7 +319,7 @@ export function App() {
       } else if (kind === 'ble') {
         nextTransport = new WebBluetoothTransport(callbacks)
       } else {
-        nextTransport = new WebSocketTransport(callbacks, wsUrl)
+        nextTransport = new WebSocketTransport(callbacks, overrideWsUrl ?? wsUrl)
       }
 
       transportRef.current = nextTransport
@@ -606,16 +607,46 @@ export function App() {
     )
   }
 
+  const triggerSafeDownload = (blob: Blob, filename: string, fallbackHref?: string) => {
+    const a = document.createElement('a')
+    const canObjectUrl = typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function'
+    if (canObjectUrl) {
+      const objUrl = URL.createObjectURL(blob)
+      a.href = objUrl
+      a.download = filename
+      a.rel = 'noopener'
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      setTimeout(() => URL.revokeObjectURL(objUrl), 2500)
+      return
+    }
+    if (fallbackHref) {
+      a.href = fallbackHref
+      a.download = filename
+      a.click()
+    }
+  }
+
   const handleCaptureSnapshot = () => {
     const dataUrl = captureSnapshotRef.current?.()
     if (!dataUrl) {
       showTransientAlert('Chưa có khung hình FPV để chụp ảnh')
       return
     }
-    const a = document.createElement('a')
-    a.href = dataUrl
-    a.download = `aero-link-fpv-${Date.now()}.png`
-    a.click()
+    const filename = `aero-link-fpv-${Date.now()}.png`
+    const b64 = dataUrl.split(',')[1]
+    if (b64) {
+      const bin = atob(b64)
+      const bytes = new Uint8Array(bin.length)
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+      triggerSafeDownload(new Blob([bytes], { type: 'image/png' }), filename, dataUrl)
+    } else {
+      const a = document.createElement('a')
+      a.href = dataUrl
+      a.download = filename
+      a.click()
+    }
     pushLog('info', 'Đã lưu ảnh chụp màn hình FPV')
   }
 
@@ -848,10 +879,12 @@ export function App() {
               return
             }
             const csv = serializeBlackboxCsv(blackboxRecordsRef.current)
-            const a = document.createElement('a')
-            a.href = `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`
-            a.download = `aero-link-blackbox-${Date.now()}.csv`
-            a.click()
+            const filename = `aero-link-blackbox-${Date.now()}.csv`
+            triggerSafeDownload(
+              new Blob([csv], { type: 'text/csv;charset=utf-8' }),
+              filename,
+              `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`,
+            )
             pushLog(
               'info',
               `Đã xuất ${blackboxRecordsRef.current.length} mẫu Telemetry Blackbox (.CSV)`,
@@ -866,6 +899,10 @@ export function App() {
           onChangeWsUrl={setWsUrl}
           onConnectTransport={(kind) => {
             void connectTransport(kind)
+          }}
+          onConnectWifiAp={() => {
+            setWsUrl(DEFAULT_TX_WIFI_AP_WS_URL)
+            void connectTransport('websocket', DEFAULT_TX_WIFI_AP_WS_URL)
           }}
           onDisconnectTransport={() => {
             void disconnectTransport()

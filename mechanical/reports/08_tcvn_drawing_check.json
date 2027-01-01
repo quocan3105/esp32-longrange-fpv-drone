@@ -1,0 +1,993 @@
+{
+  "drawings": [
+    {
+      "check": {
+        "counts": [
+          {
+            "count": 2,
+            "kind": "empty_field"
+          }
+        ],
+        "coverage": [
+          {
+            "feature": 1,
+            "name": "SK_001_Lower_Outline",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 2,
+            "name": "Extrude1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 3,
+            "name": "SK_002_PCB_Cavity",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 4,
+            "name": "PCB cavity 95.2x77.2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 5,
+            "name": "SK_003_Grip_Hollow_L",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 6,
+            "name": "Grip hollow L",
+            "state": "not_covered"
+          },
+          {
+            "feature": 7,
+            "name": "SK_004_Grip_Hollow_R",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 8,
+            "name": "Grip hollow R",
+            "state": "not_covered"
+          },
+          {
+            "feature": 9,
+            "name": "SK_005_Bat_Cover_Rebate",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 10,
+            "name": "Battery cover rebate",
+            "state": "not_covered"
+          },
+          {
+            "feature": 11,
+            "name": "SK_006_Bat_Bay_Chamber",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 12,
+            "name": "2S-3S LiPo battery chamber",
+            "state": "not_covered"
+          },
+          {
+            "feature": 13,
+            "name": "SK_007_XT30_PassThrough",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 14,
+            "name": "XT30 wire pass-through",
+            "state": "not_covered"
+          },
+          {
+            "feature": 15,
+            "name": "PCB standoff H1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 16,
+            "name": "PCB M3 insert bore H1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 17,
+            "name": "PCB standoff H2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 18,
+            "name": "PCB M3 insert bore H2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 19,
+            "name": "PCB standoff H3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 20,
+            "name": "PCB M3 insert bore H3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 21,
+            "name": "PCB standoff H4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 22,
+            "name": "PCB M3 insert bore H4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 23,
+            "name": "Shell M3 insert 1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 24,
+            "name": "Shell M3 insert 2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 25,
+            "name": "Shell M3 insert 3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 26,
+            "name": "Shell M3 insert 4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 27,
+            "name": "Shell M3 insert 5",
+            "state": "not_covered"
+          },
+          {
+            "feature": 28,
+            "name": "Shell M3 insert 6",
+            "state": "not_covered"
+          },
+          {
+            "feature": 29,
+            "name": "SMA_433MHz_J5",
+            "state": "not_covered"
+          },
+          {
+            "feature": 30,
+            "name": "SMA_2G4_RF2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 31,
+            "name": "SK_008_USBC_Slot",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 32,
+            "name": "USB-C port slot J2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 33,
+            "name": "SK_009_USBC_PlugRecess",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 34,
+            "name": "USB-C plug recess",
+            "state": "not_covered"
+          },
+          {
+            "feature": 35,
+            "name": "SK_010_Lanyard_Tab",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 36,
+            "name": "Lanyard loop body",
+            "state": "not_covered"
+          },
+          {
+            "feature": 37,
+            "name": "SK_011_Lanyard_Eye",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 38,
+            "name": "Lanyard strap slot",
+            "state": "not_covered"
+          },
+          {
+            "feature": 39,
+            "name": "Thermal intake L1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 40,
+            "name": "Thermal intake R1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 41,
+            "name": "Thermal intake L2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 42,
+            "name": "Thermal intake R2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 43,
+            "name": "Thermal intake L3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 44,
+            "name": "Thermal intake R3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 45,
+            "name": "Thermal intake L4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 46,
+            "name": "Thermal intake R4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 47,
+            "name": "SK_012_Bat_Cover_Main",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 48,
+            "name": "Extrude2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 49,
+            "name": "SK_013_Bat_Vent_0",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 50,
+            "name": "Battery cover vent 1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 51,
+            "name": "SK_014_Bat_Vent_1",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 52,
+            "name": "Battery cover vent 2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 53,
+            "name": "SK_015_Bat_Vent_2",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 54,
+            "name": "Battery cover vent 3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 55,
+            "name": "SK_016_Bat_Vent_3",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 56,
+            "name": "Battery cover vent 4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 57,
+            "name": "Battery cover M3 screw hole",
+            "state": "not_covered"
+          },
+          {
+            "feature": 58,
+            "name": "SK_017_Upper_Outline",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 59,
+            "name": "Extrude3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 60,
+            "name": "SK_018_Upper_Cavity",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 61,
+            "name": "Upper component clearance cavity",
+            "state": "not_covered"
+          },
+          {
+            "feature": 62,
+            "name": "SK_019_Upper_Grip_Hollow_L",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 63,
+            "name": "Upper grip hollow L",
+            "state": "not_covered"
+          },
+          {
+            "feature": 64,
+            "name": "SK_020_Upper_Grip_Hollow_R",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 65,
+            "name": "Upper grip hollow R",
+            "state": "not_covered"
+          },
+          {
+            "feature": 66,
+            "name": "SK_021_OLED_Cowl_Outer",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 67,
+            "name": "DJI central OLED cowl",
+            "state": "not_covered"
+          },
+          {
+            "feature": 68,
+            "name": "SK_022_OLED_Window",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 69,
+            "name": "OLED 0.96in viewing window",
+            "state": "not_covered"
+          },
+          {
+            "feature": 70,
+            "name": "Button port SW1_RESET",
+            "state": "not_covered"
+          },
+          {
+            "feature": 71,
+            "name": "Button port SW2_BOOT",
+            "state": "not_covered"
+          },
+          {
+            "feature": 72,
+            "name": "Button port SW3_BIND",
+            "state": "not_covered"
+          },
+          {
+            "feature": 73,
+            "name": "LED3 light pipe",
+            "state": "not_covered"
+          },
+          {
+            "feature": 74,
+            "name": "LED4 light pipe",
+            "state": "not_covered"
+          },
+          {
+            "feature": 75,
+            "name": "LED5 light pipe",
+            "state": "not_covered"
+          },
+          {
+            "feature": 76,
+            "name": "SK_023_Buzzer_Slot_0",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 77,
+            "name": "BZ1 acoustic slot 1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 78,
+            "name": "SK_024_Buzzer_Slot_1",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 79,
+            "name": "BZ1 acoustic slot 2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 80,
+            "name": "SK_025_Buzzer_Slot_2",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 81,
+            "name": "BZ1 acoustic slot 3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 82,
+            "name": "SK_026_Buzzer_Slot_3",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 83,
+            "name": "BZ1 acoustic slot 4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 84,
+            "name": "SK_027_PA_Vent_0",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 85,
+            "name": "E22 1W PA cooling louver 1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 86,
+            "name": "SK_028_PA_Vent_1",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 87,
+            "name": "E22 1W PA cooling louver 2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 88,
+            "name": "SK_029_PA_Vent_2",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 89,
+            "name": "E22 1W PA cooling louver 3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 90,
+            "name": "SK_030_PA_Vent_3",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 91,
+            "name": "E22 1W PA cooling louver 4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 92,
+            "name": "SK_031_PA_Vent_4",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 93,
+            "name": "E22 1W PA cooling louver 5",
+            "state": "not_covered"
+          },
+          {
+            "feature": 94,
+            "name": "SK_032_Thumb_Rest_L",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 95,
+            "name": "Ergonomic thumb rest L",
+            "state": "not_covered"
+          },
+          {
+            "feature": 96,
+            "name": "SK_033_Grip_Rib_L_0",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 97,
+            "name": "Grip texture rib L1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 98,
+            "name": "SK_034_Grip_Rib_L_1",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 99,
+            "name": "Grip texture rib L2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 100,
+            "name": "SK_035_Grip_Rib_L_2",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 101,
+            "name": "Grip texture rib L3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 102,
+            "name": "SK_036_Grip_Rib_L_3",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 103,
+            "name": "Grip texture rib L4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 104,
+            "name": "SK_037_Thumb_Rest_R",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 105,
+            "name": "Ergonomic thumb rest R",
+            "state": "not_covered"
+          },
+          {
+            "feature": 106,
+            "name": "SK_038_Grip_Rib_R_0",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 107,
+            "name": "Grip texture rib R1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 108,
+            "name": "SK_039_Grip_Rib_R_1",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 109,
+            "name": "Grip texture rib R2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 110,
+            "name": "SK_040_Grip_Rib_R_2",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 111,
+            "name": "Grip texture rib R3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 112,
+            "name": "SK_041_Grip_Rib_R_3",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 113,
+            "name": "Grip texture rib R4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 114,
+            "name": "Upper M3 thru 1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 115,
+            "name": "Upper M3 cbore 1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 116,
+            "name": "Upper M3 thru 2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 117,
+            "name": "Upper M3 cbore 2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 118,
+            "name": "Upper M3 thru 3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 119,
+            "name": "Upper M3 cbore 3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 120,
+            "name": "Upper M3 thru 4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 121,
+            "name": "Upper M3 cbore 4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 122,
+            "name": "Upper M3 thru 5",
+            "state": "not_covered"
+          },
+          {
+            "feature": 123,
+            "name": "Upper M3 cbore 5",
+            "state": "not_covered"
+          },
+          {
+            "feature": 124,
+            "name": "Upper M3 thru 6",
+            "state": "not_covered"
+          },
+          {
+            "feature": 125,
+            "name": "Upper M3 cbore 6",
+            "state": "not_covered"
+          },
+          {
+            "feature": 126,
+            "name": "Cradle mount hole 1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 127,
+            "name": "Cradle mount hole 2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 128,
+            "name": "Cradle mount hole 3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 129,
+            "name": "Cradle mount hole 4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 130,
+            "name": "SK_042_Cradle_Backplate",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 131,
+            "name": "Extrude4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 132,
+            "name": "SK_043_Cradle_Pylon_L",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 133,
+            "name": "Left cradle pylon",
+            "state": "not_covered"
+          },
+          {
+            "feature": 134,
+            "name": "SK_044_Cradle_Pylon_R",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 135,
+            "name": "Right cradle pylon",
+            "state": "not_covered"
+          },
+          {
+            "feature": 136,
+            "name": "SK_045_Cradle_Bridge",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 137,
+            "name": "Pylon cross-brace",
+            "state": "not_covered"
+          },
+          {
+            "feature": 138,
+            "name": "SK_046_Camera_Island_Relief",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 139,
+            "name": "iPhone 12 Pro triple-camera relief",
+            "state": "not_covered"
+          },
+          {
+            "feature": 140,
+            "name": "SK_047_Lower_Jaw_Left_Shelf",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 141,
+            "name": "Lower_Jaw_Left shelf",
+            "state": "not_covered"
+          },
+          {
+            "feature": 142,
+            "name": "SK_048_Lower_Jaw_Left_Lip",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 143,
+            "name": "Lower_Jaw_Left front retention lip",
+            "state": "not_covered"
+          },
+          {
+            "feature": 144,
+            "name": "SK_049_Lower_Jaw_Right_Shelf",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 145,
+            "name": "Lower_Jaw_Right shelf",
+            "state": "not_covered"
+          },
+          {
+            "feature": 146,
+            "name": "SK_050_Lower_Jaw_Right_Lip",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 147,
+            "name": "Lower_Jaw_Right front retention lip",
+            "state": "not_covered"
+          },
+          {
+            "feature": 148,
+            "name": "SK_051_Guide_Rail_L",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 149,
+            "name": "Telescoping guide rail L",
+            "state": "not_covered"
+          },
+          {
+            "feature": 150,
+            "name": "SK_052_Guide_Rail_R",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 151,
+            "name": "Telescoping guide rail R",
+            "state": "not_covered"
+          },
+          {
+            "feature": 152,
+            "name": "Pylon M3 hole 1",
+            "state": "not_covered"
+          },
+          {
+            "feature": 153,
+            "name": "Pylon M3 hole 2",
+            "state": "not_covered"
+          },
+          {
+            "feature": 154,
+            "name": "Pylon M3 hole 3",
+            "state": "not_covered"
+          },
+          {
+            "feature": 155,
+            "name": "Pylon M3 hole 4",
+            "state": "not_covered"
+          },
+          {
+            "feature": 156,
+            "name": "SK_053_Upper_Jaw_Cap",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 157,
+            "name": "Extrude5",
+            "state": "not_covered"
+          },
+          {
+            "feature": 158,
+            "name": "SK_054_Upper_Jaw_Spine",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 159,
+            "name": "Upper jaw sliding spine",
+            "state": "not_covered"
+          },
+          {
+            "feature": 160,
+            "name": "SK_055_Jaw_Guide_Wrap_L",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 161,
+            "name": "Slide guide wrap L",
+            "state": "not_covered"
+          },
+          {
+            "feature": 162,
+            "name": "SK_056_Jaw_Guide_Wrap_R",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 163,
+            "name": "Slide guide wrap R",
+            "state": "not_covered"
+          },
+          {
+            "feature": 164,
+            "name": "SK_057_Upper_Vol_Relief",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 165,
+            "name": "iPhone 12 Pro Volume/Mute button relief",
+            "state": "not_covered"
+          },
+          {
+            "feature": 166,
+            "name": "SK_058_Upper_Lip_Left",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 167,
+            "name": "Upper_Lip_Left catch",
+            "state": "not_covered"
+          },
+          {
+            "feature": 168,
+            "name": "SK_059_Upper_Lip_Right",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 169,
+            "name": "Upper_Lip_Right catch",
+            "state": "not_covered"
+          },
+          {
+            "feature": 170,
+            "name": "SK_060_Upper_Pull_Tab",
+            "state": "not_applicable",
+            "why": "no view draws a face it made"
+          },
+          {
+            "feature": 171,
+            "name": "DJI finger pull tab",
+            "state": "not_covered"
+          }
+        ],
+        "coverage_counts": [
+          {
+            "count": 111,
+            "state": "not_covered"
+          },
+          {
+            "count": 60,
+            "state": "not_applicable"
+          }
+        ],
+        "findings": [
+          {
+            "cell": "finish",
+            "field": "component.finish",
+            "kind": "empty_field",
+            "object": {
+              "id": "910n339t2se3r",
+              "kind": "title_block"
+            },
+            "sheet": "910n339t2se3r",
+            "why": "component.finish has no value"
+          },
+          {
+            "cell": "legal_owner",
+            "field": "drawing.organization",
+            "kind": "empty_field",
+            "object": {
+              "id": "910n339t2se3r",
+              "kind": "title_block"
+            },
+            "sheet": "910n339t2se3r",
+            "why": "drawing.organization has no value"
+          }
+        ],
+        "records": [
+          {
+            "limit": 100000,
+            "records": 7970,
+            "sheet": "910n339t2se3r",
+            "views": [
+              {
+                "records": 173,
+                "view": "1zs0txdk5hfvz"
+              },
+              {
+                "records": 698,
+                "view": "5vsftq4fgvkjc"
+              },
+              {
+                "records": 3054,
+                "view": "98d4ak7187e0w"
+              },
+              {
+                "records": 831,
+                "view": "drk7x2tt0a56g"
+              }
+            ]
+          }
+        ]
+      },
+      "id": "4vb19c7sk6den",
+      "name": "AERO-LINK DJI TX Enclosure + iPhone 12 Pro Mount (TCVN)"
+    }
+  ],
+  "findings": 2
+}

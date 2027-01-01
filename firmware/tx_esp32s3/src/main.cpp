@@ -4,9 +4,11 @@
  * Dual-RF Long-Range Architecture (IF-01 .. IF-10 LOCKED):
  *   - Phone <-> TX : Native USB-C CDC-ACM (2,000,000 bps) + NimBLE BLE 5.0 GATT NUS
  *                    ("AERO-TX-01", Service 6e400001-..., RX 6e400002-..., TX 6e400003-..., MTU >= 247)
+ *                    + Wi-Fi SoftAP ("AERO-TX-AP", Ch 1 = 2412 MHz, IP 192.168.4.1) Binary WebSocket
+ *                    (ws://192.168.4.1:81/ws) for native iPhone / iOS Safari support (0 extra apps!)
  *   - RF1 (SPI2)   : EBYTE E22-400M30S (SX1268 433.0MHz LoRa, +30dBm/1W max, TCXO 1.8V, DIO2/TXEN/RXEN)
  *                    Carries 50Hz RC_CONTROL (18B) uplink + 10Hz TELEMETRY (28B) downlink
- *   - RF2 (SPI3)   : nRF24L01+ PA+LNA / E01-2G4M27D (2.4GHz 2Mbps GFSK, 32-byte burst packets)
+ *   - RF2 (SPI3)   : nRF24L01+ PA+LNA / E01-2G4M27D (2.4GHz 2Mbps GFSK, 32-byte burst packets, Ch 108 = 2508MHz)
  *                    Receives fragmented OV2640 JPEG frames and forwards AERO-LINK 0x03 VIDEO_CHUNK to Phone
  *   - Power        : 2S-3S LiPo via LM2596S-5.0 D2PAK-5 -> calibrated VBAT_ADC (IO1, 100k/33k)
  *   - Safety       : Mandatory Arming Interlock (ch3 <= 1050us, LQ >= 20%), Emergency Kill,
@@ -16,6 +18,8 @@
 #include <Arduino.h>
 #include <SPI.h>
 #include <Wire.h>
+#include <WiFi.h>
+#include <WebSocketsServer.h>
 #include <RadioLib.h>
 #include <RF24.h>
 #include <NimBLEDevice.h>
@@ -31,8 +35,12 @@ using namespace aerolink;
 // ============================================================================
 // RF & Protocol Constants
 // ============================================================================
-static constexpr const char* FW_VERSION       = "1.0.0";
+static constexpr const char* FW_VERSION       = "1.1.0";
 static constexpr const char* BLE_DEVICE_NAME  = "AERO-TX-01";
+static constexpr const char* WIFI_AP_SSID     = "AERO-TX-AP";
+static constexpr const char* WIFI_AP_PASS     = "aerolink2027";
+static constexpr uint8_t     WIFI_AP_CHANNEL  = 1;      // 2412 MHz -> 96 MHz separation from RF2 Ch 108 (2508 MHz)
+static constexpr uint16_t    WIFI_WS_PORT     = 81;     // ws://192.168.4.1:81/ws (iPhone iOS Safari native)
 static constexpr float       LORA_FREQ_MHZ    = 433.0f;
 static constexpr float       LORA_BW_KHZ      = 250.0f;
 static constexpr uint8_t     LORA_SF          = 7;      // ~10.9 kbps -> 50Hz RC + 10Hz Telem with ~158dB budget
@@ -72,6 +80,13 @@ static volatile bool         g_ble_connected = false;
 static uint8_t               g_ble_rx_ring[2048];
 static volatile size_t       g_ble_rx_head = 0;
 static volatile size_t       g_ble_rx_tail = 0;
+
+// Wi-Fi SoftAP Binary WebSocket state (native iPhone 12 Pro / iOS Safari link)
+static WebSocketsServer      g_ws_server(WIFI_WS_PORT);
+static volatile uint8_t      g_ws_clients  = 0;
+static uint8_t               g_ws_rx_ring[4096];
+static volatile size_t       g_ws_rx_head  = 0;
+static volatile size_t       g_ws_rx_tail  = 0;
 
 // Runtime State
 static StreamParser      g_phone_parser;
@@ -113,7 +128,7 @@ static uint32_t          g_btn_debounce_ms  = 0;
 static uint32_t          g_buzz_chirp_until = 0;
 
 // ============================================================================
-// Transport Output (Dual Native USB-C CDC-ACM + BLE GATT NUS Chunking)
+// Transport Output (Triple: USB-C CDC-ACM + BLE GATT NUS + Wi-Fi SoftAP WS)
 // ============================================================================
 static void send_to_phone(const uint8_t* data, size_t len) {
     // 1. Native USB-C CDC-ACM (2 Mbps)
@@ -130,6 +145,10 @@ static void send_to_phone(const uint8_t* data, size_t len) {
             off += chunk;
         }
     }
+    // 3. Wi-Fi SoftAP Binary WebSocket (iPhone / iOS Safari zero-app high-speed link)
+    if (g_ws_clients > 0) {
+        g_ws_server.broadcastBIN(data, len);
+    }
 }
 
 static void send_log_text(const char* text) {
@@ -143,14 +162,15 @@ static void send_log_text(const char* text) {
 
 static void send_heartbeat_pong(uint8_t req_seq) {
     // JSON keys strictly aligned with webapp/src/protocol/aeroLink.ts + IF-01..IF-10!
-    char json_buf[256];
+    char json_buf[320];
     const int n = std::snprintf(
         json_buf, sizeof(json_buf),
         "{\"fw\":\"%s\",\"mcu\":\"ESP32-S3-N16R8\",\"rf1\":\"E22-400M30S-1W\","
-        "\"rf2\":\"E01-2G4-PA-LNA\",\"vid\":\"chunk\",\"pcbTxMm\":\"94.0x76.0\",\"pcbRxMm\":\"84.0x68.0\"}",
-        FW_VERSION
+        "\"rf2\":\"E01-2G4-PA-LNA\",\"vid\":\"chunk\",\"pcbTxMm\":\"94.0x76.0\","
+        "\"pcbRxMm\":\"84.0x68.0\",\"wifiSsid\":\"%s\",\"wifiAp\":\"192.168.4.1:%u\"}",
+        FW_VERSION, WIFI_AP_SSID, WIFI_WS_PORT
     );
-    uint8_t frame[280];
+    uint8_t frame[352];
     const size_t flen = encode_frame(MSG_HEARTBEAT_PONG, req_seq,
                                      reinterpret_cast<const uint8_t*>(json_buf),
                                      static_cast<uint16_t>(n), frame, sizeof(frame));
@@ -202,6 +222,41 @@ static void init_ble_nus() {
     adv->addServiceUUID(BLE_NUS_SVC_UUID);
     adv->setScanResponse(true);
     adv->start();
+}
+
+// ============================================================================
+// Wi-Fi SoftAP + Binary WebSocket Server (Native iPhone / iOS Safari Bridge)
+// ============================================================================
+static void on_ws_event(uint8_t /*num*/, WStype_t type, uint8_t* payload, size_t length) {
+    switch (type) {
+        case WStype_CONNECTED:
+            g_ws_clients = g_ws_server.connectedClients(false);
+            break;
+        case WStype_DISCONNECTED:
+            g_ws_clients = g_ws_server.connectedClients(false);
+            break;
+        case WStype_BIN:
+            for (size_t i = 0; i < length; ++i) {
+                const size_t next = (g_ws_rx_head + 1u) % sizeof(g_ws_rx_ring);
+                if (next != g_ws_rx_tail) {
+                    g_ws_rx_ring[g_ws_rx_head] = payload[i];
+                    g_ws_rx_head = next;
+                }
+            }
+            break;
+        default:
+            break;
+    }
+}
+
+static void init_wifi_softap_ws() {
+    WiFi.mode(WIFI_AP);
+    // Low TX power (+11 dBm) suffices for the phone clipped 5cm above the TX and avoids front-end
+    // desensitization of the nearby RF2 2.4GHz nRF24L01+ PA+LNA receiver on Ch 108 (2508 MHz).
+    WiFi.setTxPower(WIFI_POWER_11dBm);
+    WiFi.softAP(WIFI_AP_SSID, WIFI_AP_PASS, WIFI_AP_CHANNEL, 0, 2);
+    g_ws_server.begin();
+    g_ws_server.onEvent(on_ws_event);
 }
 
 // ============================================================================
@@ -431,7 +486,8 @@ static void update_oled(uint32_t now_ms) {
     oled.setCursor(0, 36);
     oled.printf("FPV 2.4G Ch%3u %2uFPS", g_rf2_channel, g_telem.video_fps);
     oled.setCursor(0, 48);
-    oled.printf("LINK:%s PWR:L%u", g_ble_connected ? "BLE" : "USB", g_applied_pwr_lvl);
+    const char* link_lbl = (g_ws_clients > 0) ? "WIFI" : (g_ble_connected ? "BLE" : "USB");
+    oled.printf("LINK:%s PWR:L%u", link_lbl, g_applied_pwr_lvl);
     oled.display();
 }
 
@@ -454,6 +510,7 @@ void setup() {
     g_oled_ok = oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);
 
     init_ble_nus();
+    init_wifi_softap_ws();
     init_rf1_lora();
     init_rf2_nrf24();
 
@@ -461,19 +518,25 @@ void setup() {
     digitalWrite(tx_pins::BUZZ_CTRL, HIGH);
     delay(40);
     digitalWrite(tx_pins::BUZZ_CTRL, LOW);
-    send_log_text("TX_READY");
+    send_log_text("TX_READY_USB_BLE_WIFI_AP");
 }
 
 void loop() {
     const uint32_t now_ms = millis();
 
-    // 1. Drain USB-C CDC-ACM & BLE GATT NUS incoming bytes
+    // 1. Poll Wi-Fi SoftAP WebSocket server & drain USB-C, BLE GATT, and Wi-Fi WS incoming bytes
+    g_ws_server.loop();
     while (Serial.available() > 0) {
         process_phone_byte(static_cast<uint8_t>(Serial.read()), now_ms);
     }
     while (g_ble_rx_tail != g_ble_rx_head) {
         const uint8_t b = g_ble_rx_ring[g_ble_rx_tail];
         g_ble_rx_tail = (g_ble_rx_tail + 1u) % sizeof(g_ble_rx_ring);
+        process_phone_byte(b, now_ms);
+    }
+    while (g_ws_rx_tail != g_ws_rx_head) {
+        const uint8_t b = g_ws_rx_ring[g_ws_rx_tail];
+        g_ws_rx_tail = (g_ws_rx_tail + 1u) % sizeof(g_ws_rx_ring);
         process_phone_byte(b, now_ms);
     }
 
@@ -484,7 +547,7 @@ void loop() {
 
     // 2. Enforce Phone -> TX 500ms Failsafe Law
     g_safety.update_failsafe(now_ms, PHONE_TX_FAILSAFE_MS, g_rc_latest);
-    digitalWrite(tx_pins::LED_USB_BLE, (!g_safety.failsafe_active || g_ble_connected) ? HIGH : LOW);
+    digitalWrite(tx_pins::LED_USB_BLE, (!g_safety.failsafe_active || g_ble_connected || g_ws_clients > 0) ? HIGH : LOW);
 
     // 3a. Non-blocking RF1 DIO1 ISR Telemetry Downlink Handler (zero stall!)
     if (g_lora_ok && g_lora_rx_flag) {
