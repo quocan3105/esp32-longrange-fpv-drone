@@ -268,11 +268,11 @@ def build_rx():
 
     sb.wire_ortho(sb.pin_pos(j1, 2), sb.pin_pos(f1, 1))
     gnd_j1 = sb.power_stub(j1, 1, "GND", dx=5.08, dy=7.62, is_gnd=True)
-    sb.pwr_flag(gnd_j1)
+    sb.pwr_flag(gnd_j1, dx=10.16, dy=0.0)
     d_pts = sb.bus_pins_to_rail(q1, [5, 6, 7, 8], bus_x=55.88)
     sb.wire_ortho(sb.pin_pos(f1, 2), d_pts[0])
     s_top = sb.bus_pins_to_rail(q1, [1, 2, 3], bus_x=83.82, rail_name="+VBAT", tail_dy=7.62)
-    sb.pwr_flag(s_top)
+    sb.pwr_flag(s_top, dx=-12.7, dy=0.0)
     sb.wire_ortho(sb.pin_pos(q1, 4), sb.pin_pos(r1, 1))
     sb.power_stub(r1, 2, "GND", dy=2.54, is_gnd=True)
     sb.wire_ortho(sb.pin_pos(dz1, 1), (83.82, sb.pin_pos(q1, 3)[1]))
@@ -280,38 +280,38 @@ def build_rx():
     sb.wire_ortho(sb.pin_pos(dz1, 2), sb.pin_pos(r1, 1))
     sb.junction(sb.pin_pos(r1, 1))
 
-    # TVS + Input Filter on +VBAT
-    d1 = sb.place("D1", "DZ_V", "SMBJ15A", 93.98, 43.18,
+    # TVS + Input Filter on +VBAT (wide pitch, clear of R2 & U1!)
+    d1 = sb.place("D1", "DZ_V", "SMBJ15A", 91.44, 33.02,
                   footprint="Diode_SMD:D_SMC", mpn="SMBJ15A", lcsc="C84692", desc="15V TVS Diode")
-    c1 = sb.place("C1", "CP_V", "100uF/25V", 104.14, 43.18,
+    c1 = sb.place("C1", "CP_V", "100uF/25V", 104.14, 33.02,
                   footprint="Capacitor_SMD:CP_Elec_6.3x7.7", mpn="EEE-FK1E101P", lcsc="C127316", desc="100uF 25V Bulk Input Cap")
-    c2 = sb.place("C2", "C_V", "10uF/25V", 114.3, 43.18,
+    c2 = sb.place("C2", "C_V", "10uF/25V", 119.38, 33.02,
                   footprint="Capacitor_SMD:C_1206_3216Metric", mpn="CL31B106KAHNNNE", lcsc="C13585", desc="10uF 25V X7R Input Cap")
-    c3 = sb.place("C3", "C_V", "100nF", 121.92, 43.18,
+    c3 = sb.place("C3", "C_V", "100nF", 116.84, 63.5,
                   footprint="Capacitor_SMD:C_0603_1608Metric", mpn="CL10B104KB8NNNC", lcsc="C14663", desc="100nF HF Input Bypass")
     for comp in (d1, c1, c2, c3):
         sb.power_stub(comp, 1, "+VBAT", dy=-5.08)
         sb.power_stub(comp, 2, "GND", dy=2.54, is_gnd=True)
 
     # MP1584EN Compact 3A Buck (5.0V = 0.8 * (1 + 43k/8.2k) = 4.995V)
-    u1 = sb.place("U1", "MP1584EN", "MP1584EN", 147.32, 48.26,
+    u1 = sb.place("U1", "MP1584EN", "MP1584EN", 152.4, 48.26,
                   footprint="Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm",
                   mpn="MP1584EN-LF-Z", lcsc="C14259", desc="3A 1.5MHz Compact 2S-3S Buck Converter SOIC-8EP")
     sb.power_stub(u1, 7, "+VBAT", dx=-5.08, dy=-5.08)
     # EN via 100k pull-up to +VBAT (protects 6V internal EN clamp!)
-    r2 = sb.place("R2", "R_H", "100k", 127.0, sb.pin_pos(u1, 2)[1],
+    r2 = sb.place("R2", "R_H", "100k", 132.08, sb.pin_pos(u1, 2)[1],
                   footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-07100KL", lcsc="C25803", desc="MP1584 EN Pull-Up")
     sb.wire(sb.pin_pos(r2, 2), sb.pin_pos(u1, 2))
     sb.power_stub(r2, 1, "+VBAT", dx=-2.54, dy=-2.54)
     # FREQ = 100k to GND (~1.0 MHz)
-    r3 = sb.place("R3", "R_V", "100k", 129.54, 68.58,
+    r3 = sb.place("R3", "R_V", "100k", 132.08, 68.58,
                   footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-07100KL", lcsc="C25803", desc="MP1584 1MHz Freq Set")
     sb.wire_ortho(sb.pin_pos(u1, 6), sb.pin_pos(r3, 1))
     sb.power_stub(r3, 2, "GND", dy=2.54, is_gnd=True)
     # COMP = 15k + 1.5nF to GND
-    r4 = sb.place("R4", "R_V", "15k", 137.16, 68.58,
+    r4 = sb.place("R4", "R_V", "15k", 142.24, 68.58,
                   footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-0715KL", lcsc="C22809", desc="MP1584 Comp Resistor")
-    c4 = sb.place("C4", "C_V", "1.5nF", 137.16, 83.82,
+    c4 = sb.place("C4", "C_V", "1.5nF", 142.24, 83.82,
                   footprint="Capacitor_SMD:C_0603_1608Metric", mpn="CL10B152KB8NNNC", lcsc="C1588", desc="MP1584 Comp Cap")
     sb.wire_ortho(sb.pin_pos(u1, 3), sb.pin_pos(r4, 1))
     sb.wire(sb.pin_pos(r4, 2), sb.pin_pos(c4, 1))
@@ -322,33 +322,33 @@ def build_rx():
 
     # SW node -> BST cap (C5) + SS54 catch diode (D2) + 10uH/4A shielded inductor (L1) -> +5V_MAIN
     sw_y = sb.pin_pos(u1, 1)[1]
-    c5 = sb.place("C5", "C_H", "100nF", 167.64, sb.pin_pos(u1, 8)[1],
+    c5 = sb.place("C5", "C_H", "100nF", 170.18, sb.pin_pos(u1, 8)[1],
                   footprint="Capacitor_SMD:C_0603_1608Metric", mpn="CL10B104KB8NNNC", lcsc="C14663", desc="MP1584 Bootstrap Cap")
-    l1 = sb.place("L1", "L_H", "10uH/4A", 182.88, sw_y,
+    l1 = sb.place("L1", "L_H", "10uH/4A", 185.42, sw_y,
                   footprint="Inductor_SMD:L_6.3x6.3_H3", mpn="CDRH6D28-100NC", lcsc="C167213", desc="10uH 4A Compact Shielded Inductor 6.3x6.3mm")
-    d2 = sb.place("D2", "D_V", "SS54", 172.72, 63.5,
+    d2 = sb.place("D2", "D_V", "SS54", 175.26, 63.5,
                   footprint="Diode_SMD:D_SMC", mpn="SS54", lcsc="C22452", desc="5A 40V Schottky Catch Diode")
-    sw_node = (172.72, sw_y)
+    sw_node = (175.26, sw_y)
     sb.wire(sb.pin_pos(u1, 8), sb.pin_pos(c5, 1))
     sb.wire_ortho(sb.pin_pos(c5, 2), sw_node, horiz_first=False)
     sb.wire(sb.pin_pos(u1, 1), sw_node)
     sb.wire(sw_node, sb.pin_pos(l1, 1))
     sb.wire(sw_node, sb.pin_pos(d2, 1))
     sb.junction(sw_node)
-    sb.label("BUCK_SW", sw_node)
+    sb.label("BUCK_SW", (175.26, 55.88), angle=180)
     sb.power_stub(d2, 2, "GND", dy=2.54, is_gnd=True)
 
-    out5_pt = (193.04, sw_y)
+    out5_pt = (195.58, sw_y)
     sb.wire(sb.pin_pos(l1, 2), out5_pt)
     sb.power("+5V_MAIN", out5_pt)
 
     # FB divider (43k / 8.2k -> 4.995V) cleanly below U1 right
-    r5 = sb.place("R5", "R_V", "43k_1%", 160.02, 81.28,
+    r5 = sb.place("R5", "R_V", "43k_1%", 154.94, 81.28,
                   footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-0743KL", lcsc="C23167", desc="MP1584 FB Top Resistor (5.00V)")
-    r6 = sb.place("R6", "R_V", "8.2k_1%", 160.02, 96.52,
+    r6 = sb.place("R6", "R_V", "8.2k_1%", 154.94, 96.52,
                   footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-078K2L", lcsc="C23254", desc="MP1584 FB Bottom Resistor")
     sb.power_stub(r5, 1, "+5V_MAIN", dy=-5.08)
-    fb_node = (160.02, 88.9)
+    fb_node = (154.94, 88.9)
     sb.wire(sb.pin_pos(r5, 2), fb_node)
     sb.wire(fb_node, sb.pin_pos(r6, 1))
     sb.junction(fb_node)
@@ -356,10 +356,10 @@ def build_rx():
     sb.net_stub(u1, 4, "MP_FB", dx=2.54)
     sb.power_stub(r6, 2, "GND", dy=2.54, is_gnd=True)
 
-    # Buck Output Filter Caps
-    c6 = sb.place("C6", "C_V", "22uF/16V", 172.72, 91.44,
+    # Buck Output Filter Caps (12.7mm pitch for crisp text!)
+    c6 = sb.place("C6", "C_V", "22uF/16V", 167.64, 91.44,
                   footprint="Capacitor_SMD:C_1206_3216Metric", mpn="CL31A226KPHNNNE", lcsc="C12891", desc="Buck Output Cap 1")
-    c7 = sb.place("C7", "C_V", "22uF/16V", 182.88, 91.44,
+    c7 = sb.place("C7", "C_V", "22uF/16V", 180.34, 91.44,
                   footprint="Capacitor_SMD:C_1206_3216Metric", mpn="CL31A226KPHNNNE", lcsc="C12891", desc="Buck Output Cap 2")
     c8 = sb.place("C8", "C_V", "100nF", 193.04, 91.44,
                   footprint="Capacitor_SMD:C_0603_1608Metric", mpn="CL10B104KB8NNNC", lcsc="C14663", desc="Buck Output HF Bypass")
@@ -573,18 +573,18 @@ def build_rx():
     sb.label("ESP_BOOT", (276.86, 121.92), global_label=True)
     sb.power_stub(sw2, 2, "GND", dy=2.54, is_gnd=True)
 
-    # USB-C Programming Port inside Block 3 bottom
-    j2 = sb.place("J2", "USB_C_16P", "TYPE-C-31-M-12", 223.52, 198.12,
+    # USB-C Programming Port inside Block 3 middle (leaves generous 68mm room for 6-CH PWM below!)
+    j2 = sb.place("J2", "USB_C_16P", "TYPE-C-31-M-12", 223.52, 175.26,
                   footprint="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
                   mpn="HRO TYPE-C-31-M-12", lcsc="C165948", desc="USB-C Firmware Flash/Debug Port")
     sb.bus_pins_to_rail(j2, ["A1", "B12", "B1", "A12", "S1"], bus_x=208.28, rail_name="GND", is_gnd=True, tail_dy=2.54)
     vbus_t = sb.bus_pins_to_rail(j2, ["A4", "B9", "B4", "A9"], bus_x=238.76, rail_name="VBUS_5V", tail_dy=5.08)
-    sb.pwr_flag(vbus_t)
+    sb.pwr_flag(vbus_t, dx=12.7, dy=0.0)
     sb.bus_pins_to_rail(j2, ["A6", "B6"], bus_x=243.84, rail_name="USB_DP_CONN", tail_dy=0.0)
     sb.bus_pins_to_rail(j2, ["A7", "B7"], bus_x=246.38, rail_name="USB_DN_CONN", tail_dy=0.0)
-    r12 = sb.place("R12", "R_V", "5.1k", 243.84, 218.44,
+    r12 = sb.place("R12", "R_V", "5.1k", 243.84, 195.58,
                    footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-075K1L", lcsc="C23186", desc="CC1 5.1k")
-    r13 = sb.place("R13", "R_V", "5.1k", 254.0, 218.44,
+    r13 = sb.place("R13", "R_V", "5.1k", 254.0, 195.58,
                    footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-075K1L", lcsc="C23186", desc="CC2 5.1k")
     sb.wire_ortho(sb.pin_pos(j2, "A5"), sb.pin_pos(r12, 1))
     sb.wire_ortho(sb.pin_pos(j2, "B5"), sb.pin_pos(r13, 1))
@@ -593,11 +593,11 @@ def build_rx():
     sb.no_connect(j2, "A8")
     sb.no_connect(j2, "B8")
 
-    u9 = sb.place("U9", "USBLC6_2SC6", "USBLC6-2SC6", 271.78, 195.58,
+    u9 = sb.place("U9", "USBLC6_2SC6", "USBLC6-2SC6", 271.78, 172.72,
                   footprint="Package_TO_SOT_SMD:SOT-23-6", mpn="USBLC6-2SC6", lcsc="C7519", desc="USB ESD Protection")
-    r14 = sb.place("R14", "R_H", "22R", 292.1, 190.5,
+    r14 = sb.place("R14", "R_H", "22R", 292.1, 167.64,
                    footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-0722RL", lcsc="C23345", desc="USB D-")
-    r15 = sb.place("R15", "R_H", "22R", 292.1, 198.12,
+    r15 = sb.place("R15", "R_H", "22R", 292.1, 175.26,
                    footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-0722RL", lcsc="C23345", desc="USB D+")
     sb.net_stub(u9, 1, "USB_DN_CONN", dx=-5.08)
     sb.net_stub(u9, 3, "USB_DP_CONN", dx=-5.08)
@@ -609,33 +609,41 @@ def build_rx():
     sb.net_stub(r15, 2, "ESP_USB_DP", dx=2.54, global_label=True)
 
     # 6-CH RC PWM Servo/ESC Header (J3) + Protection Resistors (R21..R27) + FC UART (J5)
-    sb.note("6-CH PWM OUTPUTS (330R SERIES ESD) & FC UART", 205.74, 236.22, 1.35, True)
-    j3 = sb.place("J3", "RC_6CH_3X6", "RC_6CH_PWM", 279.4, 261.62,
+    sb.note("6-CH PWM OUTPUTS (330R SERIES ESD) & FC UART", 205.74, 213.36, 1.35, True)
+    j3 = sb.place("J3", "RC_6CH_3X6", "RC_6CH_PWM", 284.48, 246.38,
                   footprint="drone_rf:PinHeader_3x06_P2.54mm_Vertical",
                   mpn="HDR-3X6-2.54", lcsc="C2897430", desc="6-Channel Drone PWM Servo/ESC Header (SIG/5V/GND)")
-    sb.bus_pins_to_rail(j3, [7, 8, 9, 10, 11, 12], bus_x=297.18, rail_name="+5V_MAIN", tail_dy=2.54)
-    sb.bus_pins_to_rail(j3, [13, 14, 15, 16, 17, 18], bus_x=302.26, rail_name="GND", is_gnd=True, tail_dy=2.54)
-    for idx, (raw_net, rref) in enumerate([
-        ("CH1_RAW", "R22"), ("CH2_RAW", "R23"), ("CH3_RAW", "R24"),
-        ("CH4_RAW", "R25"), ("CH5_TX0", "R26"), ("CH6_RX0", "R27")
-    ], start=1):
-        py = sb.pin_pos(j3, idx)[1]
-        rr = sb.place(rref, "R_H", "330R", 256.54, py,
+    sb.bus_pins_to_rail(j3, [7, 8, 9, 10, 11, 12], bus_x=299.72, rail_name="+5V_MAIN", tail_dy=2.54)
+    sb.bus_pins_to_rail(j3, [13, 14, 15, 16, 17, 18], bus_x=304.8, rail_name="GND", is_gnd=True, tail_dy=2.54)
+    pwm_rows = [
+        (1, "CH1_RAW", "R22", 228.60, 269.24),
+        (2, "CH2_RAW", "R23", 236.22, 266.70),
+        (3, "CH3_RAW", "R24", 243.84, 264.16),
+        (4, "CH4_RAW", "R25", 251.46, 264.16),
+        (5, "CH5_TX0", "R26", 259.08, 266.70),
+        (6, "CH6_RX0", "R27", 266.70, 269.24),
+    ]
+    for idx, raw_net, rref, ry, jog_x in pwm_rows:
+        p_j3 = sb.pin_pos(j3, idx)
+        rr = sb.place(rref, "R_H", "330R", 256.54, ry,
                       footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-07330RL", lcsc="C23138", desc=f"CH{idx} PWM Protection Resistor")
-        sb.wire(sb.pin_pos(rr, 2), sb.pin_pos(j3, idx))
-        sb.net_stub(rr, 1, raw_net, dx=-5.08, global_label=True)
+        p_r2 = sb.pin_pos(rr, 2)
+        sb.wire(p_r2, (jog_x, p_r2[1]))
+        sb.wire((jog_x, p_r2[1]), (jog_x, p_j3[1]))
+        sb.wire((jog_x, p_j3[1]), p_j3)
+        sb.net_stub(rr, 1, raw_net, dx=-2.54, global_label=True)
     # R21 10k pull-down on IO45 (CH4_RAW) -> guarantees 3.3V flash strap + motors OFF at reset!
-    r21 = sb.place("R21", "R_V", "10k", 241.3, 271.78,
+    r21 = sb.place("R21", "R_V", "10k", 226.06, 269.24,
                    footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-0710KL", lcsc="C25804", desc="CH4/IO45 Strap & ESC Safe Pull-Down")
     sb.net_stub(r21, 1, "CH4_RAW", dx=0, dy=-2.54, global_label=True)
     sb.power_stub(r21, 2, "GND", dy=2.54, is_gnd=True)
 
-    # FC UART (CRSF/SBUS/Debug) 4-pin header
-    j5 = sb.place("J5", "HDR_1X4", "FC_UART_CRSF", 226.06, 261.62,
+    # FC UART (CRSF/SBUS/Debug) 4-pin header (Pin 2 GND drops cleanly below P4!)
+    j5 = sb.place("J5", "HDR_1X4", "FC_UART_CRSF", 231.14, 238.76,
                   footprint="Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
                   mpn="HDR-1X4-2.54", lcsc="C2897425", desc="Flight Controller CRSF/SBUS/UART0 Header")
     sb.power_stub(j5, 1, "+5V_MAIN", dx=-5.08, dy=-5.08)
-    sb.power_stub(j5, 2, "GND", dx=-15.24, dy=0, is_gnd=True)
+    sb.power_stub(j5, 2, "GND", dx=-15.24, dy=7.62, is_gnd=True)
     sb.net_stub(j5, 3, "CH5_TX0", dx=-5.08, global_label=True)
     sb.net_stub(j5, 4, "CH6_RX0", dx=-5.08, global_label=True)
 
@@ -665,21 +673,21 @@ def build_rx():
     sb.wire((txsw_x, p7[1]), (txsw_x, p8[1]))
     sb.wire((txsw_x, p7[1]), (round(txsw_x - 2.54, 2), p7[1]))
     sb.junction((txsw_x, p7[1]))
-    sb.label("LORA_TX_SW", (round(txsw_x - 2.54, 2), p7[1]))
+    sb.label("LORA_TX_SW", (round(txsw_x - 2.54, 2), p7[1]), angle=180)
     sb.net_stub(u7, 6, "LORA_RX_SW", dx=-7.62)
     sb.no_connect(u7, 21)  # Using factory-fitted onboard IPEX connector for drone dipole!
     sb.bus_pins_to_rail(u7, [1, 2, 3, 4, 5, 10, 11, 12, 20, 22], bus_x=373.38, rail_name="GND", is_gnd=True, tail_dy=5.08)
 
     # Hardware inverter Q2 (2N7002) + R20 (10k) for RXEN = !TXEN
-    q2 = sb.place("Q2", "NMOS_SOT23", "2N7002", 396.24, 50.8,
+    q2 = sb.place("Q2", "NMOS_SOT23", "2N7002", 391.16, 53.34,
                   footprint="Package_TO_SOT_SMD:SOT-23", mpn="2N7002", lcsc="C8545", desc="Fail-safe TXEN->!RXEN Inverter")
-    r20 = sb.place("R20", "R_V", "10k", 403.86, 35.56,
+    r20 = sb.place("R20", "R_V", "10k", 398.78, 35.56,
                    footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-0710KL", lcsc="C25804", desc="RXEN Pull-Up")
-    sb.net_stub(q2, 1, "LORA_TX_SW", dx=-5.08)
+    sb.net_stub(q2, 1, "LORA_TX_SW", dx=-2.54)
     sb.power_stub(q2, 2, "GND", dy=5.08, is_gnd=True)
     sb.power_stub(r20, 1, "+3V3_RF", dy=-2.54)
     sb.wire_ortho(sb.pin_pos(q2, 3), sb.pin_pos(r20, 2))
-    sb.label("LORA_RX_SW", sb.pin_pos(r20, 2))
+    sb.label("LORA_RX_SW", (398.78, 45.72), angle=0)
 
     # Local decoupling for E22-400M22S
     c24 = sb.place("C24", "C_V", "10uF", 386.08, 86.36,

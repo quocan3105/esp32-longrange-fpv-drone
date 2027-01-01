@@ -1,7 +1,7 @@
 #pragma once
 /**
  * AERO-LINK v1 RX Airborne Drone Receiver — Exact KiCad Schematic GPIO Map
- * Source of truth: hardware/rx_airborne_drone/drone_rx_lr_fpv.kicad_sch (84.0 x 64.0 mm 4L)
+ * Source of truth: hardware/rx_airborne_drone/drone_rx_lr_fpv.kicad_sch (84.0 x 68.0 mm 4L)
  * MCU: ESP32-S3-WROOM-1-N16R8 (16MB QIO Flash, 8MB Octal PSRAM for OV2640 JPEG framebuffers)
  */
 

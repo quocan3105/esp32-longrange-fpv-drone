@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# PlatformIO / C++ build artifacts
+.pio/
+*.o
+*.elf
+*.bin
+
+# KiCad local session / backup files
+*.kicad_prl
+*-backups/
+fp-info-cache
+
+# TabCAD runtime terminal log
+tabcad_term.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db

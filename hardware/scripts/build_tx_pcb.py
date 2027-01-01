@@ -66,8 +66,8 @@ def build_tx_pcb():
         "C18": (36.8, 54.0, 90, "F"),
 
         # BLOCK 1: 2S-3S Input Protection (Bottom-Left) + LM2596S-5.0 D2PAK-5 Power Stage
-        "J1":  (13.0, 56.5, 90, "F"),
-        "F1":  (17.5, 65.5, 90, "F"),
+        "J1":  (13.5, 56.5, 90, "F"),
+        "F1":  (18.0, 65.5, 90, "F"),
         "Q1":  (24.5, 65.5, 0, "F"),
         "R1":  (16.0, 72.0, 0, "F"),
         "DZ1": (23.0, 72.0, 0, "F"),
@@ -153,7 +153,7 @@ def build_tx_pcb():
     eng.add_silk_text("LM2596S-5V D2PAK-5 | E22-400M30S 1W | nRF24 PA+LNA | ESP32-S3", 47.0, 41.0, size_mm=1.2, thickness_mm=0.18, layer=pcbnew.B_SilkS)
     eng.add_silk_text("433M 1W", 12.0, 8.2, size_mm=0.95, thickness_mm=0.15)
     eng.add_silk_text("2.4G FPV", 86.5, 8.8, size_mm=0.95, thickness_mm=0.15)
-    eng.add_silk_text("2S-3S IN", 7.5, 53.5, size_mm=0.95, thickness_mm=0.15)
+    eng.add_silk_text("2S-3S IN", 11.0, 52.1, size_mm=0.85, thickness_mm=0.15)
 
     # Thermal GND via arrays under LM2596S-5.0 D2PAK-5 Tab (Pad 3)
     u1_pos = eng.footprints["U1"].GetPosition()

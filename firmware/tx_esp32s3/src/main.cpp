@@ -99,11 +99,18 @@ static uint32_t          g_rx_telem_ok     = 0;
 static uint32_t          g_vid_frames_cnt  = 0;
 static uint32_t          g_vid_fps_mark_ms = 0;
 
-// Reassembly buffer for coalescing 26B nRF24 packets into larger AERO-LINK VIDEO_CHUNK frames (<= 200B for BLE / <= 1024B for USB)
-static uint8_t           g_vid_batch_buf[1024];
-static uint16_t          g_vid_batch_len   = 0;
-static uint16_t          g_vid_cur_frame   = 0;
-static uint8_t           g_vid_batch_idx   = 0;
+// Non-blocking SX1268 DIO1 receive interrupt flag (eliminates blocking receive() stalls)
+static volatile bool     g_lora_rx_flag    = false;
+static void IRAM_ATTR on_lora_dio1() {
+    g_lora_rx_flag = true;
+}
+
+// Physical BTN_BIND (IO7) debounced power-level override & non-blocking buzzer chirp
+static uint8_t           g_btn_pwr_override = 0xFFu;  // 0xFF = follow Phone tx_power_level
+static uint8_t           g_last_phone_pwr   = 0xFFu;
+static bool              g_btn_prev_low     = false;
+static uint32_t          g_btn_debounce_ms  = 0;
+static uint32_t          g_buzz_chirp_until = 0;
 
 // ============================================================================
 // Transport Output (Dual Native USB-C CDC-ACM + BLE GATT NUS Chunking)
@@ -232,8 +239,11 @@ static void init_rf1_lora() {
         lora.setRfSwitchPins(tx_pins::LORA_RXEN, tx_pins::LORA_TXEN);
         lora.setDio2AsRfSwitch(false);
         lora.setCRC(true);
+        lora.setPacketReceivedAction(on_lora_dio1);
         g_lora_ok = true;
         apply_lora_power(TX_PWR_LOW_10MW, -60);
+        g_lora_rx_flag = false;
+        lora.startReceive();
     } else {
         g_lora_ok = false;
     }
@@ -323,8 +333,14 @@ static void process_phone_byte(uint8_t b, uint32_t now_ms) {
                 }
                 g_safety.apply_rc(raw_rc, g_telem.link_quality_pct, now_ms, g_rc_latest);
                 g_telem.echo_timestamp_ms = raw_rc.timestamp_ms;
-                apply_lora_power(g_rc_latest.tx_power_level, g_telem.rx_rssi_dbm);
-                digitalWrite(tx_pins::BUZZ_CTRL, (g_rc_latest.flags & RC_FLAG_BUZZER) ? HIGH : LOW);
+                if (raw_rc.tx_power_level != g_last_phone_pwr) {
+                    g_last_phone_pwr = raw_rc.tx_power_level;
+                    g_btn_pwr_override = 0xFFu;  // Phone explicitly changed power level -> follow Phone
+                }
+                const uint8_t eff_pwr = (g_btn_pwr_override <= TX_PWR_DYNAMIC)
+                                            ? g_btn_pwr_override
+                                            : g_rc_latest.tx_power_level;
+                apply_lora_power(eff_pwr, g_telem.rx_rssi_dbm);
             }
             break;
         }
@@ -337,6 +353,26 @@ static void process_phone_byte(uint8_t b, uint32_t now_ms) {
         default:
             break;
     }
+}
+
+// ============================================================================
+// Physical BTN_BIND (IO7) — Debounced TX Power Level Step (L0..L4) + Chirp
+// ============================================================================
+static void poll_bind_button(uint32_t now_ms) {
+    const bool low = (digitalRead(tx_pins::BTN_BIND) == LOW);
+    if (low && !g_btn_prev_low && (now_ms - g_btn_debounce_ms >= 50u)) {
+        g_btn_debounce_ms = now_ms;
+        const uint8_t cur = (g_btn_pwr_override <= TX_PWR_DYNAMIC)
+                                ? g_btn_pwr_override
+                                : g_applied_pwr_lvl;
+        g_btn_pwr_override = static_cast<uint8_t>((cur + 1u) % 5u);
+        apply_lora_power(g_btn_pwr_override, g_telem.rx_rssi_dbm);
+        g_buzz_chirp_until = now_ms + 35u;
+        char msg[24];
+        std::snprintf(msg, sizeof(msg), "PWR_BTN:L%u", g_btn_pwr_override);
+        send_log_text(msg);
+    }
+    g_btn_prev_low = low;
 }
 
 // ============================================================================
@@ -441,23 +477,20 @@ void loop() {
         process_phone_byte(b, now_ms);
     }
 
+    // 1b. Poll physical BTN_BIND (IO7) and drive non-blocking buzzer output
+    poll_bind_button(now_ms);
+    const bool buzz_on = ((g_rc_latest.flags & RC_FLAG_BUZZER) != 0u) || (now_ms < g_buzz_chirp_until);
+    digitalWrite(tx_pins::BUZZ_CTRL, buzz_on ? HIGH : LOW);
+
     // 2. Enforce Phone -> TX 500ms Failsafe Law
     g_safety.update_failsafe(now_ms, PHONE_TX_FAILSAFE_MS, g_rc_latest);
     digitalWrite(tx_pins::LED_USB_BLE, (!g_safety.failsafe_active || g_ble_connected) ? HIGH : LOW);
 
-    // 3. 50 Hz RF1 (433MHz 1W) Uplink RC Frame + Telemetry Listen Window
-    if (g_lora_ok && (now_ms - g_last_rc_tx_ms >= 20u)) {
-        g_last_rc_tx_ms = now_ms;
-        uint8_t rc_buf[RC_PAYLOAD_LEN];
-        uint8_t rf_frame[FRAME_OVERHEAD + RC_PAYLOAD_LEN];
-        encode_rc_payload(g_rc_latest, rc_buf);
-        const size_t flen = encode_frame(MSG_RC_CONTROL, g_tx_seq++, rc_buf, RC_PAYLOAD_LEN, rf_frame, sizeof(rf_frame));
-        lora.transmit(rf_frame, flen);
-        g_tx_pkts_sent++;
-
-        // Switch immediately to RX for 8ms to catch 10Hz RX telemetry downlink
+    // 3a. Non-blocking RF1 DIO1 ISR Telemetry Downlink Handler (zero stall!)
+    if (g_lora_ok && g_lora_rx_flag) {
+        g_lora_rx_flag = false;
         uint8_t rx_buf[64];
-        const int rstate = lora.receive(rx_buf, sizeof(rx_buf));
+        const int rstate = lora.readData(rx_buf, sizeof(rx_buf));
         if (rstate == RADIOLIB_ERR_NONE) {
             StreamParser rf_parser;
             DecodedFrame rf_df{};
@@ -482,6 +515,21 @@ void loop() {
                 }
             }
         }
+        lora.startReceive();
+    }
+
+    // 3b. 50 Hz RF1 (433MHz 1W) Uplink RC Frame -> immediate non-blocking RX listen window
+    if (g_lora_ok && (now_ms - g_last_rc_tx_ms >= 20u)) {
+        g_last_rc_tx_ms = now_ms;
+        uint8_t rc_buf[RC_PAYLOAD_LEN];
+        uint8_t rf_frame[FRAME_OVERHEAD + RC_PAYLOAD_LEN];
+        encode_rc_payload(g_rc_latest, rc_buf);
+        const size_t flen = encode_frame(MSG_RC_CONTROL, g_tx_seq++, rc_buf, RC_PAYLOAD_LEN, rf_frame, sizeof(rf_frame));
+        lora.transmit(rf_frame, flen);
+        g_tx_pkts_sent++;
+        // Clear TX_DONE DIO1 edge and switch immediately to non-blocking RX listen window
+        g_lora_rx_flag = false;
+        lora.startReceive();
     }
 
     // 4. Poll RF2 2.4GHz 2Mbps Digital FPV Video Packets

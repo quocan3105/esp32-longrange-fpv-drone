@@ -409,10 +409,15 @@ class SchematicBuilder:
                 return end_pt
         return bus_pts
 
-    def pwr_flag(self, pt):
+    def pwr_flag(self, pt, dx=10.16, dy=0.0):
+        p0 = (snap(pt[0]), snap(pt[1]))
+        p2 = (snap(pt[0] + dx), snap(pt[1] + dy))
+        if p2 != p0:
+            self.wire_ortho(p0, p2)
+            self.junction(p0)
         ref = f"#FLG{self.pwr_counter:03d}"
         self.pwr_counter += 1
-        return self.place(ref, "PWR_FLAG", "PWR_FLAG", pt[0], pt[1])
+        return self.place(ref, "PWR_FLAG", "PWR_FLAG", p2[0], p2[1])
 
     def no_connect(self, inst, pin_num):
         self.no_connects.append(self.pin_pos(inst, pin_num))

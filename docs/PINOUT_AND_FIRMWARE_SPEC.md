@@ -15,8 +15,8 @@
 | **RF2 Control** | `NRF_CE` / `NRF_IRQ` | `IO17` / `IO18` | 10 / 11 | Dedicated bus — zero SPI contention with RF1 1W LoRa |
 | **OLED I2C** | `I2C_SDA` / `I2C_SCL` | `IO8` / `IO9` | 12 / 17 | `4.7kΩ` pull-ups, `SSD1306` 128×64 @ `0x3C` |
 | **Battery ADC** | `VBAT_ADC` | `IO1` (`ADC1_0`) | 39 | `100kΩ / 33kΩ` 1% divider (`ratio = 4.0303`) + `100nF` |
-| **UI & Alerts** | `LED_433` / `LED_FPV` / `LED_USB_BLE` / `BUZZ` / `BTN_BIND` | `IO2` / `IO4` / `IO5` / `IO6` / `IO7` | 38, 4–7 | Buzzer via `2N7002` MOSFET (`Q2`) + flyback diode `D5` |
-| **Debug UART0** | `UART0_TX` / `UART0_RX` | `IO43` / `IO44` | 37 / 36 | 4-pin header `J4` |
+| **UI & Alerts** | `LED_433` / `LED_FPV` / `LED_USB_BLE` / `BUZZ` / `BTN_BIND` | `IO2` / `IO4` / `IO5` / `IO6` / `IO7` | 38, 4–7 | Buzzer via `S8050` NPN transistor (`Q2`) + flyback diode `D5` |
+| **Debug UART0** | `UART0_TX` / `UART0_RX` | `IO43` / `IO44` | 37 / 36 | 4-pin header `J3` (`J4` is OLED I2C) |
 
 ---
 

@@ -19,7 +19,7 @@ Trên máy chủ đám mây, `HW-AGENT` tái tạo **nguyên vẹn** kiến trú
    - Khởi chạy Google Chrome headless với SwiftShader WebGL2 (`--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`).
    - Mở trực tiếp cả 2 dự án KiCad 7 của hệ thống bằng đúng giao thức URL của TabCAD Flutter Host (`/?t=<token>&p=<project_dir>`):
      - **TX Ground Station**: `hardware/tx_ground_station/` (`94.0 × 76.0 mm`, 4 lớp, 80 linh kiện)
-     - **RX Airborne Drone**: `hardware/rx_airborne_drone/` (`84.0 × 64.0 mm`, 4 lớp, 86 linh kiện)
+     - **RX Airborne Drone**: `hardware/rx_airborne_drone/` (`84.0 × 68.0 mm`, 4 lớp, 86 linh kiện)
    - Chuyển đổi trực tiếp giữa các tab `Sơ đồ (sch)`, `PCB (pcb)`, và `3D WebGL (v3d)` của TabCAD để kiểm chứng hiển thị thực tế và chụp ảnh độ phân giải cao lưu vào `media/hardware/`.
 
 ---
@@ -28,7 +28,7 @@ Trên máy chủ đám mây, `HW-AGENT` tái tạo **nguyên vẹn** kiến trú
 
 - **Giao diện tiếng Việt nguyên bản của TabCAD** (`Dự án`, `Sơ đồ`, `PCB`, `3D`, `Symbol`, `Footprint`, `Gerber`, `Mô phỏng`) mở trơn tru cả hai dự án không phát sinh lỗi tải file.
 - **Độ chính xác dựng hình 3D WebGL (`three.js`)**:
-  - Dựng đúng biên dạng FR4 bo góc từ lớp `Edge.Cuts` (TX `94.0 × 76.0 mm R=5mm`, RX `84.0 × 64.0 mm R=4mm`), độ dày 1.6 mm, phủ xanh solder mask, mạ vàng ENIG, chữ lụa silkscreen, và mô hình linh kiện 3D (nhìn rõ `LM2596S-5.0` D2PAK-5, nút nhấn tactile, header mạ vàng, cổng USB-C, lỗ bắt vít M3, keepout anten ESP32-S3).
+  - Dựng đúng biên dạng FR4 bo góc từ lớp `Edge.Cuts` (TX `94.0 × 76.0 mm R=5mm`, RX `84.0 × 68.0 mm R=4mm`), độ dày 1.6 mm, phủ xanh solder mask, mạ vàng ENIG, chữ lụa silkscreen, và mô hình linh kiện 3D (nhìn rõ `LM2596S-5.0` D2PAK-5, nút nhấn tactile, header mạ vàng, cổng USB-C, lỗ bắt vít M3, keepout anten ESP32-S3).
 - **Nhật ký kiểm chứng máy chủ**: [`media/hardware/tabcad_emulation_log.json`](../media/hardware/tabcad_emulation_log.json).
 
 ## 3. Cách tái chạy giả lập TabCAD trên Linux Server

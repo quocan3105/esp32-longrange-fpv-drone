@@ -40,7 +40,7 @@ Cả hai mạch đều sử dụng cấu trúc **4 lớp chuẩn RF JLCPCB `JLC0
 | **Số lượng linh kiện / Net** | `80` linh kiện · `57` net tích cực · Lắp 1 mặt (`F.Cu`) | `86` linh kiện · `70` net tích cực · Lắp 1 mặt (`F.Cu`) |
 | **Kiểm định ERC / DRC** | **ERC: 0 lỗi · Native KiCad DRC: 0 lỗi, 0 chân hở** | **ERC: 0 lỗi · Native KiCad DRC: 0 lỗi, 0 chân hở** |
 | **Nguồn vào** | LiPo **2S–3S (`6.0V – 12.6V`)** qua `XT30`, cầu chì PTC `3A`, MOSFET ngược cực `AO4407A`, TVS `SMBJ15A` | LiPo **2S–3S (`6.0V – 12.6V`)** qua `XT30`, cầu chì PTC `2A`, MOSFET ngược cực `AO4407A`, TVS `SMBJ15A` |
-| **Mạch Buck chính** | **`LM2596S-5.0` dán `D2PAK-5 (TO-263-5)`** + `SS54` Schottky + `33µH/5A` + `9` via tản nhiệt dưới Tab | **`MP1584EN` (3A, 1 MHz siêu gọn)** + `SS34` Schottky + `10µH/4A` |
+| **Mạch Buck chính** | **`LM2596S-5.0` dán `D2PAK-5 (TO-263-5)`** + `SS54` Schottky + `33µH/5A` + `9` via tản nhiệt dưới Tab | **`MP1584EN` (3A, 1 MHz siêu gọn)** + `SS54` Schottky + `10µH/4A` |
 | **Chống sụt áp reset MCU** | **LC Pi-Filter (`FB1 120R/3A` + `100µF/16V` + `10µF` + `100nF` + `33pF`)** cấp riêng `+5V_RF1` cho PA 1W; **2 LDO `AMS1117-3.3` độc lập** (`+3V3_MCU` & `+3V3_RF2`) | **4 LDO độc lập**: 2× `AMS1117-3.3` (`+3V3_MCU`, `+3V3_RF` + ferrite `FB1`) + 2× `ME6211` (`+2V8_CAM` AVDD, `+1V2_CAM` DVDD) |
 | **Đo pin ADC (`VBAT_ADC`)** | Cầu chia áp `100kΩ / 33kΩ` (`1%`) + tụ lọc `100nF` → `ESP32-S3 IO1` (`2S: 1.49–2.08V`, `3S: 2.23–3.13V`) | Cầu chia áp `100kΩ / 33kΩ` (`1%`) + tụ lọc `100nF` → `ESP32-S3 IO1` |
 | **Giao tiếp điện thoại** | **USB-C OTG** (2 điện trở `5.1kΩ` độc lập `R15/R16` cho `CC1/CC2` + `USBLC6-2SC6` ESD + `22Ω` `R17/R18`, CDC-ACM `2 Mbps`) **+ BLE 5.0 GATT NUS (`AERO-TX-01`)** | USB-C nạp firmware/debug (`2 × 5.1kΩ` `R12/R13` + `USBLC6-2SC6` ESD) + `6CH PWM` (`330Ω` bảo vệ) + `FC_UART_CRSF` |
@@ -56,17 +56,17 @@ File BOM & Pick-and-Place đầy đủ sẵn sàng đặt PCBA nằm tại:
 | Linh kiện chính | Mã MPN / LCSC | Dùng trên | Nơi mua thông dụng tại VN |
 | :--- | :--- | :--- | :--- |
 | **ESP32-S3-WROOM-1-N16R8** (16MB Flash, 8MB Octal PSRAM) | `C2913202` | TX + RX (2 cái) | Shopee / Hshop / Nshop (~115–140k/cái) |
-| **EBYTE E22-400M30S** (SX1268 433 MHz 1W / +30 dBm) | `E22-400M30S` | TX (1 cái) | Shopee / Linh kiện Thủ Đức / EBYTE Official (~190–240k) |
-| **EBYTE E22-400M22S** (SX1268 433 MHz 160 mW, IPEX) | `E22-400M22S` | RX (1 cái) | Shopee / EBYTE Official (~110–145k) |
+| **EBYTE E22-400M30S** (SX1268 433 MHz 1W / +30 dBm) | `E22-400M30S` (`C492440`) | TX (1 cái) | Shopee / Linh kiện Thủ Đức / EBYTE Official (~190–240k) |
+| **EBYTE E22-400M22S** (SX1268 433 MHz 160 mW, IPEX) | `E22-400M22S` (`C492438`) | RX (1 cái) | Shopee / EBYTE Official (~110–145k) |
 | **nRF24L01+ PA+LNA (8-pin) hoặc E01-2G4M27D** | `E01-2G4M27D` | TX (1 cái) | Shopee / Hshop (~65–130k) |
-| **EBYTE E01-ML01SP4** (nRF24L01+ PA+LNA SMD, IPEX) | `E01-ML01SP4` | RX (1 cái) | Shopee / EBYTE Official (~85–115k) |
+| **EBYTE E01-ML01SP4** (nRF24L01+ PA+LNA SMD, IPEX) | `E01-ML01SP4` (`C97340`) | RX (1 cái) | Shopee / EBYTE Official (~85–115k) |
 | **Camera OV2640** (2MP cáp FPC 24-pin 0.5 mm chuẩn ESP32-CAM) | `OV2640-FPC24` | RX (1 cái) | Shopee / Hshop (~55–85k) |
 | **LM2596S-5.0** (**D2PAK-5 / TO-263-5 SMD**) | `C29781` | TX (1 cái) | Shopee / ICdayroi / LCSC (~15k) |
 | **MP1584EN** (SOIC-8-EP 3A 1 MHz) | `C14259` | RX (1 cái) | Shopee / LCSC (~12k) |
-| **AO4407A** (P-MOSFET -30V -12A SOIC-8 chống ngược cực) | `C15127` | TX + RX (2 cái) | Shopee / LCSC (~5k) |
+| **AO4407A** (P-MOSFET -30V -12A SOIC-8 chống ngược cực) | `C11270` | TX + RX (2 cái) | Shopee / LCSC (~5k) |
 | **USBLC6-2SC6** (ESD bảo vệ USB D+/D-/VBUS SOT-23-6) | `C7519` | TX + RX (2 cái) | LCSC / Shopee (~4k) |
 | **USB Type-C 16-pin SMD** (`HRO TYPE-C-31-M-12`) | `C165948` | TX + RX (2 cái) | Shopee / LCSC (~5k) |
-| **AMS1117-3.3** (SOT-223) & **ME6211C28/C12** (SOT-23-5) | `C6186` / `C82942` | TX (2) + RX (4) | Rất thông dụng (~2–4k/con) |
+| **AMS1117-3.3** (SOT-223) & **ME6211C28/C12** (SOT-23-5) | `C6186` / `C82941` / `C82936` | TX (2) + RX (4) | Rất thông dụng (~2–4k/con) |
 | **OLED 0.96" I2C SSD1306** (`128×64`, 4 chân `VCC/GND/SCL/SDA`) | `SSD1306-096` | TX (1 cái) | Shopee / Hshop (~45k) |
 
 ---
@@ -91,7 +91,7 @@ Cài đặt khi đặt hàng:
 ### 5.1 Thứ tự hàn chuẩn (Hàn từ thấp đến cao, test nguồn trước khi hàn IC đắt tiền!)
 1. **Bước 1 — Khối nguồn & bảo vệ (chưa hàn ESP32-S3 và module RF!)**:
    - TX: Hàn `J1` (XT30), `F1`, `Q1` (`AO4407A`), `DZ1`, `R1`, `D1` (`SMBJ15A`), `U1` (`LM2596S-5.0` D2PAK-5 — nhớ tráng thiếc đều mặt Tab tản nhiệt!), `L1` (`33µH/5A`), `D2` (`SS54`), `C1..C6`, `U2/U3` (`AMS1117-3.3`).
-   - RX: Hàn `J1`, `F1`, `Q1`, `DZ1`, `D1`, `U1` (`MP1584EN`), `L1` (`10µH/4A`), `D2` (`SS34`), `U2/U3` (`AMS1117-3.3`), `U5/U6` (`ME6211` 2.8V & 1.2V).
+   - RX: Hàn `J1`, `F1`, `Q1`, `DZ1`, `D1`, `U1` (`MP1584EN`), `L1` (`10µH/4A`), `D2` (`SS54`), `U2/U3` (`AMS1117-3.3`), `U5/U6` (`ME6211` 2.8V & 1.2V).
 2. **Bước 2 — Smoke Test với nguồn cấp dòng giới hạn (`12.0V`, giới hạn dòng `0.25A`)**:
    - Đo chạm chập trước khi cấp điện: Điện trở giữa `+VBAT`, `+5V_MAIN`, `+3V3_MCU`, `+3V3_RF` với `GND` phải **`> 5 kΩ`**.
    - Cấp nguồn `12.0V / 0.25A`: Dòng không tải TX `< 25 mA`, RX `< 20 mA`.

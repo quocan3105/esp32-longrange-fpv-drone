@@ -210,13 +210,13 @@ def build_tx():
     # J1 -> F1 -> Q1 Drain bus (all 4 drain pins 5,6,7,8 properly joined!)
     sb.wire_ortho(sb.pin_pos(j1, 2), sb.pin_pos(f1, 1))
     gnd_j1 = sb.power_stub(j1, 1, "GND", dx=5.08, dy=7.62, is_gnd=True)
-    sb.pwr_flag(gnd_j1)
+    sb.pwr_flag(gnd_j1, dx=10.16, dy=0.0)
     d_pts = sb.bus_pins_to_rail(q1, [5, 6, 7, 8], bus_x=55.88)
     sb.wire_ortho(sb.pin_pos(f1, 2), d_pts[0])
 
     # Q1 Source bus (all 3 source pins 1,2,3 properly joined!) -> +VBAT
     s_pts = sb.bus_pins_to_rail(q1, [1, 2, 3], bus_x=83.82, rail_name="+VBAT", tail_dy=7.62)
-    sb.pwr_flag(s_pts)
+    sb.pwr_flag(s_pts, dx=-12.7, dy=0.0)
 
     # Gate bias & Zener
     sb.wire_ortho(sb.pin_pos(q1, 4), sb.pin_pos(r1, 1))
@@ -226,21 +226,21 @@ def build_tx():
     sb.wire_ortho(sb.pin_pos(dz1, 2), sb.pin_pos(r1, 1))
     sb.junction(sb.pin_pos(r1, 1))
 
-    # TVS + Input Filter Caps on +VBAT (12.7mm horizontal pitch for crisp text!)
-    d1 = sb.place("D1", "DZ_V", "SMBJ15A", 96.52, 53.34,
+    # TVS + Input Filter Caps on +VBAT (wide pitch, clear of U1 stubs!)
+    d1 = sb.place("D1", "DZ_V", "SMBJ15A", 93.98, 48.26,
                   footprint="Diode_SMD:D_SMC", mpn="SMBJ15A", lcsc="C84692", desc="15V 600W TVS Surge Diode")
-    c1 = sb.place("C1", "CP_V", "470uF/25V", 109.22, 53.34,
+    c1 = sb.place("C1", "CP_V", "470uF/25V", 106.68, 48.26,
                   footprint="Capacitor_SMD:CP_Elec_8x10.5", mpn="EEE-FK1E471P", lcsc="C127319", desc="470uF 25V Low-ESR Bulk Input Cap")
-    c2 = sb.place("C2", "C_V", "10uF/25V", 121.92, 53.34,
+    c2 = sb.place("C2", "C_V", "10uF/25V", 121.92, 48.26,
                   footprint="Capacitor_SMD:C_1206_3216Metric", mpn="CL31B106KAHNNNE", lcsc="C13585", desc="10uF 25V X7R HF Input Cap")
-    c3 = sb.place("C3", "C_V", "100nF", 132.08, 53.34,
+    c3 = sb.place("C3", "C_V", "100nF", 132.08, 71.12,
                   footprint="Capacitor_SMD:C_0805_2012Metric", mpn="CL21B104KBCNNNC", lcsc="C49678", desc="100nF 25V Bypass Cap")
     for comp in (d1, c1, c2, c3):
         sb.power_stub(comp, 1, "+VBAT", dy=-5.08)
         sb.power_stub(comp, 2, "GND", dy=2.54, is_gnd=True)
 
     # LM2596S-5.0 D2PAK-5
-    u1 = sb.place("U1", "LM2596S_5V", "LM2596S-5.0", 149.86, 48.26,
+    u1 = sb.place("U1", "LM2596S_5V", "LM2596S-5.0", 154.94, 48.26,
                   footprint="Package_TO_SOT_SMD:TO-263-5_TabPin3",
                   mpn="LM2596S-5.0/NOPB", lcsc="C29781", desc="5.0V 3A Buck Regulator D2PAK-5")
     sb.power_stub(u1, 1, "+VBAT", dx=-5.08, dy=-5.08)
@@ -249,7 +249,7 @@ def build_tx():
 
     # SW node -> SS54 catch diode + 33uH 5A inductor -> +5V_MAIN (EXACT shared SW_NODE, clear of FB!)
     sw_y = sb.pin_pos(u1, 2)[1]  # 46.99
-    l1 = sb.place("L1", "L_H", "33uH/5A", 180.34, sw_y,
+    l1 = sb.place("L1", "L_H", "33uH/5A", 182.88, sw_y,
                   footprint="Inductor_SMD:L_12x12mm_H6mm",
                   mpn="CDRH127-330MC", lcsc="C167220", desc="33uH 5A Shielded Power Inductor 12x12mm")
     d2 = sb.place("D2", "D_V", "SS54", 172.72, 63.5,
@@ -260,11 +260,11 @@ def build_tx():
     sb.wire(sw_node, sb.pin_pos(l1, 1))
     sb.wire(sw_node, sb.pin_pos(d2, 1))
     sb.junction(sw_node)
-    sb.label("BUCK_SW", sw_node)
+    sb.label("BUCK_SW", (172.72, 55.88), angle=0)
     sb.power_stub(d2, 2, "GND", dy=2.54, is_gnd=True)
 
     # Output rail +5V_MAIN + Kelvin Feedback to Pin 4 (short stub, zero crossing!)
-    out5_pt = (190.5, sw_y)
+    out5_pt = (193.04, sw_y)
     sb.wire(sb.pin_pos(l1, 2), out5_pt)
     sb.power("+5V_MAIN", out5_pt)
     sb.net_stub(u1, 4, "+5V_MAIN", dx=2.54)
@@ -451,54 +451,54 @@ def build_tx():
         sb.no_connect(u4, ncp)
 
     # Local ESP32-S3 decoupling + EN RC + Buttons (cleanly spaced below U4)
-    c19 = sb.place("C19", "C_V", "22uF", 213.36, 114.3,
+    c19 = sb.place("C19", "C_V", "22uF", 210.82, 114.3,
                    footprint="Capacitor_SMD:C_0805_2012Metric", mpn="CL21A226MAQNNNE", lcsc="C45783", desc="ESP32-S3 Local Bulk Cap")
-    c20 = sb.place("C20", "C_V", "100nF", 226.06, 114.3,
+    c20 = sb.place("C20", "C_V", "100nF", 220.98, 114.3,
                    footprint="Capacitor_SMD:C_0603_1608Metric", mpn="CL10B104KB8NNNC", lcsc="C14663", desc="ESP32-S3 Local HF Bypass")
     for c in (c19, c20):
         sb.power_stub(c, 1, "+3V3_MCU", dy=-5.08)
         sb.power_stub(c, 2, "GND", dy=2.54, is_gnd=True)
 
-    r6 = sb.place("R6", "R_V", "10k", 241.3, 109.22,
+    r6 = sb.place("R6", "R_V", "10k", 243.84, 109.22,
                   footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-0710KL", lcsc="C25804", desc="EN Pull-Up")
-    c21 = sb.place("C21", "C_V", "1uF", 241.3, 124.46,
+    c21 = sb.place("C21", "C_V", "1uF", 243.84, 124.46,
                    footprint="Capacitor_SMD:C_0603_1608Metric", mpn="CL10A105KB8NNNC", lcsc="C15849", desc="EN Power-On Reset RC Delay")
-    sw1 = sb.place("SW1", "SW_V", "RESET", 254.0, 124.46,
+    sw1 = sb.place("SW1", "SW_V", "RESET", 256.54, 124.46,
                    footprint="Button_Switch_SMD:SW_SPST_TL3342", mpn="TS-1187A-B-A-B", lcsc="C318884", desc="Reset Tactile Button")
     sb.power_stub(r6, 1, "+3V3_MCU", dy=-5.08)
-    en_node = (241.3, 116.84)
+    en_node = (243.84, 116.84)
     sb.wire(sb.pin_pos(r6, 2), en_node)
     sb.wire(en_node, sb.pin_pos(c21, 1))
-    sb.wire(en_node, (254.0, 116.84))
-    sb.wire((254.0, 116.84), sb.pin_pos(sw1, 1))
+    sb.wire(en_node, (256.54, 116.84))
+    sb.wire((256.54, 116.84), sb.pin_pos(sw1, 1))
     sb.junction(en_node)
     sb.label("ESP_EN", en_node, angle=180, global_label=True)
     sb.power_stub(c21, 2, "GND", dy=2.54, is_gnd=True)
     sb.power_stub(sw1, 2, "GND", dy=2.54, is_gnd=True)
 
-    r7 = sb.place("R7", "R_V", "10k", 271.78, 109.22,
+    r7 = sb.place("R7", "R_V", "10k", 274.32, 109.22,
                   footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-0710KL", lcsc="C25804", desc="BOOT Pull-Up")
-    sw2 = sb.place("SW2", "SW_V", "BOOT", 271.78, 124.46,
+    sw2 = sb.place("SW2", "SW_V", "BOOT", 274.32, 124.46,
                    footprint="Button_Switch_SMD:SW_SPST_TL3342", mpn="TS-1187A-B-A-B", lcsc="C318884", desc="BOOT Download Mode Button")
     sb.power_stub(r7, 1, "+3V3_MCU", dy=-5.08)
     sb.wire(sb.pin_pos(r7, 2), sb.pin_pos(sw2, 1))
-    sb.label("ESP_BOOT", (271.78, 116.84), global_label=True)
+    sb.label("ESP_BOOT", (274.32, 116.84), global_label=True)
     sb.power_stub(sw2, 2, "GND", dy=2.54, is_gnd=True)
 
-    r8 = sb.place("R8", "R_V", "10k", 292.1, 109.22,
+    r8 = sb.place("R8", "R_V", "10k", 294.64, 109.22,
                   footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-0710KL", lcsc="C25804", desc="BIND Button Pull-Up")
-    sw3 = sb.place("SW3", "SW_V", "BIND", 292.1, 124.46,
+    sw3 = sb.place("SW3", "SW_V", "BIND", 294.64, 124.46,
                    footprint="Button_Switch_SMD:SW_SPST_TL3342", mpn="TS-1187A-B-A-B", lcsc="C318884", desc="RF Bind / Mode Button")
     sb.power_stub(r8, 1, "+3V3_MCU", dy=-5.08)
     sb.wire(sb.pin_pos(r8, 2), sb.pin_pos(sw3, 1))
-    sb.label("BTN_BIND", (292.1, 116.84))
+    sb.label("BTN_BIND", (294.64, 116.84))
     sb.power_stub(sw3, 2, "GND", dy=2.54, is_gnd=True)
 
-    # 3 Status LEDs (15.24mm spacing, proper Pin 2 = Anode top -> Pin 1 = Cathode bottom!)
+    # 3 Status LEDs (cleanly separated from BUZZ_CTRL on the right!)
     for lx, rref, lref, lval, net, lcsc_led in [
-        (213.36, "R11", "LED3", "BLU_433", "LED_LINK_433", "C2293"),
-        (228.60, "R12", "LED4", "GRN_FPV", "LED_FPV_2G4",  "C2297"),
-        (243.84, "R13", "LED5", "AMB_BLE", "LED_USB_BLE",  "C2296"),
+        (210.82, "R11", "LED3", "BLU_433", "LED_LINK_433", "C2293"),
+        (223.52, "R12", "LED4", "GRN_FPV", "LED_FPV_2G4",  "C2297"),
+        (236.22, "R13", "LED5", "AMB_BLE", "LED_USB_BLE",  "C2296"),
     ]:
         rr = sb.place(rref, "R_V", "330R", lx, 149.86,
                       footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-07330RL", lcsc="C23138", desc="Status LED Resistor")
@@ -508,20 +508,21 @@ def build_tx():
         sb.wire(sb.pin_pos(rr, 2), sb.pin_pos(ll, 2))
         sb.power_stub(ll, 1, "GND", dy=2.54, is_gnd=True)
 
-    # Buzzer Driver (zero crossing: BZ1 pin 1 -> +5V_MAIN on left, Q2.C -> BZ1.2 & D5.A on right!)
-    r14 = sb.place("R14", "R_H", "1k", 261.62, 162.56,
+    # Buzzer Driver (shared +5V_MAIN rail at BZ1.1 feeds both BZ1 and flyback D5 — zero overlap!)
+    r14 = sb.place("R14", "R_H", "1k", 266.7, 162.56,
                    footprint="Resistor_SMD:R_0603_1608Metric", mpn="RC0603FR-071KL", lcsc="C21190", desc="Buzzer Base Resistor")
-    q2 = sb.place("Q2", "NPN_SOT23", "S8050", 276.86, 162.56,
+    q2 = sb.place("Q2", "NPN_SOT23", "S8050", 281.94, 162.56,
                   footprint="Package_TO_SOT_SMD:SOT-23", mpn="S8050-J3Y", lcsc="C2146", desc="NPN Buzzer Driver Transistor")
     bz1 = sb.place("BZ1", "BUZZER_2P", "BUZZER_5V", 294.64, 144.78,
                    footprint="Buzzer_Beeper:Buzzer_12x9.5RM7.6", mpn="TMB12A05", lcsc="C96094", desc="5V Active Telemetry Alarm Buzzer")
-    d5 = sb.place("D5", "D_V", "1N4148W", 297.18, 157.48,
+    d5 = sb.place("D5", "D_V", "1N4148W", 294.64, 157.48,
                   footprint="Diode_SMD:D_SOD-123", mpn="1N4148W", lcsc="C2099", desc="Buzzer Flyback Diode")
     sb.net_stub(r14, 1, "BUZZ_CTRL", dx=-2.54)
     sb.wire(sb.pin_pos(r14, 2), sb.pin_pos(q2, 1))
     sb.power_stub(q2, 2, "GND", dy=2.54, is_gnd=True)
     sb.power_stub(bz1, 1, "+5V_MAIN", dx=-2.54, dy=-2.54)
-    sb.power_stub(d5, 1, "+5V_MAIN", dy=-2.54)
+    sb.wire_ortho(sb.pin_pos(d5, 1), sb.pin_pos(bz1, 1), horiz_first=True)
+    sb.junction(sb.pin_pos(bz1, 1))
     # Route Q2.C -> D5.A (y=162.56) -> right x=304.8 -> up to BZ1.2 (302.26, 144.78)
     bz_c = sb.pin_pos(q2, 3)
     d5_a = sb.pin_pos(d5, 2)
@@ -542,7 +543,7 @@ def build_tx():
     # Clean single bus for GND pins & single bus for VBUS pins!
     sb.bus_pins_to_rail(j2, ["A1", "B12", "B1", "A12", "S1"], bus_x=208.28, rail_name="GND", is_gnd=True, tail_dy=2.54)
     vbus_top = sb.bus_pins_to_rail(j2, ["A4", "B9", "B4", "A9"], bus_x=238.76, rail_name="VBUS_5V", tail_dy=5.08)
-    sb.pwr_flag(vbus_top)
+    sb.pwr_flag(vbus_top, dx=12.7, dy=0.0)
 
     # DP / DN paired cleanly
     sb.bus_pins_to_rail(j2, ["A6", "B6"], bus_x=243.84, rail_name="USB_DP_CONN", tail_dy=0.0)
@@ -561,7 +562,7 @@ def build_tx():
     sb.no_connect(j2, "B8")
 
     # VBUS cap + USBLC6-2SC6 + 22R damping
-    c22 = sb.place("C22", "C_V", "100nF", 254.0, 200.66,
+    c22 = sb.place("C22", "C_V", "100nF", 269.24, 238.76,
                    footprint="Capacitor_SMD:C_0603_1608Metric", mpn="CL10B104KB8NNNC", lcsc="C14663", desc="USB VBUS Bypass Cap")
     sb.power_stub(c22, 1, "VBUS_5V", dy=-5.08)
     sb.power_stub(c22, 2, "GND", dy=2.54, is_gnd=True)
@@ -581,20 +582,20 @@ def build_tx():
     sb.net_stub(r17, 2, "ESP_USB_DN", dx=2.54, global_label=True)
     sb.net_stub(r18, 2, "ESP_USB_DP", dx=2.54, global_label=True)
 
-    # UART0 & I2C OLED Headers (zero wire crossing on Pin 2 GND vs Pin 3 signal!)
-    j3 = sb.place("J3", "HDR_1X4", "UART0_DBG", 231.14, 266.7,
+    # UART0 & I2C OLED Headers (Pin 2 GND drops cleanly below P4, zero label crossing!)
+    j3 = sb.place("J3", "HDR_1X4", "UART0_DBG", 233.68, 266.7,
                   footprint="Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
                   mpn="HDR-1X4-2.54", lcsc="C2897425", desc="UART0 Programming / Debug Header")
     sb.power_stub(j3, 1, "+3V3_MCU", dx=-5.08, dy=-5.08)
-    sb.power_stub(j3, 2, "GND", dx=-15.24, dy=0, is_gnd=True)
+    sb.power_stub(j3, 2, "GND", dx=-17.78, dy=7.62, is_gnd=True)
     sb.net_stub(j3, 3, "UART0_TX", dx=-5.08, global_label=True)
     sb.net_stub(j3, 4, "UART0_RX", dx=-5.08, global_label=True)
 
-    j4 = sb.place("J4", "HDR_1X4", "OLED_I2C", 271.78, 266.7,
+    j4 = sb.place("J4", "HDR_1X4", "OLED_I2C", 274.32, 266.7,
                   footprint="Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
                   mpn="HDR-1X4-2.54", lcsc="C2897425", desc="0.96in OLED Telemetry I2C Display Header")
     sb.power_stub(j4, 1, "+3V3_MCU", dx=-5.08, dy=-5.08)
-    sb.power_stub(j4, 2, "GND", dx=-15.24, dy=0, is_gnd=True)
+    sb.power_stub(j4, 2, "GND", dx=-17.78, dy=7.62, is_gnd=True)
     sb.net_stub(j4, 3, "I2C_SCL", dx=-5.08, global_label=True)
     sb.net_stub(j4, 4, "I2C_SDA", dx=-5.08, global_label=True)
 

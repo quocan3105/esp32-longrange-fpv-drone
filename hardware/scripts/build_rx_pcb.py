@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Build RX Airborne Drone Compact Single-Sided 4-Layer PCB (84.0 x 64.0 mm, R=4.0 mm rounded corners).
+Build RX Airborne Drone Compact Single-Sided 4-Layer PCB (84.0 x 68.0 mm, R=4.0 mm rounded corners).
 Strict compliance:
-  - Size 84.0 x 64.0 mm (8.4 x 6.4 cm — well below 99.0 x 99.0 mm limit!)
+  - Size 84.0 x 68.0 mm (8.4 x 6.8 cm — well below 99.0 x 99.0 mm limit!)
   - Single-sided SMD assembly (F.Cu) -> lower PCBA cost, zero RF-under-MCU crosstalk, 100% open In2.Cu & B.Cu routing!
   - 4-Layer JLCPCB stackup (F.Cu, In1.Cu unbroken solid GND plane, In2.Cu power/sig, B.Cu sig + GND pour)
   - Spatial RF isolation (>64mm): E22-400M22S (433MHz IPEX) Top-Left | ESP32-S3 Top-Center | E01-ML01SP4 (2.4GHz IPEX) Top-Right

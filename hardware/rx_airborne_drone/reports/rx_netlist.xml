@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/antigravity/esp32-longrange-fpv-drone/hardware/rx_airborne_drone/drone_rx_lr_fpv.kicad_sch</source>
-    <date>Thu 31 Dec 2026 08:42:59 PM UTC</date>
+    <date>Fri 01 Jan 2027 11:17:16 AM UTC</date>
     <tool>Eeschema 7.0.11+dfsg-1build4</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -39,7 +39,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4fe50d3f-fa63-4a52-8620-aa3e57dd5d41</tstamps>
+      <tstamps>829afb80-d2f4-4b49-a957-92f84c1fb68d</tstamps>
     </comp>
     <comp ref="C2">
       <value>10uF/25V</value>
@@ -56,7 +56,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3add7467-f05b-4ff5-98f0-7e794462f7e4</tstamps>
+      <tstamps>4b983fd6-bce9-4b8b-9a73-4d6fd85b6355</tstamps>
     </comp>
     <comp ref="C3">
       <value>100nF</value>
@@ -73,7 +73,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7909a90b-ec16-496e-9179-a79a319803c2</tstamps>
+      <tstamps>1f62b1cb-9805-4195-bf6d-b563d70f63cc</tstamps>
     </comp>
     <comp ref="C4">
       <value>1.5nF</value>
@@ -90,7 +90,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5c38c76c-d8d0-41a2-85c6-390679bd4bbc</tstamps>
+      <tstamps>c541e7c6-a10c-4e7e-b545-030a2a8360de</tstamps>
     </comp>
     <comp ref="C5">
       <value>100nF</value>
@@ -107,7 +107,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>af3a422c-1c46-4e33-87d1-08808e3e1b20</tstamps>
+      <tstamps>0fdecc29-0e09-4e6b-a90a-df8ea41296d0</tstamps>
     </comp>
     <comp ref="C6">
       <value>22uF/16V</value>
@@ -124,7 +124,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d930ee2f-bf27-44f4-b7c7-00c3ec30298d</tstamps>
+      <tstamps>13012407-3f01-4bd7-9ac6-a15a10f4afdd</tstamps>
     </comp>
     <comp ref="C7">
       <value>22uF/16V</value>
@@ -141,7 +141,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e4694141-e77e-4ac4-a256-170a4f7f60de</tstamps>
+      <tstamps>78a4c36f-4b39-4ec3-b8e0-2c4e01fbb3bc</tstamps>
     </comp>
     <comp ref="C8">
       <value>100nF</value>
@@ -158,7 +158,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>677279c0-7dec-47b2-a005-0767395895d8</tstamps>
+      <tstamps>385cf56f-d99f-4573-bed3-f3880110e069</tstamps>
     </comp>
     <comp ref="C9">
       <value>100nF</value>
@@ -175,7 +175,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3273065c-8663-4cf5-96cc-a45674af01a5</tstamps>
+      <tstamps>02573eb5-dec4-411f-b023-9769611c62af</tstamps>
     </comp>
     <comp ref="C10">
       <value>10uF</value>
@@ -192,7 +192,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b7acd0b5-9919-417a-86a7-d8ac98c7e091</tstamps>
+      <tstamps>b078d021-7cbc-439b-8ca4-f3b76174c905</tstamps>
     </comp>
     <comp ref="C11">
       <value>22uF</value>
@@ -209,7 +209,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d40db6f0-0ba4-4587-8d3e-8b80826f1626</tstamps>
+      <tstamps>0063da28-0890-4498-bbc8-1d4dba824599</tstamps>
     </comp>
     <comp ref="C12">
       <value>100nF</value>
@@ -226,7 +226,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ba8c7f45-174f-486e-9313-59ec536aec37</tstamps>
+      <tstamps>2ff78422-6c8a-4875-a1d5-9f0a5118641c</tstamps>
     </comp>
     <comp ref="C13">
       <value>10uF</value>
@@ -243,7 +243,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>09c6da44-e3af-4915-9e9f-4c517f00a23c</tstamps>
+      <tstamps>4134f05c-dee0-4180-818e-c3263b02b8d1</tstamps>
     </comp>
     <comp ref="C14">
       <value>22uF</value>
@@ -260,7 +260,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>78515b06-e0f4-49b0-b6cb-e7c75b4f69ee</tstamps>
+      <tstamps>e7ed30d3-1197-4153-85f5-5a39c95ee76f</tstamps>
     </comp>
     <comp ref="C15">
       <value>100nF</value>
@@ -277,7 +277,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e6389830-15ed-4c14-a963-c70d8e75fc54</tstamps>
+      <tstamps>cd648f95-a1d0-47b4-a519-3df0116e9857</tstamps>
     </comp>
     <comp ref="C16">
       <value>33pF</value>
@@ -294,7 +294,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8cb9127a-5dbf-4654-9a93-b086b57bf02e</tstamps>
+      <tstamps>d8f7dad3-649b-418f-a8b3-5b56622b7abe</tstamps>
     </comp>
     <comp ref="C17">
       <value>1uF</value>
@@ -311,7 +311,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5944bd62-b792-4228-aadd-a8af4fb05dae</tstamps>
+      <tstamps>4b098a75-dc6e-40e1-bdad-751458c26bb6</tstamps>
     </comp>
     <comp ref="C18">
       <value>100nF</value>
@@ -328,7 +328,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ed2c46fb-adfb-4ea9-a179-13675778c34b</tstamps>
+      <tstamps>ce5c337b-8d7a-43af-99dd-181aa5779422</tstamps>
     </comp>
     <comp ref="C19">
       <value>1uF</value>
@@ -345,7 +345,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>398ab314-35ce-4cde-b9aa-98b80a3241eb</tstamps>
+      <tstamps>cc12f6b0-d010-4e72-aeed-bb91466f79e0</tstamps>
     </comp>
     <comp ref="C20">
       <value>100nF</value>
@@ -362,7 +362,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>57b3cdff-4056-4b04-ae04-2da7a4162075</tstamps>
+      <tstamps>ec2fbbc4-08eb-482c-b569-b8cffddb6d90</tstamps>
     </comp>
     <comp ref="C21">
       <value>22uF</value>
@@ -379,7 +379,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7f31f386-5682-4137-b97b-54b817696f84</tstamps>
+      <tstamps>5292e566-4f7c-4850-8c1c-cc3c7f020e36</tstamps>
     </comp>
     <comp ref="C22">
       <value>100nF</value>
@@ -396,7 +396,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b8f41486-e356-4c0b-8c56-15aeaf1cb3e7</tstamps>
+      <tstamps>d70cb4b6-4a1c-474c-b8bf-71b7afab83ae</tstamps>
     </comp>
     <comp ref="C23">
       <value>1uF</value>
@@ -413,7 +413,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>45c07659-7466-4bba-82a9-904aab54a6b4</tstamps>
+      <tstamps>8eed3cdf-dc81-499e-9c46-5a750622e73b</tstamps>
     </comp>
     <comp ref="C24">
       <value>10uF</value>
@@ -430,7 +430,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>464b8e9f-4bfa-4b6b-8a0c-c6161b6eebd3</tstamps>
+      <tstamps>846d8171-3be1-4df3-ab8c-1d69901d57ac</tstamps>
     </comp>
     <comp ref="C25">
       <value>100nF</value>
@@ -447,7 +447,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>16215766-0c79-48bd-b3c5-b7a51c50a401</tstamps>
+      <tstamps>bfa09ac7-06ab-49c0-b22a-477bc3051c3a</tstamps>
     </comp>
     <comp ref="C26">
       <value>10uF</value>
@@ -464,7 +464,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7085ab84-c3dc-48aa-a388-a2411d785150</tstamps>
+      <tstamps>5d19ef16-106f-4509-8a79-3e7852b6d812</tstamps>
     </comp>
     <comp ref="C27">
       <value>100nF</value>
@@ -481,7 +481,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>809eb3bc-9e4d-4944-8e27-8fb7d5db5431</tstamps>
+      <tstamps>8c954765-9fb9-4b8d-8fc7-6f713ac45a40</tstamps>
     </comp>
     <comp ref="C28">
       <value>100nF</value>
@@ -498,7 +498,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4ddbd0cc-7f0f-4adf-a9ae-3446e8907ee1</tstamps>
+      <tstamps>ba876a97-5576-4724-9373-d57ea178b48c</tstamps>
     </comp>
     <comp ref="D1">
       <value>SMBJ15A</value>
@@ -515,7 +515,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f4366eeb-19a2-4249-a5a3-082f58a65591</tstamps>
+      <tstamps>9955594f-673a-43cc-8404-8d80015103f4</tstamps>
     </comp>
     <comp ref="D2">
       <value>SS54</value>
@@ -532,7 +532,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>20b1f09d-4c50-47e4-80eb-e71e43f0a1f7</tstamps>
+      <tstamps>4ba76650-f002-41cf-8f4b-8537535bcc46</tstamps>
     </comp>
     <comp ref="D3">
       <value>SS34</value>
@@ -549,7 +549,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6bc4a422-6e32-4d07-ad4d-fd88af10e0fd</tstamps>
+      <tstamps>9d547c3f-fc6f-4dd8-86ff-4f2da41546d7</tstamps>
     </comp>
     <comp ref="D4">
       <value>SS34</value>
@@ -566,7 +566,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7079ed47-6b6a-4b21-ae22-45e78b67dea8</tstamps>
+      <tstamps>b5d534f5-db5c-457c-8652-a5fa946ab56e</tstamps>
     </comp>
     <comp ref="DZ1">
       <value>BZT52C12</value>
@@ -583,7 +583,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3afdcd51-0d56-463a-b95f-63cd36dba5ac</tstamps>
+      <tstamps>012377c9-0e1e-47d0-b1f0-9adc851b9e99</tstamps>
     </comp>
     <comp ref="F1">
       <value>2A_PTC</value>
@@ -600,7 +600,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>61b2b448-a1c7-445a-9994-1c77b789ace9</tstamps>
+      <tstamps>c4e4c793-ce14-4267-9a7a-83b9d018c244</tstamps>
     </comp>
     <comp ref="FB1">
       <value>120R_2A</value>
@@ -617,7 +617,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6194c18a-b366-47ae-9fb9-6a72de2b8f43</tstamps>
+      <tstamps>35f7f019-0197-497b-8944-5963ee732dad</tstamps>
     </comp>
     <comp ref="H1">
       <value>M3_GND</value>
@@ -632,7 +632,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>983337d6-ca5b-424f-aa98-505d8aa9e9e9</tstamps>
+      <tstamps>7f21ed63-88fd-4603-a4e6-8657f02e411e</tstamps>
     </comp>
     <comp ref="H2">
       <value>M3_GND</value>
@@ -647,7 +647,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b79fcebc-5550-48ef-8104-5ca18f1785a4</tstamps>
+      <tstamps>6451a1a7-0fe4-41e3-b60b-d795ace4d9dc</tstamps>
     </comp>
     <comp ref="H3">
       <value>M3_GND</value>
@@ -662,7 +662,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>25c8ddca-23a0-4584-a390-b4010306d5c4</tstamps>
+      <tstamps>8c36f237-a5bd-48e3-bac6-35591d71c855</tstamps>
     </comp>
     <comp ref="H4">
       <value>M3_GND</value>
@@ -677,7 +677,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>12067b6c-4442-4239-ae29-17666b1b17cb</tstamps>
+      <tstamps>9bcca165-d51c-4279-8229-e7c51e97855a</tstamps>
     </comp>
     <comp ref="J1">
       <value>XT30_2S_3S</value>
@@ -694,7 +694,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>182b2a57-b508-473f-afcc-f542d7356ec4</tstamps>
+      <tstamps>7c78241d-58a3-4293-909f-c22f2df96220</tstamps>
     </comp>
     <comp ref="J2">
       <value>TYPE-C-31-M-12</value>
@@ -711,7 +711,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6f9dd268-ee54-4de7-9219-cf6597f45ae3</tstamps>
+      <tstamps>85d217af-b3bd-487b-9b90-c24f1c96fcc6</tstamps>
     </comp>
     <comp ref="J3">
       <value>RC_6CH_PWM</value>
@@ -728,7 +728,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2d274756-eded-4a1f-90e7-7e1f4e1abc14</tstamps>
+      <tstamps>39c073fe-2a61-48ac-bdfc-1c86772a642b</tstamps>
     </comp>
     <comp ref="J4">
       <value>FH12-24S-0.5SH</value>
@@ -745,7 +745,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>08fa64ed-701a-4ec8-9f3f-d92e80c35dcb</tstamps>
+      <tstamps>ac630563-fba1-43e3-b9e8-33d442855d16</tstamps>
     </comp>
     <comp ref="J5">
       <value>FC_UART_CRSF</value>
@@ -762,7 +762,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>868a9a0b-49e2-42ad-9f2c-3de9d9b9df43</tstamps>
+      <tstamps>dd25c11d-386d-4f0a-b8a5-0cad592f1778</tstamps>
     </comp>
     <comp ref="L1">
       <value>10uH/4A</value>
@@ -779,7 +779,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2ae945ca-1d5d-4d3d-8b0a-54b81bdd70bd</tstamps>
+      <tstamps>41a3dfa7-dece-4225-a8fe-9f100bcb2005</tstamps>
     </comp>
     <comp ref="LED1">
       <value>GRN_PWR</value>
@@ -796,7 +796,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9766b3ec-1e94-4eda-b360-33e6af318c97</tstamps>
+      <tstamps>d3afe7ed-fbdc-4ba1-98da-9dc2acfadb84</tstamps>
     </comp>
     <comp ref="Q1">
       <value>AO4407A</value>
@@ -813,7 +813,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9814da57-4be6-4574-abac-7cfd20456df1</tstamps>
+      <tstamps>63da74f3-fd01-4fba-91ca-b25845e2a1d9</tstamps>
     </comp>
     <comp ref="Q2">
       <value>2N7002</value>
@@ -830,7 +830,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>80001058-4361-4edf-95e0-f1c351e90cee</tstamps>
+      <tstamps>fcce539b-d6cf-4346-9c12-7d83424ba095</tstamps>
     </comp>
     <comp ref="R1">
       <value>100k</value>
@@ -847,7 +847,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9ef71525-3c5f-46bd-9e25-446796e8d7a3</tstamps>
+      <tstamps>c6c6d2e6-5560-4c65-8d68-1b317a236149</tstamps>
     </comp>
     <comp ref="R2">
       <value>100k</value>
@@ -864,7 +864,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bfaff3c8-b979-4c37-87d0-c4af099c6fbc</tstamps>
+      <tstamps>f2ad3251-3712-421a-a6b8-50414f9623b8</tstamps>
     </comp>
     <comp ref="R3">
       <value>100k</value>
@@ -881,7 +881,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>162ff373-3a21-41a0-a7f1-b2a0ec36f9ec</tstamps>
+      <tstamps>d286a30b-cc1f-4041-a1ea-5e4843ab2114</tstamps>
     </comp>
     <comp ref="R4">
       <value>15k</value>
@@ -898,7 +898,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>817a851b-e2ea-43ad-8499-fd788e0086b2</tstamps>
+      <tstamps>a93e3f13-3818-4b43-9817-4402e6111597</tstamps>
     </comp>
     <comp ref="R5">
       <value>43k_1%</value>
@@ -915,7 +915,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>09252f86-999f-41db-a7f5-36a7901ca81b</tstamps>
+      <tstamps>fc7073bb-45d3-4d5b-a42e-a56e16c89a3b</tstamps>
     </comp>
     <comp ref="R6">
       <value>8.2k_1%</value>
@@ -932,7 +932,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>de219c3e-156f-4a93-ab7b-6db58c2d66e6</tstamps>
+      <tstamps>fd779479-8b7c-4ca2-b3e1-8f71fb7aae66</tstamps>
     </comp>
     <comp ref="R7">
       <value>100k_1%</value>
@@ -949,7 +949,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>93a81c96-e8ac-4c94-a67a-6c92dbb3dbe1</tstamps>
+      <tstamps>9b8310c0-f687-41c2-8112-ca0a139162ad</tstamps>
     </comp>
     <comp ref="R8">
       <value>33k_1%</value>
@@ -966,7 +966,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fd002fae-848a-4ea5-9244-0cbfa274b087</tstamps>
+      <tstamps>5d664a89-1e70-46c4-95e0-4d72f966acf5</tstamps>
     </comp>
     <comp ref="R9">
       <value>470R</value>
@@ -983,7 +983,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0c8e66e7-d8b9-4927-b1db-d7c1a3c966b6</tstamps>
+      <tstamps>026ecb68-10fd-4ace-989c-91542cb7d58a</tstamps>
     </comp>
     <comp ref="R10">
       <value>10k</value>
@@ -1000,7 +1000,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>56fff4b0-797e-4452-af2f-b92a93656025</tstamps>
+      <tstamps>9334cabb-fc22-4255-be68-7e6b639c320e</tstamps>
     </comp>
     <comp ref="R11">
       <value>10k</value>
@@ -1017,7 +1017,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>92c76751-f5f0-4f7a-82a2-9fe2c3b8f4bd</tstamps>
+      <tstamps>03d47217-85af-4890-96dc-e69d67eff099</tstamps>
     </comp>
     <comp ref="R12">
       <value>5.1k</value>
@@ -1034,7 +1034,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>592eb399-d917-4289-a637-20e7f2ff1ebc</tstamps>
+      <tstamps>36d07e53-bdcc-4036-8113-170434b3b1da</tstamps>
     </comp>
     <comp ref="R13">
       <value>5.1k</value>
@@ -1051,7 +1051,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>17673142-1121-4f1e-953e-ae975b3c2eac</tstamps>
+      <tstamps>c3da243a-cad4-4686-aada-418385b62a93</tstamps>
     </comp>
     <comp ref="R14">
       <value>22R</value>
@@ -1068,7 +1068,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3d74801e-251a-4a2f-b94f-1e9a26a9df15</tstamps>
+      <tstamps>f4269415-8481-45ad-89c2-dac80aae2580</tstamps>
     </comp>
     <comp ref="R15">
       <value>22R</value>
@@ -1085,7 +1085,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f149d6e1-0d43-4a53-91c1-6a881c3fa094</tstamps>
+      <tstamps>67dda809-2850-4508-9e46-aa45164408a0</tstamps>
     </comp>
     <comp ref="R20">
       <value>10k</value>
@@ -1102,7 +1102,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>526b823a-1fec-4a1b-9116-6eaf1b7068a1</tstamps>
+      <tstamps>cb024497-339c-4247-8d5f-3073ddba1717</tstamps>
     </comp>
     <comp ref="R21">
       <value>10k</value>
@@ -1119,7 +1119,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b320119b-72ff-41e2-9a11-3c1870d89f22</tstamps>
+      <tstamps>7dd67311-2cd3-44b6-8a8d-46aa25e99676</tstamps>
     </comp>
     <comp ref="R22">
       <value>330R</value>
@@ -1136,7 +1136,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3122b7ee-0d21-4951-a6c3-ee0dc234ea39</tstamps>
+      <tstamps>1719268f-fa2e-4241-9ad7-ca2cd766db77</tstamps>
     </comp>
     <comp ref="R23">
       <value>330R</value>
@@ -1153,7 +1153,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b093ea26-6f64-455f-8949-80f89f24ac2f</tstamps>
+      <tstamps>bd37df7a-ca51-4809-b1b5-708e5d37b7c6</tstamps>
     </comp>
     <comp ref="R24">
       <value>330R</value>
@@ -1170,7 +1170,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1b9e0d20-97de-4443-a4a0-e60e3b812729</tstamps>
+      <tstamps>452710ca-b489-4534-954b-7147aeecdb96</tstamps>
     </comp>
     <comp ref="R25">
       <value>330R</value>
@@ -1187,7 +1187,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>26c55934-fa23-40b4-85ac-f3b457bfbd89</tstamps>
+      <tstamps>58233269-af68-4a67-a638-7ea41061985e</tstamps>
     </comp>
     <comp ref="R26">
       <value>330R</value>
@@ -1204,7 +1204,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4317af2d-f332-4b89-b834-fe6791bd78e1</tstamps>
+      <tstamps>88388e60-00c5-4dce-aba3-029153ae3b90</tstamps>
     </comp>
     <comp ref="R27">
       <value>330R</value>
@@ -1221,7 +1221,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c8f3ec72-eafe-4d7e-9e46-30e8122a4515</tstamps>
+      <tstamps>ebf0c01e-9499-4e10-a3c5-983e0526093c</tstamps>
     </comp>
     <comp ref="R28">
       <value>10k</value>
@@ -1238,7 +1238,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>88f1dd1f-1756-43e3-a2ac-e611224aee20</tstamps>
+      <tstamps>794ddda0-6b33-4a83-be84-3d35aac08bd2</tstamps>
     </comp>
     <comp ref="R29">
       <value>10k</value>
@@ -1255,7 +1255,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>58032e8d-d896-44f7-bc42-399e2e0fec85</tstamps>
+      <tstamps>fc428521-3721-4a2d-be5d-a32b9bef5eac</tstamps>
     </comp>
     <comp ref="R30">
       <value>4.7k</value>
@@ -1272,7 +1272,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e13101ea-7d55-4761-a4c9-34c27f1b4e39</tstamps>
+      <tstamps>d53ac8ab-8439-4c87-b660-26611facf8c0</tstamps>
     </comp>
     <comp ref="R31">
       <value>4.7k</value>
@@ -1289,7 +1289,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3c1898b2-2760-452b-994a-2e04685be65e</tstamps>
+      <tstamps>e4bd9d37-51a1-43e1-bb0e-f25763569244</tstamps>
     </comp>
     <comp ref="SW1">
       <value>RESET</value>
@@ -1306,7 +1306,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2d01daa9-0e2f-426f-aea2-0cc3507e9814</tstamps>
+      <tstamps>3266dc59-bdb7-47d2-894e-789dff6d8995</tstamps>
     </comp>
     <comp ref="SW2">
       <value>BOOT</value>
@@ -1323,7 +1323,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>020bdf9b-f0f8-4d83-a5ef-31c4fdfcf428</tstamps>
+      <tstamps>5125071a-ed74-479c-851a-f9ffaa9771a0</tstamps>
     </comp>
     <comp ref="U1">
       <value>MP1584EN</value>
@@ -1340,7 +1340,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>10a64273-c847-47f1-8389-743785534cb9</tstamps>
+      <tstamps>f3222442-1e71-479b-ad73-27142e637ad8</tstamps>
     </comp>
     <comp ref="U2">
       <value>AMS1117-3.3</value>
@@ -1357,7 +1357,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a7408ad5-bce1-4089-a998-150e204a34c3</tstamps>
+      <tstamps>b591051c-9d32-472c-a39d-7d19f7609073</tstamps>
     </comp>
     <comp ref="U3">
       <value>AMS1117-3.3</value>
@@ -1374,7 +1374,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e7ec73d8-6a08-42eb-b7e6-f1df66287e40</tstamps>
+      <tstamps>6d20aaee-0455-47b1-b743-2e626605bfe4</tstamps>
     </comp>
     <comp ref="U4">
       <value>ESP32-S3-WROOM-1-N16R8</value>
@@ -1391,7 +1391,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d45307b7-d4d9-4b3d-bf9f-e4b9448d274b</tstamps>
+      <tstamps>bd3b5277-328f-407a-9834-86dc0af1e7ee</tstamps>
     </comp>
     <comp ref="U5">
       <value>ME6211C28M5G</value>
@@ -1408,7 +1408,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e8aa8f20-6b3c-4030-b5ab-3189abe4f6f8</tstamps>
+      <tstamps>a1ecd8f0-236e-4dbb-9ac3-42792f8aab3b</tstamps>
     </comp>
     <comp ref="U6">
       <value>ME6211C12M5G</value>
@@ -1425,7 +1425,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8901a7b3-d151-42a2-9879-08c926d90240</tstamps>
+      <tstamps>3242e011-4984-4b7e-bfb7-59cf760099e2</tstamps>
     </comp>
     <comp ref="U7">
       <value>E22-400M22S</value>
@@ -1442,7 +1442,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8d3dce07-a006-492b-ae9b-f03f6a275147</tstamps>
+      <tstamps>c95b0c0a-9fa4-4597-a11c-bf1a7db66ce2</tstamps>
     </comp>
     <comp ref="U8">
       <value>E01-ML01SP4</value>
@@ -1459,7 +1459,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e3c89ee4-035e-4c8a-b5b4-54651ea81f5d</tstamps>
+      <tstamps>7bcafcf1-d4d7-4b08-b547-0764adf892ce</tstamps>
     </comp>
     <comp ref="U9">
       <value>USBLC6-2SC6</value>
@@ -1476,7 +1476,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="drone_rx_lr_fpv.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ec3ee36f-d566-41d7-93de-108d25d5db5a</tstamps>
+      <tstamps>d5b4046b-1c41-46f0-9e36-fd24c3ac733a</tstamps>
     </comp>
   </components>
   <libparts>

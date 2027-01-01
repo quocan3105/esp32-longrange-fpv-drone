@@ -60,20 +60,20 @@ def generate_rf_and_power_chart():
     rx_rf1_ul = 30.0 + 3.0 + 2.0 - misc_loss - fspl_db(433.0, d_km)
     # RF1 Downlink: RX +22dBm (160mW) + 2dBi RX + 3dBi TX - 3dB loss - FSPL(433MHz)
     rx_rf1_dl = 22.0 + 2.0 + 3.0 - misc_loss - fspl_db(433.0, d_km)
-    # RF2 Digital FPV (2476MHz Ch76 2Mbps): RX +20dBm (100mW) + 2dBi RX + 5dBi TX - 3dB loss - FSPL(2476MHz)
-    rx_rf2_fpv = 20.0 + 2.0 + 5.0 - misc_loss - fspl_db(2476.0, d_km)
+    # RF2 Digital FPV (2508MHz Ch108 2Mbps): RX +20dBm (100mW) + 2dBi RX + 5dBi TX - 3dB loss - FSPL(2508MHz)
+    rx_rf2_fpv = 20.0 + 2.0 + 5.0 - misc_loss - fspl_db(2508.0, d_km)
 
     ax1.semilogx(d_km, rx_rf1_ul, color="#22c55e", lw=2.6, label="RF1 433MHz Uplink (+30dBm / 1W, 50Hz RC)")
     ax1.semilogx(d_km, rx_rf1_dl, color="#38bdf8", lw=2.2, ls="--", label="RF1 433MHz Downlink (+22dBm / 160mW, 10Hz Telem)")
-    ax1.semilogx(d_km, rx_rf2_fpv, color="#f97316", lw=2.5, label="RF2 2476MHz Ch76 Digital FPV (+20dBm / 100mW, 2Mbps JPEG)")
+    ax1.semilogx(d_km, rx_rf2_fpv, color="#f97316", lw=2.5, label="RF2 2508MHz Ch108 Digital FPV (+20dBm / 100mW, 2Mbps JPEG)")
 
     # Sensitivity & 15dB fade-margin thresholds (locked IF-04 / IF-05)
     ax1.axhline(-118.0, color="#22c55e", ls=":", lw=1.4, alpha=0.85)
-    ax1.text(0.012, -116.0, "SX1268 SF7/250kHz Sens (-118 dBm)  |  15dB Margin = -103 dBm -> ~10-15 km LOS", fontsize=8.2, color="#86efac")
+    ax1.text(0.012, -123.5, "SX1268 SF7/250kHz Sens (-118 dBm)  |  15dB Margin = -103 dBm -> ~10-15 km LOS", fontsize=8.0, color="#86efac")
     ax1.axhline(-103.0, color="#22c55e", ls="-.", lw=1.1, alpha=0.5)
 
     ax1.axhline(-85.0, color="#f97316", ls=":", lw=1.4, alpha=0.85)
-    ax1.text(0.012, -82.8, "nRF24L01+ 2Mbps Sens (-85 dBm)  |  15dB Margin = -70 dBm -> ~1.5-3.0 km LOS (320x240 JPEG)", fontsize=8.2, color="#fdba74")
+    ax1.text(0.012, -91.5, "nRF24L01+ 2Mbps Sens (-85 dBm)  |  15dB Margin = -70 dBm -> ~1.5-3.0 km LOS (320x240 JPEG)", fontsize=8.0, color="#fdba74")
     ax1.axhline(-70.0, color="#f97316", ls="-.", lw=1.1, alpha=0.5)
 
     ax1.set_xlim(0.01, 25.0)
@@ -155,7 +155,7 @@ def generate_verification_scorecard():
             f"Board Size: {tx_drc['dimensions_mm'][0]:.1f} x {tx_drc['dimensions_mm'][1]:.1f} mm (R={tx_drc['corner_radius_mm']}mm, 4-Layer)",
             f"Outline Limit (<= 99x99mm): PASS (-{99-tx_drc['dimensions_mm'][0]:.1f}mm X / -{99-tx_drc['dimensions_mm'][1]:.1f}mm Y)",
             f"Schematic ERC: {tx_erc['error_count']} Errors, {tx_erc['warning_count']} Warnings ({tx_erc['component_count']} parts, {tx_erc['net_count']} nets)",
-            f"Native KiCad DRC: {tx_drc['drc_errors']} Errors | {tx_drc['unconnected_pads']} Unconnected -> {tx_drc['status']}",
+            f"Native KiCad DRC: {tx_drc['drc_errors']} Err | {tx_drc['drc_warnings']} Warn | {tx_drc['unconnected_pads']} Unconn -> {tx_drc['status']}",
             "Power: 2S-3S -> AO4407A RPP -> LM2596S-5.0 D2PAK-5 + LC Pi-Filter",
             "RF1/RF2: E22-400M30S (1W SMA) + nRF24 PA+LNA | USB-C 2x 5.1k CC",
         ]),
@@ -163,21 +163,21 @@ def generate_verification_scorecard():
             f"Board Size: {rx_drc['dimensions_mm'][0]:.1f} x {rx_drc['dimensions_mm'][1]:.1f} mm (R={rx_drc['corner_radius_mm']}mm, 4-Layer)",
             f"Outline Limit (<= 99x99mm): PASS (-{99-rx_drc['dimensions_mm'][0]:.1f}mm X / -{99-rx_drc['dimensions_mm'][1]:.1f}mm Y)",
             f"Schematic ERC: {rx_erc['error_count']} Errors, {rx_erc['warning_count']} Warnings ({rx_erc['component_count']} parts, {rx_erc['net_count']} nets)",
-            f"Native KiCad DRC: {rx_drc['drc_errors']} Errors | {rx_drc['unconnected_pads']} Unconnected -> {rx_drc['status']}",
+            f"Native KiCad DRC: {rx_drc['drc_errors']} Err | {rx_drc['drc_warnings']} Warn | {rx_drc['unconnected_pads']} Unconn -> {rx_drc['status']}",
             "Power: 2S-3S -> AO4407A -> MP1584EN (3A 1MHz) -> Quad LDOs",
             "RF1/RF2/CAM: E22-400M22S + E01-ML01SP4 + OV2640 FPC + 6CH PWM",
         ]),
         ("ESP32-S3 FIRMWARE & AERO-LINK v1 PROTOCOL", "#a78bfa", 4, 7, 44, 36, [
             f"C++17 Test Suite (g++ -Wall -Wextra -Werror): {fw_pass}/{fw_pass+fw_fail} PASS",
             "Golden Vectors (protocol/test_vectors.json): 6/6 BYTE-FOR-BYTE MATCH",
-            "CRC-16/CCITT-FALSE ('123456789'): 0x29B1 VERIFIED",
+            "Non-Blocking RadioLib SX1268 DIO1 ISR + BTN_BIND Power Step",
             "USB-C CDC-ACM 2 Mbps + BLE GATT NUS (AERO-TX-01, 6e400001-...)",
             "Arming Interlock (ch3 <= 1050us, LQ >= 20%) + Emergency Kill Latch",
             "Failsafe Verified: Phone->TX >500ms & TX->RX >1000ms + 2S/3S Auto",
         ]),
         ("TABCAD EMULATION & MANUFACTURING PACK", "#f59e0b", 52, 7, 44, 36, [
             "Authentic quocan3105/tabcad Emulated on Cloud Server (0 Local Access)",
-            "WebGL2 + three.js 2D/3D Verification Captured for TX & RX",
+            "TabCAD Live Check: SCH Ho 0 / Chong 0 / Chu 0 | PCB chua noi 0",
             "JLCPCB 4L Gerbers + Excellon Drill ZIPs (14 files per board)",
             "Grouped BOM CSV (Real LCSC / VN Parts) + Pick & Place CPL CSV",
             "3D STEP CAD Models Exported via kicad-cli (TX + RX)",

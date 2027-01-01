@@ -79,8 +79,14 @@ static uint32_t         g_last_cam_tx     = 0;
 static uint8_t          g_rc_rx_count_win = 0;
 static uint32_t         g_lq_window_ms    = 0;
 
+// Non-blocking SX1268 DIO1 receive interrupt flag (keeps 15 FPS OV2640 + failsafe watchdog stall-free)
+static volatile bool    g_lora_rx_flag    = false;
+static void IRAM_ATTR on_lora_dio1() {
+    g_lora_rx_flag = true;
+}
+
 // ============================================================================
-// 6-Channel Hardware PWM Output
+// 6-Channel Hardware PWM Output (Supports Arduino-ESP32 Core 2.x & 3.x LEDC API)
 // ============================================================================
 static inline uint32_t us_to_ledc_duty(uint16_t pulse_us) {
     const uint16_t clamped = std::clamp(pulse_us, PWM_MIN_US, PWM_MAX_US);
@@ -89,8 +95,12 @@ static inline uint32_t us_to_ledc_duty(uint16_t pulse_us) {
 
 static void init_pwm_outputs() {
     for (int ch = 0; ch < 6; ++ch) {
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && (ESP_ARDUINO_VERSION_MAJOR >= 3)
+        ledcAttach(PWM_PINS[ch], PWM_FREQ_HZ, PWM_RES_BITS);
+#else
         ledcSetup(ch, PWM_FREQ_HZ, PWM_RES_BITS);
         ledcAttachPin(PWM_PINS[ch], ch);
+#endif
     }
     // Safe disarmed boot state: throttle 1000us, AUX1 1000us, sticks centered 1500us
     g_rc_out.channels[0] = PWM_MID_US;
@@ -100,13 +110,21 @@ static void init_pwm_outputs() {
     g_rc_out.channels[4] = PWM_MIN_US;
     g_rc_out.channels[5] = PWM_MID_US;
     for (int ch = 0; ch < 6; ++ch) {
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && (ESP_ARDUINO_VERSION_MAJOR >= 3)
+        ledcWrite(PWM_PINS[ch], us_to_ledc_duty(g_rc_out.channels[ch]));
+#else
         ledcWrite(ch, us_to_ledc_duty(g_rc_out.channels[ch]));
+#endif
     }
 }
 
 static void write_pwm_outputs(const RcControlPayload& rc) {
     for (int ch = 0; ch < 6; ++ch) {
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && (ESP_ARDUINO_VERSION_MAJOR >= 3)
+        ledcWrite(PWM_PINS[ch], us_to_ledc_duty(rc.channels[ch]));
+#else
         ledcWrite(ch, us_to_ledc_duty(rc.channels[ch]));
+#endif
     }
 }
 
@@ -160,6 +178,9 @@ static void init_radios() {
     if (st == RADIOLIB_ERR_NONE) {
         lora.setDio2AsRfSwitch(true);
         lora.setCRC(true);
+        lora.setPacketReceivedAction(on_lora_dio1);
+        g_lora_rx_flag = false;
+        lora.startReceive();
         g_lora_ok = true;
     }
 
@@ -231,10 +252,11 @@ void setup() {
 void loop() {
     const uint32_t now_ms = millis();
 
-    // 1. Poll RF1 (433MHz SX1268) for incoming 50Hz RC_CONTROL frames
-    if (g_lora_ok) {
+    // 1. Non-blocking RF1 (433MHz SX1268) DIO1 ISR packet handler (zero stall on video or failsafe!)
+    if (g_lora_ok && g_lora_rx_flag) {
+        g_lora_rx_flag = false;
         uint8_t rx_buf[64];
-        const int rstate = lora.receive(rx_buf, sizeof(rx_buf));
+        const int rstate = lora.readData(rx_buf, sizeof(rx_buf));
         if (rstate == RADIOLIB_ERR_NONE) {
             StreamParser parser;
             DecodedFrame df{};
@@ -268,11 +290,13 @@ void loop() {
                             encode_telemetry_payload(g_telem, tbuf);
                             const size_t flen = encode_frame(MSG_TELEMETRY, g_rx_seq++, tbuf, TELEM_PAYLOAD_LEN, tframe, sizeof(tframe));
                             lora.transmit(tframe, flen);
+                            g_lora_rx_flag = false;  // Clear TX_DONE DIO1 edge before re-arming RX
                         }
                     }
                 }
             }
         }
+        lora.startReceive();
     }
 
     // 2. Rolling 1-second Link Quality calculation (expected 50 pkts/s)

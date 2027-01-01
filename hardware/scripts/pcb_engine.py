@@ -21,6 +21,9 @@ import os
 import re
 import xml.etree.ElementTree as ET
 import numpy as np
+
+os.environ.setdefault("KICAD7_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
+os.environ.setdefault("KICAD7_SYMBOL_DIR", "/usr/share/kicad/symbols")
 import pcbnew
 
 SYS_FP_DIR = "/usr/share/kicad/footprints"
@@ -337,6 +340,7 @@ class PCBEngine:
             fp = pcbnew.FootprintLoad(self.libs[lib], mod)
             if fp is None:
                 raise RuntimeError(f"Failed to load footprint {fp_full} for {ref}")
+            fp.SetFPID(pcbnew.LIB_ID(lib, mod))
             fp.SetReference(ref)
             fp.SetValue(info["value"])
             self.board.Add(fp)
@@ -347,13 +351,13 @@ class PCBEngine:
                 fp.Flip(pt(x_mm, y_mm), False)
             fp.SetOrientationDegrees(rot_deg)
 
-            # Tidy reference/value text (>= 0.85mm height avoids text_height warnings; small parts on Fab layer)
+            # Tidy reference/value text (>= 0.85mm height avoids text_height warnings; small/dense parts on Fab layer)
             ref_txt = fp.Reference()
             ref_txt.SetTextSize(pcbnew.VECTOR2I(mm(0.85), mm(0.85)))
             ref_txt.SetTextThickness(mm(0.15))
             val_txt = fp.Value()
             val_txt.SetVisible(False)
-            if ref[0] in ("R", "C", "D", "F", "L", "Q", "U", "J", "H") and len(fp.Pads()) <= 6:
+            if (ref[0] in ("R", "C", "D", "F", "L", "Q", "U", "J", "H") and len(fp.Pads()) <= 6) or ref in ("Q1", "U1"):
                 ref_txt.SetLayer(pcbnew.F_Fab if side == "F" else pcbnew.B_Fab)
 
             numbered_pads = {}
@@ -370,6 +374,11 @@ class PCBEngine:
 
             for upad in unnamed_pads:
                 if upad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+                    continue
+                # Never assign electrical nets to non-copper stencil-only F.Paste / B.Paste apertures!
+                ulset = upad.GetLayerSet()
+                if not (ulset.Contains(pcbnew.F_Cu) or ulset.Contains(pcbnew.B_Cu)
+                        or ulset.Contains(pcbnew.In1_Cu) or ulset.Contains(pcbnew.In2_Cu)):
                     continue
                 upos = upad.GetPosition()
                 assigned = False
@@ -434,7 +443,9 @@ class PCBEngine:
                         li.append(0)
                     if lset.Contains(pcbnew.B_Cu):
                         li.append(2)
-                    lidxs = tuple(li) if li else (0,)
+                    if not li:
+                        continue
+                    lidxs = tuple(li)
                 self.pad_boxes.append((x0, y0, x1, y1, nid, lidxs, is_tht, ref, pad.GetNumber()))
 
                 # Mark via_occ: HARD-BLOCK (-1) around ALL drilled PTH/NPTH holes (even same net!) so zero hole_near_hole!
@@ -910,21 +921,30 @@ class PCBEngine:
 
         anchors = []
         anchor_to_pad = {}
+        anchor_objs = {}
         for ref, pad, (li, ix, iy, pts, w_info) in escapes:
+            objs = []
             if isinstance(w_info, tuple):
                 w_esc, stub_li, vx, vy = w_info
                 for (x1, y1), (x2, y2) in zip(pts[:-1], pts[1:]):
                     if math.hypot(x2 - x1, y2 - y1) > 1e-3:
-                        self.add_track(x1, y1, x2, y2, self.route_layers[stub_li], net_name, w_esc)
-                self.add_via(vx, vy, net_name, od_mm=0.50, drill_mm=0.28)
+                        t = self.add_track(x1, y1, x2, y2, self.route_layers[stub_li], net_name, w_esc)
+                        if t is not None:
+                            objs.append(t)
+                v = self.add_via(vx, vy, net_name, od_mm=0.50, drill_mm=0.28)
+                if v is not None:
+                    objs.append(v)
             else:
                 w_esc = w_info
                 for (x1, y1), (x2, y2) in zip(pts[:-1], pts[1:]):
                     if math.hypot(x2 - x1, y2 - y1) > 1e-3:
-                        self.add_track(x1, y1, x2, y2, self.route_layers[li], net_name, w_esc)
+                        t = self.add_track(x1, y1, x2, y2, self.route_layers[li], net_name, w_esc)
+                        if t is not None:
+                            objs.append(t)
             a = (li, ix, iy)
             anchors.append(a)
             anchor_to_pad[a] = pad
+            anchor_objs[a] = objs
 
         uniq_anchors = []
         seen = set()
@@ -936,6 +956,7 @@ class PCBEngine:
             return True
 
         routed_tree = {uniq_anchors[0]}
+        used_anchors = set()
         remaining = list(uniq_anchors[1:])
         all_ok = True
         while remaining:
@@ -960,17 +981,23 @@ class PCBEngine:
                 esc2 = self._find_escape(anchor_to_pad[target], nid, 0.18, force_via=True)
                 if esc2 is not None:
                     li2, ix2, iy2, pts2, w_info2 = esc2
-                    if isinstance(w_info2, tuple):
-                        w_esc2, stub_li2, vx2, vy2 = w_info2
-                        for (x1, y1), (x2, y2) in zip(pts2[:-1], pts2[1:]):
-                            if math.hypot(x2 - x1, y2 - y1) > 1e-3:
-                                self.add_track(x1, y1, x2, y2, self.route_layers[stub_li2], net_name, w_esc2)
-                        self.add_via(vx2, vy2, net_name, od_mm=0.45, drill_mm=0.25)
                     used_w = min(width_mm, 0.20)
                     path = self._route_astar(
                         [(li2, ix2, iy2)], list(routed_tree), nid, used_w,
                         allow_layers=(0, 1, 2), prefer_layer=None,
                     )
+                    if path is not None:
+                        # Remove unused initial escape stub/via on target before committing fallback!
+                        if target not in used_anchors:
+                            for obj in anchor_objs.get(target, []):
+                                self.board.Remove(obj)
+                            anchor_objs[target] = []
+                        if isinstance(w_info2, tuple):
+                            w_esc2, stub_li2, vx2, vy2 = w_info2
+                            for (x1, y1), (x2, y2) in zip(pts2[:-1], pts2[1:]):
+                                if math.hypot(x2 - x1, y2 - y1) > 1e-3:
+                                    self.add_track(x1, y1, x2, y2, self.route_layers[stub_li2], net_name, w_esc2)
+                            self.add_via(vx2, vy2, net_name, od_mm=0.45, drill_mm=0.25)
             if path is None and len(routed_tree) == 1:
                 # Maybe the SINGLE seed node in routed_tree was trapped on F.Cu — escape it to In2.Cu/B.Cu too!
                 seed = next(iter(routed_tree))
@@ -978,23 +1005,31 @@ class PCBEngine:
                     esc_s = self._find_escape(anchor_to_pad[seed], nid, 0.18, force_via=True)
                     if esc_s is not None:
                         lis, ixs, iys, ptss, w_infos = esc_s
-                        if isinstance(w_infos, tuple):
-                            w_escs, stub_lis, vxs, vys = w_infos
-                            for (x1, y1), (x2, y2) in zip(ptss[:-1], ptss[1:]):
-                                if math.hypot(x2 - x1, y2 - y1) > 1e-3:
-                                    self.add_track(x1, y1, x2, y2, self.route_layers[stub_lis], net_name, w_escs)
-                            self.add_via(vxs, vys, net_name, od_mm=0.45, drill_mm=0.25)
-                        routed_tree.add((lis, ixs, iys))
                         used_w = min(width_mm, 0.20)
                         path = self._route_astar(
-                            [target], list(routed_tree), nid, used_w,
+                            [target], [(lis, ixs, iys)], nid, used_w,
                             allow_layers=(0, 1, 2), prefer_layer=None,
                         )
+                        if path is not None:
+                            if seed not in used_anchors:
+                                for obj in anchor_objs.get(seed, []):
+                                    self.board.Remove(obj)
+                                anchor_objs[seed] = []
+                            routed_tree.discard(seed)
+                            routed_tree.add((lis, ixs, iys))
+                            if isinstance(w_infos, tuple):
+                                w_escs, stub_lis, vxs, vys = w_infos
+                                for (x1, y1), (x2, y2) in zip(ptss[:-1], ptss[1:]):
+                                    if math.hypot(x2 - x1, y2 - y1) > 1e-3:
+                                        self.add_track(x1, y1, x2, y2, self.route_layers[stub_lis], net_name, w_escs)
+                                self.add_via(vxs, vys, net_name, od_mm=0.45, drill_mm=0.25)
             if path is None:
                 print(f"  [ROUTE FAIL] Net '{net_name}' failed to connect anchor {target} (len tree={len(routed_tree)})")
                 all_ok = False
                 continue
             self._commit_path(path, net_name, used_w)
+            used_anchors.add(path[0])
+            used_anchors.add(path[-1])
             for node in path:
                 routed_tree.add(node)
         return all_ok

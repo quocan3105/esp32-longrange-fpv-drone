@@ -13,8 +13,8 @@
         "hasSch": true,
         "hasBoard": true,
         "footprints": 80,
-        "tracks": 825,
-        "vias": 246,
+        "tracks": 806,
+        "vias": 239,
         "zones": 4,
         "tabs": [
           "project",
@@ -47,8 +47,8 @@
         "hasSch": true,
         "hasBoard": true,
         "footprints": 86,
-        "tracks": 1171,
-        "vias": 348,
+        "tracks": 1157,
+        "vias": 341,
         "zones": 4,
         "tabs": [
           "project",
